@@ -1,0 +1,33 @@
+# MediaMTX RTSP gateway. Cameras are pulled on demand; browsers watch via WebRTC (WHEP) through the proxy.
+logLevel: info
+
+# Every read/publish/API request is authorised by the backend (short-lived per-camera tokens for
+# viewers, internal credentials for the worker). Address set via MTX_AUTHHTTPADDRESS.
+authMethod: http
+authHTTPExclude: []
+
+api: yes
+apiAddress: :9997
+metrics: no
+pprof: no
+playback: no
+
+rtsp: yes
+rtspAddress: :8554
+protocols: [tcp]
+rtmp: no
+hls: yes
+hlsAddress: :8888
+webrtc: yes
+webrtcAddress: :8889
+srt: no
+
+# Do not record inside the gateway: recording to evidence is done by the worker so every recording
+# becomes a hashed evidence item with a custody entry.
+pathDefaults:
+  record: no
+  sourceOnDemand: yes
+  sourceOnDemandCloseAfter: 15s
+
+# Camera paths are created by the backend through the API (POST /v3/config/paths/add/<path>).
+paths: {}

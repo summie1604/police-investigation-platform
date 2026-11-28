@@ -1,0 +1,16 @@
+.env
+deploy/.env
+.devdata/
+backend/.venv/
+backend/models/*.pt
+backend/data/
+**/__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.log
+.DS_Store
+# Test footage is cut from real CCTV (identifiable people): never commit it. Regenerate with
+# backend/scripts/make_test_fixtures.sh
+backend/tests/fixtures/*.mp4
+frontend/*.tsbuildinfo

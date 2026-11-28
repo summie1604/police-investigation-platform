@@ -1,0 +1,21 @@
+# Implementation Progress Log
+
+| Phase | Status | Implemented | Key files | Reused | Tests | Known limitations |
+|---|---|---|---|---|---|---|
+| 0 Audit | ✅ | Inspected both reference repos, ran their suites in isolation, documented reuse/redesign/discard | `docs/00-technical-audit.md` | — | cctv_nlp-main 19/19 (needs missing `greenlet`); NewVis logic suites pass, `test_reid` 9/11 (2 genuine failures) | Brief's capabilities live in `NewVis.AI-main`, not `cctv_nlp-main` |
+| 1 Architecture | ✅ | Architecture, component, ER, API, security, AI flow, deployment, 8 ADRs, risks | `docs/01-architecture.md` | — | — | — |
+| 2 Foundation | ✅ | FastAPI app, SQLAlchemy models, Alembic migrations (3), Argon2id auth, server-side sessions, CSRF, roles, user admin, hash-chained audit | `backend/app/{main,models,db,audit}.py`, `app/security/*`, `routers/auth.py`, `migrations/` | config pattern (cctv_nlp) | auth/security suite 9/9 | No MFA/SSO |
+| 3 Cases & evidence | ✅ | Cases, members/case roles, notes, history, streaming upload with SHA-256, immutable store, custody log, verify, transfer, metadata, clips | `routers/{cases,evidence}.py`, `services/evidence.py`, `storage.py` | — | evidence/isolation suite 9/9 (found & fixed a concurrency race) | Retention/disposal workflow not built |
+| 4 Video processing | ✅ | `ai_engine` library: reader/sampler/probe/clip, YOLOv8, ByteTrack, ResNet50 appearance, 6 event analysers, VideoAnalyzer; DB job queue + worker | `backend/ai_engine/*`, `worker/*`, `services/{jobs,analysis}.py` | VideoReader/FrameSampler, YOLODetector, AttributeExtractor (cctv_nlp); ByteTrack config, ResNet50 embedder, running/fall/altercation (NewVis) | engine suite 8/8 incl. real footage | Heuristics unvalidated; altercation missed a real fight clip |
+| 5 CCTV integration | ✅ / ⚠️ | Recorded ingestion (probe, playback proxy, start time, corrections); camera registry (encrypted RTSP), probe, MediaMTX path sync + auth hook + viewer tokens, live recording to evidence, live analysis, stop | `routers/cameras.py`, `services/cameras.py`, `deploy/mediamtx.yml` | — | simulated-live-source test passes; **3 RTSP tests skipped** (MediaMTX image pull blocked by host Docker proxy) | RTSP transport and WebRTC viewing not verified on this machine |
+| 6 Investigation features | ✅ | Event review workflow + history, manual events, unified timeline with filters and clock corrections, coverage gaps, person-search candidates + decisions, side-by-side comparison | `routers/investigation.py`, `services/{timeline,reid,timeutil}.py` | — | e2e suite 7/7 | Comparison sync relies on corrected start times |
+| 7 Assistant | ✅ | Case-scoped records, intent parser (time windows, places, closed vocabulary), deterministic findings (supporting/contradicting/insufficient/unverifiable), local LLM narrative with deadline, grounding verifier, external-LLM admin gate + minimisation | `app/assistant/*` | scope→relevance→support design (NewVis `rag_retrieval`), `verify_grounding` checks (NewVis `investigation_llm`) | assistant/grounding tests 4/4 + e2e | Semantic (embedding) retrieval not used; closed intent set |
+| 8 Reporting | ✅ | Versioned immutable report snapshots, PDF (ReportLab), investigator vs machine sections, export audit + custody | `app/reports/builder.py`, `routers/assistant_reports.py` | — | e2e report test | No report sign-off/approval workflow |
+| 9 Production readiness | ✅ / ⚠️ | Compose (6 services), Dockerfiles, Caddy TLS/CSP, MediaMTX config, backup/restore/verify scripts, load + throughput measurements, docs | `deploy/*`, `docs/03…06` | — | backup/restore round-trip test; load test 300 req / 0 errors | Images not built here (registry pulls blocked); no GPU (CUDA) test |
+
+## Next steps (priority order)
+1. On a host with working registry access: `docker compose build && up`, run `pytest -m rtsp` against MediaMTX, verify WebRTC viewing through Caddy.
+2. Label footage from the department and measure detector/heuristic precision/recall; tune or disable heuristics accordingly.
+3. Replace ImageNet ResNet50 with purpose-trained Re-ID weights (OSNet/Market-1501) behind the same interface; re-measure.
+4. MFA / AD integration; retention & disposal workflow; report approval (supervisor sign-off).
+5. pgvector for very large cases; frontend component tests (Playwright).

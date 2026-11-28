@@ -1,0 +1,107 @@
+# Police Investigation Platform — single-server LAN deployment.
+# Only the reverse proxy publishes ports. Copy .env.example to .env and fill in secrets first.
+name: pip
+
+x-backend-env: &backend-env
+  PIP_ENVIRONMENT: production
+  PIP_DATABASE_URL: postgresql+psycopg://pip:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/pip
+  PIP_SECRET_KEY: ${PIP_SECRET_KEY:?set PIP_SECRET_KEY}
+  PIP_EVIDENCE_ROOT: /data/evidence
+  PIP_YOLO_MODEL: /models/${PIP_YOLO_WEIGHTS:-yolov8m.pt}
+  PIP_YOLO_DEVICE: ${PIP_YOLO_DEVICE:-auto}
+  PIP_SAMPLE_FPS: ${PIP_SAMPLE_FPS:-5}
+  PIP_DISPLAY_TIMEZONE: ${PIP_DISPLAY_TIMEZONE:-UTC}
+  PIP_LLM_PROVIDER: ${PIP_LLM_PROVIDER:-auto}
+  PIP_OLLAMA_URL: ${PIP_OLLAMA_URL:-http://ollama:11434}
+  PIP_OLLAMA_MODEL: ${PIP_OLLAMA_MODEL:-qwen2.5:7b}
+  PIP_EXTERNAL_LLM_URL: ${PIP_EXTERNAL_LLM_URL:-}
+  PIP_EXTERNAL_LLM_MODEL: ${PIP_EXTERNAL_LLM_MODEL:-}
+  PIP_EXTERNAL_LLM_API_KEY: ${PIP_EXTERNAL_LLM_API_KEY:-}
+  PIP_MEDIAMTX_INTERNAL_URL: rtsp://mediamtx:8554
+  PIP_MEDIAMTX_API: http://mediamtx:9997
+  PIP_MEDIAMTX_PUBLIC_BASE: /live
+  TORCH_HOME: /models/torch
+  HF_HOME: /models/hf
+  HF_HUB_OFFLINE: "1"
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pip
+      POSTGRES_USER: pip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U pip -d pip"], interval: 5s, retries: 20 }
+    networks: [internal]
+
+  backend:
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment: *backend-env
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-4}
+             --proxy-headers --forwarded-allow-ips='*'"
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy } }
+    networks: [internal]
+
+  worker:
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment: *backend-env
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    # NVIDIA GPU: uncomment (requires nvidia-container-toolkit on the host)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  mediamtx:
+    image: bluenviron/mediamtx:1.9.3
+    restart: unless-stopped
+    volumes: [./mediamtx.yml:/mediamtx.yml:ro]
+    environment:
+      MTX_AUTHHTTPADDRESS: http://backend:8000/api/mediamtx/auth
+    networks: [internal, cameras]
+    # Cameras reach MediaMTX on the camera VLAN; browsers only via the proxy (/live).
+
+  proxy:
+    build: { context: .., dockerfile: deploy/proxy.Dockerfile }
+    restart: unless-stopped
+    ports:
+      - "${HTTPS_BIND:-0.0.0.0}:443:443"
+      - "${HTTPS_BIND:-0.0.0.0}:80:80"
+    environment: { PIP_HOSTNAME: "${PIP_HOSTNAME:-investigations.local}" }
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on: [backend]
+    networks: [internal]
+
+  # Optional local LLM. Remove if Ollama runs elsewhere on the LAN (set PIP_OLLAMA_URL).
+  ollama:
+    image: ollama/ollama:0.5.4
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+    networks: [internal]
+    profiles: [llm]
+
+volumes:
+  pgdata: {}
+  evidence: {}       # bind this to an encrypted disk / NAS mount in production, see docs/03-deployment.md
+  caddy_data: {}
+  caddy_config: {}
+  ollama: {}
+
+networks:
+  internal: { internal: false }
+  cameras: {}

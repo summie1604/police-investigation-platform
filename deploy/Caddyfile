@@ -1,0 +1,54 @@
+{
+	# LAN deployment: Caddy issues certificates from its own internal CA.
+	# Distribute the root certificate (caddy_data volume: pki/authorities/local/root.crt) to workstations,
+	# or replace `tls internal` with a certificate issued by the department CA.
+	admin off
+}
+
+{$PIP_HOSTNAME} {
+	tls internal
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		-Server
+	}
+
+	request_body /api/cases/*/evidence {
+		max_size 20GB
+	}
+	request_body {
+		max_size 10MB
+	}
+
+	handle /api/mediamtx/* {
+		respond 404  # auth hook is internal-only (MediaMTX → backend), never via the proxy
+	}
+	handle /api/* {
+		reverse_proxy backend:8000 {
+			flush_interval -1
+			transport http {
+				read_timeout 2h
+				write_timeout 2h
+			}
+		}
+	}
+	# Live video (WebRTC WHEP / HLS) from MediaMTX; access is checked per request by the backend auth hook.
+	handle_path /live/* {
+		reverse_proxy mediamtx:8889
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+http://{$PIP_HOSTNAME} {
+	redir https://{host}{uri} permanent
+}

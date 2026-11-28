@@ -1,0 +1,50 @@
+"""FastAPI application entrypoint: `uvicorn app.main:app`."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from app.config import get_settings
+from app.routers import admin, assistant_reports, auth, cameras, cases, evidence, investigation
+
+
+def create_app() -> FastAPI:
+    s = get_settings()
+    app = FastAPI(title="Police Investigation Platform API", version="1.0.0",
+                  docs_url=None if s.is_production else "/api/docs",
+                  openapi_url=None if s.is_production else "/api/openapi.json", redoc_url=None)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.url.path.startswith("/api/") and "Cache-Control" not in response.headers:
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.exception_handler(Exception)
+    async def unhandled(request: Request, exc: Exception):
+        # Never leak stack traces or internal paths to clients.
+        import logging
+        logging.getLogger("app").exception("unhandled error on %s", request.url.path)
+        return JSONResponse({"detail": "Internal server error"}, status_code=500)
+
+    for r in (auth, cases, evidence, investigation, cameras, assistant_reports, admin):
+        app.include_router(r.router)
+
+    @app.get("/api/health")
+    def health():
+        from sqlalchemy import text
+
+        from app.db import get_engine
+        with get_engine().connect() as c:
+            c.execute(text("SELECT 1"))
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app()
