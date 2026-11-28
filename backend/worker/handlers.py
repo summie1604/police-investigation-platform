@@ -24,6 +24,7 @@ from app.services import evidence as ev_svc
 from app.services import jobs as jobs_svc
 
 _models: dict = {}
+KEYFRAME_WAIT_S = 30.0
 
 
 def models() -> tuple:
@@ -137,12 +138,7 @@ def extract_clip(db: Session, job: Job) -> dict:
 
 
 def _camera_source(cam: Camera) -> str:
-    if get_settings().environment != "test" and cam_svc.mediamtx_api("GET", "/v3/paths/list")[0] == 200:
-        return cam_svc.gateway_url(cam.stream_path)
-    url = cam_svc.decrypt_url(cam.rtsp_url_encrypted)
-    if not url:
-        raise RuntimeError("camera has no stream URL configured")
-    return url
+    return cam_svc.source_url(cam)
 
 
 def record_camera(db: Session, job: Job) -> dict:
@@ -159,21 +155,54 @@ def record_camera(db: Session, job: Job) -> dict:
         src = _camera_source(cam)
         # RTSP: force TCP. Anything else (test/simulated source) is read at native rate like a live feed.
         src_args = ["-rtsp_transport", "tcp"] if src.lower().startswith("rtsp") else ["-re"]
-        cmd = [vid.ffmpeg_binary(get_settings().ffmpeg_binary), "-hide_banner", "-loglevel", "error", "-nostdin",
-               *src_args, "-i", src, "-t", str(duration), "-map", "0:v:0",
-               "-c", "copy", "-movflags", "+faststart", "-y", str(tmp)]
-        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        # Stream copy can only begin at a keyframe; cameras with long GOPs ("smart codecs") may send one
+        # only every 5-20 s. So no fixed `-t`: the requested duration is timed from the moment footage is
+        # actually being written, and ffmpeg is stopped with 'q' so the MP4 is finalised properly.
+        # Fragmented MP4: every keyframe closes a fragment, so footage captured before a crash stays playable,
+        # and the growing file can be probed to measure how much decodable footage has actually been written.
+        cmd = [vid.ffmpeg_binary(get_settings().ffmpeg_binary), "-hide_banner", "-loglevel", "error", "-nostats",
+               *src_args, "-i", src, "-map", "0:v:0", "-c", "copy",
+               "-movflags", "+frag_keyframe+empty_moov+default_base_moof", "-y", str(tmp)]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         progress, cancelled = _progress_fns(db, job)
+        first_data_at = None
+        stop_reason = None
+        captured = 0.0
         while proc.poll() is None:
             try:
                 proc.wait(timeout=2)
+                break
             except subprocess.TimeoutExpired:
-                progress(min(0.99, (utcnow() - started).total_seconds() / duration), "recording")
-                if cancelled():
-                    proc.terminate()  # stop early; keep what was captured
+                pass
+            now = utcnow()
+            if tmp.exists() and tmp.stat().st_size > 1024:
+                p = vid.probe(tmp, get_settings().ffmpeg_binary)  # read-only probe of the growing file
+                if p.decodable and p.duration_s:
+                    captured = p.duration_s
+                    if first_data_at is None:
+                        first_data_at = now - timedelta(seconds=captured)  # approx. wall time of first frame
+            if first_data_at is None and (now - started).total_seconds() > KEYFRAME_WAIT_S:
+                stop_reason = "no_keyframe"
+            elif captured >= duration:
+                stop_reason = "duration_reached"
+            elif cancelled():
+                stop_reason = "stopped_by_user"
+            progress(min(0.99, captured / duration), "recording" if first_data_at else "waiting for first keyframe")
+            if stop_reason:
+                try:
+                    proc.stdin.write("q")
+                    proc.stdin.flush()
+                    proc.wait(timeout=15)
+                except Exception:
+                    proc.terminate()
+                    proc.wait(timeout=10)
+                break
+        if first_data_at is None and tmp.exists() and tmp.stat().st_size > 1024 and vid.probe(tmp).decodable:
+            first_data_at = utcnow()  # short stream that ended before the first probe
         stderr = proc.stderr.read() if proc.stderr else ""
-        if not tmp.exists() or tmp.stat().st_size == 0:
-            raise RuntimeError(f"no footage captured: {stderr.strip()[:300]}")
+        if stop_reason == "no_keyframe" or not tmp.exists() or tmp.stat().st_size == 0:
+            raise RuntimeError(f"no decodable footage received within {KEYFRAME_WAIT_S:.0f}s "
+                               f"(camera offline or no keyframe): {stderr.strip()[:300]}")
         ended = utcnow()
         from sqlalchemy import select
 
@@ -194,8 +223,9 @@ def record_camera(db: Session, job: Job) -> dict:
         db.flush()
         ev_svc.custody(db, ev, "recorded_from_live", user, sha,
                        {"camera_id": str(cam.id), "authorisation": job.payload.get("authorisation"),
-                        "started_at": started.isoformat(), "ended_at": ended.isoformat(),
-                        "clock_basis": "server UTC clock at capture start"})
+                        "requested_at": started.isoformat(), "first_footage_at": first_data_at.isoformat(),
+                        "ended_at": ended.isoformat(), "stop_reason": stop_reason or "stream_ended",
+                        "clock_basis": "server UTC clock when footage writing began (±1 s; approximate)"})
         audit.record(db, "camera.recording.saved", actor=user, case_id=case_id, object_type="evidence",
                      object_id=ev.id, details={"camera_id": str(cam.id), "sha256": sha, "size": size})
         cam.recording_active = False
@@ -203,9 +233,16 @@ def record_camera(db: Session, job: Job) -> dict:
         ev_svc.validate_and_describe(db, ev, user, camera_id=cam.id, camera_label=cam.name)
         rec = ev.recording
         if rec is not None and rec.reported_start is None:
-            rec.reported_start, rec.start_source = started, "server_clock"
+            rec.reported_start, rec.start_source = first_data_at, "server_clock"
             db.commit()
-        return {"evidence_id": str(ev.id), "sha256": sha, "size": size}
+        result = {"evidence_id": str(ev.id), "sha256": sha, "size": size, "stop_reason": stop_reason or "stream_ended",
+                  "recorded_s": rec.duration_s if rec else None, "decodable": ev.processing_status != "invalid"}
+        if rec is None or ev.processing_status == "invalid":
+            result["warning"] = "recorded file is not decodable video — check the camera stream"
+        elif stop_reason is None:
+            result["warning"] = (f"camera stream ended after {rec.duration_s or 0:.0f}s of the requested {duration}s; "
+                                 "the captured part was kept")
+        return result
     except Exception:
         tmp.unlink(missing_ok=True)
         db.rollback()

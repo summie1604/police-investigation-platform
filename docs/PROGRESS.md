@@ -1,21 +1,118 @@
-# Implementation Progress Log
+# Implementation Progress and Verification Status
 
-| Phase | Status | Implemented | Key files | Reused | Tests | Known limitations |
-|---|---|---|---|---|---|---|
-| 0 Audit | ✅ | Inspected both reference repos, ran their suites in isolation, documented reuse/redesign/discard | `docs/00-technical-audit.md` | — | cctv_nlp-main 19/19 (needs missing `greenlet`); NewVis logic suites pass, `test_reid` 9/11 (2 genuine failures) | Brief's capabilities live in `NewVis.AI-main`, not `cctv_nlp-main` |
-| 1 Architecture | ✅ | Architecture, component, ER, API, security, AI flow, deployment, 8 ADRs, risks | `docs/01-architecture.md` | — | — | — |
-| 2 Foundation | ✅ | FastAPI app, SQLAlchemy models, Alembic migrations (3), Argon2id auth, server-side sessions, CSRF, roles, user admin, hash-chained audit | `backend/app/{main,models,db,audit}.py`, `app/security/*`, `routers/auth.py`, `migrations/` | config pattern (cctv_nlp) | auth/security suite 9/9 | No MFA/SSO |
-| 3 Cases & evidence | ✅ | Cases, members/case roles, notes, history, streaming upload with SHA-256, immutable store, custody log, verify, transfer, metadata, clips | `routers/{cases,evidence}.py`, `services/evidence.py`, `storage.py` | — | evidence/isolation suite 9/9 (found & fixed a concurrency race) | Retention/disposal workflow not built |
-| 4 Video processing | ✅ | `ai_engine` library: reader/sampler/probe/clip, YOLOv8, ByteTrack, ResNet50 appearance, 6 event analysers, VideoAnalyzer; DB job queue + worker | `backend/ai_engine/*`, `worker/*`, `services/{jobs,analysis}.py` | VideoReader/FrameSampler, YOLODetector, AttributeExtractor (cctv_nlp); ByteTrack config, ResNet50 embedder, running/fall/altercation (NewVis) | engine suite 8/8 incl. real footage | Heuristics unvalidated; altercation missed a real fight clip |
-| 5 CCTV integration | ✅ / ⚠️ | Recorded ingestion (probe, playback proxy, start time, corrections); camera registry (encrypted RTSP), probe, MediaMTX path sync + auth hook + viewer tokens, live recording to evidence, live analysis, stop | `routers/cameras.py`, `services/cameras.py`, `deploy/mediamtx.yml` | — | simulated-live-source test passes; **3 RTSP tests skipped** (MediaMTX image pull blocked by host Docker proxy) | RTSP transport and WebRTC viewing not verified on this machine |
-| 6 Investigation features | ✅ | Event review workflow + history, manual events, unified timeline with filters and clock corrections, coverage gaps, person-search candidates + decisions, side-by-side comparison | `routers/investigation.py`, `services/{timeline,reid,timeutil}.py` | — | e2e suite 7/7 | Comparison sync relies on corrected start times |
-| 7 Assistant | ✅ | Case-scoped records, intent parser (time windows, places, closed vocabulary), deterministic findings (supporting/contradicting/insufficient/unverifiable), local LLM narrative with deadline, grounding verifier, external-LLM admin gate + minimisation | `app/assistant/*` | scope→relevance→support design (NewVis `rag_retrieval`), `verify_grounding` checks (NewVis `investigation_llm`) | assistant/grounding tests 4/4 + e2e | Semantic (embedding) retrieval not used; closed intent set |
-| 8 Reporting | ✅ | Versioned immutable report snapshots, PDF (ReportLab), investigator vs machine sections, export audit + custody | `app/reports/builder.py`, `routers/assistant_reports.py` | — | e2e report test | No report sign-off/approval workflow |
-| 9 Production readiness | ✅ / ⚠️ | Compose (6 services), Dockerfiles, Caddy TLS/CSP, MediaMTX config, backup/restore/verify scripts, load + throughput measurements, docs | `deploy/*`, `docs/03…06` | — | backup/restore round-trip test; load test 300 req / 0 errors | Images not built here (registry pulls blocked); no GPU (CUDA) test |
+Last updated: 2026-11-28 (second session).
+
+> **The platform is NOT production-ready.** Live CCTV has not yet been tested against real department
+> cameras. AI accuracy has not been measured on department footage. Access control and evidence
+> integrity have passed automated and stack-level tests, but have not had an independent security
+> review or penetration test.
+
+## Status legend
+
+| Status | Meaning |
+|---|---|
+| **Verified** | Implemented and tested end to end, with automated tests plus a manual or stack-level check where relevant |
+| **Tested** | Implemented and covered by automated tests; not yet exercised in the deployed stack or with real infrastructure |
+| **Partial** | Some paths tested, others not (details given) |
+| **Unverified** | Implemented, but not yet tested in the conditions that matter |
+| **Not implemented** | Planned only (see `09-implementation-plans.md`) |
+
+## Feature status
+
+### Security and access control
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Argon2id passwords, policy, forced change, lockout | Verified | `test_auth_security.py`; Compose stack login and change flow |
+| Server-side sessions, HttpOnly/SameSite cookies, logout revocation, idle/absolute timeouts | Tested | Timeouts unit-checked indirectly (an LLM call exceeding the idle timeout produced a real 401) |
+| CSRF on all state changes | Verified | test + stack |
+| Global roles; admin has no implicit case access | Verified | test + stack (an unlinked camera is hidden from an investigator) |
+| Case isolation (404 for non-members) across 13+ endpoints, assistant and person search | Tested | `test_case_isolation_everywhere`, `test_assistant_never_retrieves_other_cases` |
+| TLS, HSTS, CSP, frame-deny, HTTP→HTTPS, API docs off in production | Verified | Compose stack checks 2.1–2.3 |
+| Independent security review / penetration test | **Not done** | Required before production |
+| MFA, Active Directory | Not implemented | Plans C and D |
+
+### Evidence integrity
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Streaming SHA-256, read-only originals, no path traversal, type/size validation | Verified | tests + dev and stack uploads |
+| Tamper detection (re-verify), custody log, transfers, metadata history | Verified | `test_tampering_is_detected`; custody shown in UI and after restore |
+| Hash-chained audit log; DB triggers make logs append-only | Verified | test (including a superuser bypassing the trigger, which is still detected); chain intact after a stack restore |
+| Derived clips traceable to source and time range | Verified | e2e test + dev |
+| Backup / restore with hash verification; refuses to overwrite | Verified | automated test; manual dev restore; **full Compose disaster-recovery cycle** |
+| Retention / disposal workflow | Not implemented | Plan A |
+
+### Video and AI
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Upload ingestion, probe, playback proxy, recording start/corrections | Verified | tests + dev UI |
+| Asynchronous job queue, crash re-queue, failure rollback | Tested | Unit tests. Worker-restart re-queue was not exercised on the stack (5-min lease) |
+| YOLOv8 detection, ByteTrack tracking, overlays | Verified (functionally) | Real footage, tests, UI. **Accuracy unmeasured on department footage** |
+| ResNet50 appearance candidates + investigator decisions | Verified (functionally) | Real two-camera footage. **Accuracy unmeasured**; see `08-reid-osnet-evaluation.md` |
+| Running / fall / altercation heuristics | Partial | Logic tests pass. Reference precision/recall for running was 0/0. Altercation missed a real fight clip |
+| Loitering / line / occupancy rules | Tested | Logic tests; loitering seen on real footage |
+| AI accuracy evaluation tooling | Tested | `evaluation/` scorer verified against hand-computed answers; runner plumbing run; test-split safeguards tested |
+| **AI accuracy on department footage** | **Unverified** | Needs labelled footage (`07-ai-evaluation-framework.md`) |
+
+### Live CCTV
+
+| Feature | Status | Evidence |
+|---|---|---|
+| RTSP probe, recording to evidence, live analysis (direct RTSP) | Tested | `test_rtsp.py`: 4/4 against a real MediaMTX RTSP server |
+| Same, through the deployed gateway (MediaMTX in Compose, internal credentials, auth hook) | Verified (simulated camera) | Stack checks 2.4, 2.9, 2.11 |
+| Live-view authorisation (HLS + WebRTC/WHEP tokens; forged, missing and wrong-camera tokens denied) | Verified | Stack checks 2.6–2.8; the MediaMTX log confirms the backend hook denied them |
+| Stop recording early; camera lost mid-recording keeps the captured part | Verified (simulated camera) | Stack checks 2.10, 2.12 |
+| WebRTC media actually playing in a workstation browser | **Unverified** | Blocked: the browser does not trust Caddy's internal CA (deployment step: distribute the CA) |
+| Real IP cameras (vendor RTSP quirks, long-GOP codecs, clock drift, load) | **Unverified** | Needs department cameras: Level 3 in `10-live-cctv-verification.md` |
+
+### Investigation features, assistant, reports
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Event review workflow, manual events, timeline with filters and corrections, coverage gaps, side-by-side compare | Verified | e2e tests + dev UI |
+| Case-scoped assistant: deterministic cited findings, intents, unverifiable claims | Verified | tests; all 8 example questions on a real case |
+| Local LLM narrative with grounding checks and 90 s deadline | Verified | Real Ollama runs; the verifier caught invented times |
+| External LLM gate + data minimisation | Tested | Unit test; not run against a real external provider (by design) |
+| Versioned PDF reports, export logging | Verified | test + manual PDF review |
+| Supervisor approval of reports | Not implemented | Plan B |
+
+### Deployment
+
+| Item | Status | Evidence |
+|---|---|---|
+| Docker Compose images build; stack starts; migrations run | Verified | Built and run on Docker Desktop, **linux/arm64**, on 2026-11-28 |
+| x86-64 Linux server, NVIDIA GPU (CUDA) worker | **Unverified** | No such hardware available |
+| Performance at department scale | **Unverified** | Measured only on an M4 Max dev machine (`05-hardware-and-limitations.md`) |
+
+## Changes in this session
+
+1. Diagnosed the Docker pull failure as a transient stall right after Docker Desktop started; no config change was needed.
+   RTSP tests now run (previously skipped).
+2. **Fixed: live recordings could contain little or no decodable video** when the camera's keyframe
+   interval exceeded the requested duration. Found only by testing against real RTSP.
+   - The requested duration is now timed from footage actually written.
+   - Recordings are fragmented MP4, so a crash or camera loss keeps the captured part.
+   - No keyframe within 30 s fails clearly.
+   - A stream that ends early is kept, with a warning.
+3. **Fixed: camera probe bypassed the gateway**, which reported deployed cameras as offline. All
+   server-side reads now go through MediaMTX.
+4. **Fixed: HLS fallback was routed to the wrong MediaMTX port** (now `/live-hls/`).
+5. Added the AI evaluation framework (`evaluation/`, doc 07), the OSNet assessment (doc 08), four
+   implementation plans (doc 09) and the live-CCTV verification procedure (doc 10).
+6. Test footage and model weights are excluded from git; `scripts/make_test_fixtures.sh` regenerates the clips.
+
+## Test totals
+
+- **Backend:** 51 passed, 0 skipped. This includes 4 live-RTSP tests and 6 evaluation-metric tests.
+- **Frontend:** typecheck and build clean.
 
 ## Next steps (priority order)
-1. On a host with working registry access: `docker compose build && up`, run `pytest -m rtsp` against MediaMTX, verify WebRTC viewing through Caddy.
-2. Label footage from the department and measure detector/heuristic precision/recall; tune or disable heuristics accordingly.
-3. Replace ImageNet ResNet50 with purpose-trained Re-ID weights (OSNet/Market-1501) behind the same interface; re-measure.
-4. MFA / AD integration; retention & disposal workflow; report approval (supervisor sign-off).
-5. pgvector for very large cases; frontend component tests (Playwright).
+
+1. Distribute or trust the internal CA on one workstation and confirm WebRTC playback (check 2.8 in a real browser).
+2. Level 3 site acceptance on real department cameras.
+3. Collect and label the evaluation dataset; run the dev evaluation; freeze the config; run test; publish the accuracy register.
+4. Independent security review / penetration test; implement MFA (plan C), then AD (plan D).
+5. OSNet A/B (after the licence review); report approval (plan B); retention/disposal (plan A).
+6. Trim unused packages (`sentence-transformers`, `transformers`) from `requirements.lock.txt` to slim the image.

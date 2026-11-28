@@ -40,7 +40,10 @@
 	}
 	# Live video (WebRTC WHEP / HLS) from MediaMTX; access is checked per request by the backend auth hook.
 	handle_path /live/* {
-		reverse_proxy mediamtx:8889
+		reverse_proxy mediamtx:8889   # WebRTC (WHEP)
+	}
+	handle_path /live-hls/* {
+		reverse_proxy mediamtx:8888   # HLS fallback
 	}
 	handle {
 		root * /srv

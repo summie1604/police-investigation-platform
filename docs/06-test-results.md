@@ -3,9 +3,11 @@
 Run: 2026-11-28, Apple M4 Max, Python 3.12, PostgreSQL 16 (Docker), real YOLOv8n / ByteTrack / ResNet50 on real
 CCTV footage (fixtures cut from the reference projects' test videos). Command: `cd backend && .venv/bin/python -m pytest -q`.
 
-**Result: 42 passed, 3 skipped, 0 failed** (34 s). Frontend: `tsc --noEmit` clean, `vite build` succeeds.
+**Latest (second session): 51 passed, 0 skipped, 0 failed** — including 4 live-RTSP tests against a real MediaMTX server and 6 evaluation-metric tests. Compose stack checks are recorded in `10-live-cctv-verification.md` / `PROGRESS.md`.
 
-The 3 skipped tests need a live RTSP server. Docker Desktop on the build machine routes image pulls through a
+First session: 42 passed, 3 skipped (RTSP), 0 failed. Frontend: `tsc --noEmit` clean, `vite build` succeeds.
+
+(First session) The 3 skipped tests needed a live RTSP server; they now run and pass. Docker Desktop on the build machine routes image pulls through a
 proxy that stalled, so the MediaMTX image could not be pulled. They are skipped, not faked. The record/analyse
 job paths they cover are exercised by `test_record_and_analyse_jobs_with_simulated_live_source`; only the
 RTSP transport and the probe against a real stream remain unverified here.

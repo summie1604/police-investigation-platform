@@ -71,7 +71,8 @@ def test_record_live_stream_to_new_evidence(alice, stream):
     evs = alice.get(f"/api/cases/{case['id']}/evidence").json()
     assert len(evs) == 1 and evs[0]["acquisition"] == "live_recording"
     rec = evs[0]["recording"]
-    assert rec["start_source"] == "server_clock" and 4 <= rec["duration_s"] <= 8
+    assert rec["start_source"] == "server_clock" and rec["duration_s"] is not None and 6 <= rec["duration_s"] <= 16  # >= requested; overshoot <= one GOP (8 s here) + polling
+    assert evs[0]["processing_status"] == "ready"  # decodable footage, not just bytes
     custody = alice.get(f"/api/evidence/{evs[0]['id']}/custody").json()
     assert custody[0]["action"] == "recorded_from_live" and custody[0]["details"]["authorisation"] == "Warrant 2026/77"
     assert alice.post(f"/api/evidence/{evs[0]['id']}/verify").json()["ok"]
@@ -121,7 +122,7 @@ def test_record_and_analyse_jobs_with_simulated_live_source(alice):
     assert time.monotonic() - t0 >= 4.5  # captured in real time like a live feed
     assert alice.get(f"/api/jobs/{job['id']}").json()["status"] == "succeeded"
     ev = alice.get(f"/api/cases/{case['id']}/evidence").json()[0]
-    assert ev["acquisition"] == "live_recording" and 4 <= ev["recording"]["duration_s"] <= 6
+    assert ev["acquisition"] == "live_recording" and 5 <= ev["recording"]["duration_s"] <= 15  # >= requested (minus frame rounding); overshoot <= one GOP + polling
     assert ev["recording"]["start_source"] == "server_clock"
     assert alice.get(f"/api/evidence/{ev['id']}/custody").json()[0]["details"]["authorisation"] == "Test authority 1"
 

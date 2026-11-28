@@ -140,3 +140,15 @@ def gateway_url(stream_path: str) -> str:
     base = get_settings().mediamtx_internal_url
     scheme, rest = base.split("://", 1)
     return f"{scheme}://{user}:{pw}@{rest.rstrip('/')}/{stream_path}"
+
+
+def source_url(cam) -> str:
+    """URL the server uses to read a camera. When the MediaMTX gateway is deployed, ALL server-side reads
+    (probe, recording, analysis) go through it — only the gateway sits on the camera network."""
+    from app.config import get_settings
+    if get_settings().environment != "test" and mediamtx_api("GET", "/v3/paths/list")[0] == 200:
+        return gateway_url(cam.stream_path)
+    url = decrypt_url(cam.rtsp_url_encrypted)
+    if not url:
+        raise RuntimeError("camera has no stream URL configured")
+    return url

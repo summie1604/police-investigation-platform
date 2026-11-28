@@ -100,10 +100,9 @@ def update_camera(camera_id: uuid.UUID, body: CameraUpdate, auth: AuthContext = 
 def probe(camera_id: uuid.UUID, auth: AuthContext = Depends(require_password_current), db: Session = Depends(get_db)):
     """Connect to the RTSP stream, read one frame, disconnect. Updates connection status."""
     cam = _get(db, auth, camera_id)
-    url = cam_svc.decrypt_url(cam.rtsp_url_encrypted)
-    if not url:
+    if not cam.rtsp_url_encrypted:
         raise HTTPException(409, "Camera has no stream URL")
-    result = cam_svc.probe_rtsp(url)
+    result = cam_svc.probe_rtsp(cam_svc.source_url(cam))
     cam.status = "online" if result["ok"] else "offline"
     cam.last_checked_at, cam.last_error = utcnow(), result.get("error")
     cam.stream_info = result if result["ok"] else cam.stream_info
@@ -122,7 +121,7 @@ def live_token(camera_id: uuid.UUID, auth: AuthContext = Depends(require_passwor
     from app.config import get_settings
     base = get_settings().mediamtx_public_base.rstrip("/")
     return {"token": token, "expires_at": exp, "webrtc_url": f"{base}/{cam.stream_path}/whep?token={token}",
-            "hls_url": f"{base}/{cam.stream_path}/index.m3u8?token={token}", "stream_path": cam.stream_path}
+            "hls_url": f"{base}-hls/{cam.stream_path}/index.m3u8?token={token}", "stream_path": cam.stream_path}
 
 
 @router.post("/mediamtx/auth")
