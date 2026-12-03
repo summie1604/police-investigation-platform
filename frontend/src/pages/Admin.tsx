@@ -14,7 +14,7 @@ export function Users() {
   const update = async (u: User, patch: any) => { try { await api.patch(`/api/users/${u.id}`, patch); reload(); } catch (x: any) { setErr(x.message); } };
   return (
     <div className="page">
-      <PageHead title="User Management" sub="Administrators manage accounts but do not get access to case data." />
+      <PageHead eyebrow="Administration" title="User Management" sub="Administrators manage accounts but do not get access to case data." />
       <Panel title="Add user"><div className="grid g4">
         <Field label="Username"><input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></Field>
         <Field label="Full name"><input value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /></Field>
@@ -48,7 +48,7 @@ export function SystemSettings() {
   const save = async (value: any) => { setErr(null); try { await api.put("/api/settings/llm", { value }); reload(); } catch (x: any) { setErr(x.message); } };
   return (
     <div className="page">
-      <PageHead title="System Settings" />
+      <PageHead eyebrow="Administration" title="System Settings" sub="Platform-wide switches. Changes are recorded in the audit log." />
       <div className="grid g2">
         <Panel title="AI assistant language model">
           <dl className="kv"><dt>Provider</dt><dd><Badge value={data.llm.provider} /></dd><dt>Local Ollama</dt><dd>{data.ollama_reachable ? <Badge value="reachable" tone="ok" /> : <Badge value="not reachable" tone="warn" />} {data.ollama_model}</dd>

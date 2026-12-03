@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { motion } from "motion/react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import { fmtBytes, fmtMedia, fmtTime, fromLocalInput, label, toLocalInput } from "../api/format";
@@ -8,6 +9,7 @@ import { Badge, Field, Hash, Loading, Panel } from "../components/ui";
 import VideoPlayer, { PlayerHandle } from "../components/VideoPlayer";
 import { Counts, ExhibitTimeline, FindingCard, Icon, IncidentCard, MissedForm, Skeleton } from "../components/fight";
 import { useData } from "../state/useData";
+import { ease, Glyph, PillTabs, Swap, Window } from "../components/fx";
 import type { DetectorList } from "../api/detectors";
 import ExperimentalDetections from "./ExperimentalDetections";
 import InvestigationResults from "./InvestigationResults";
@@ -28,9 +30,10 @@ export default function EvidenceViewer() {
   return (
     <div className="page">
       <div className="crumbs"><Link to={`/cases/${caseId}/evidence`}>{ev.case_number ? `${ev.case_number} · ` : ""}Evidence register</Link><span aria-hidden="true">/</span><span>{ev.evidence_number}</span></div>
-      <div className="rec-head">
+      <motion.div className="rec-head" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
         <div>
-          <h1>{ev.description?.split(/[.:(]/)[0]?.trim() && ev.description.length < 90 ? ev.description.split(/[.:(]/)[0].trim() : ev.original_filename}</h1>
+          <div className="eyebrow">{isVideo ? "CCTV recording" : label(ev.kind)} · {ev.evidence_number}</div>
+          <h1 style={{ marginTop: 10 }}>{ev.description?.split(/[.:(]/)[0]?.trim() && ev.description.length < 90 ? ev.description.split(/[.:(]/)[0].trim() : ev.original_filename}</h1>
           <div className="rec-meta">
             <span>{ev.evidence_number}</span>
             {rec?.camera_label && <span><Icon name="scan" sm />{rec.camera_label}</span>}
@@ -39,20 +42,18 @@ export default function EvidenceViewer() {
           </div>
         </div>
         <div className="row"><a className="btn" href={`/api/evidence/${ev.id}/content?download=true`}><Icon name="download" sm />Download original</a></div>
-      </div>
+      </motion.div>
       {ev.status_message && ["failed", "invalid"].includes(ev.processing_status) && <div className="banner red">{ev.status_message}</div>}
-      {isVideo && <nav className="tabs" aria-label="Recording sections">
-        <button className={tab === "investigation" ? "active" : ""} onClick={() => setTab("investigation")}>Investigation results</button>
-        <button className={tab === "fight" ? "active" : ""} onClick={() => setTab("fight")}>Fight detection</button>
-        <button className={tab === "record" ? "active" : ""} onClick={() => setTab("record")}>Evidence record &amp; custody</button>
-        <button className={tab === "other" ? "active" : ""} onClick={() => setTab("other")}>People, objects &amp; other detections</button>
-        {expOn.length > 0 && <button className={tab === "experimental" ? "active" : ""} onClick={() => setTab("experimental")}>Experimental detections</button>}
-      </nav>}
+      {isVideo && <PillTabs id="rec-tabs" label="Recording sections" value={tab} onChange={setTab} items={[
+        ["investigation", "Investigation results"], ["fight", "Fight detection"], ["record", "Evidence record & custody"],
+        ["other", "People, objects & other detections"], ...(expOn.length > 0 ? [["experimental", "Experimental detections"] as [string, string]] : [])]} />}
+      <Swap k={isVideo ? tab : "record"}>
       {isVideo && tab === "investigation" ? <InvestigationResults ev={ev} onOpen={(t) => { setTab(t); window.scrollTo({ top: 0 }); }} />
         : isVideo && tab === "fight" ? <FightWorkspace ev={ev} caseId={caseId!} />
         : isVideo && tab === "other" ? <OtherAnalysis ev={ev} caseId={caseId!} onChange={reload} />
         : isVideo && tab === "experimental" && expOn.length > 0 ? <ExperimentalDetections ev={ev} enabled={expOn} />
           : <RecordTab ev={ev} caseId={caseId!} onChange={reload} />}
+      </Swap>
     </div>
   );
 }
@@ -103,13 +104,11 @@ function FightWorkspace({ ev, caseId }: { ev: Evidence; caseId: string }) {
     </>}
     <div className="ws">
       <div className="stack">
-        {playable ? <div className="card" style={{ padding: 12 }}>
-          <VideoPlayer ref={player} src={`/api/recordings/${rec.id}/playback`} recordingId={rec.id} duration={rec.duration_s} showOverlay={false} hideScrub fps={rec.fps} onTime={setNow} />
-          <div className="spread" style={{ padding: "10px 4px 2px" }}>
-            <span className="small">At {clock(now)} of {clock(rec.duration_s)}</span>
-            <button className="ghost" onClick={() => setMissedOpen(true)}><Icon name="flag" sm />Report a missed fight here</button>
-          </div>
-        </div> : <div className="banner">{rec.playback_status === "failed" ? "A browser playback copy could not be made. Download the original to view it." : "Preparing a browser-playable copy. The original file is not modified."}</div>}
+        {playable ? <Window title={<span className="mono">{rec.camera_label || ev.evidence_number} · {clock(now)} / {clock(rec.duration_s)}</span>} live={running ? true : undefined}
+          right={<button className="ghost" style={{ padding: "4px 10px", fontSize: 12.5 }} onClick={() => setMissedOpen(true)}><Icon name="flag" sm />Report a missed fight here</button>}>
+          <div className="hud"><span className="hud-tag">{ev.evidence_number}</span><span className="hud-time">{clock(now)}</span>
+          <VideoPlayer ref={player} src={`/api/recordings/${rec.id}/playback`} recordingId={rec.id} duration={rec.duration_s} showOverlay={false} hideScrub fps={rec.fps} onTime={setNow} /></div>
+        </Window> : <div className="banner">{rec.playback_status === "failed" ? "A browser playback copy could not be made. Download the original to view it." : "Preparing a browser-playable copy. The original file is not modified."}</div>}
         {missedOpen && <MissedForm recId={rec.id} now={now} duration={rec.duration_s || 0} onCancel={() => setMissedOpen(false)} onSaved={() => { setMissedOpen(false); reload(); reloadAn(); }} />}
         {d.run_id && <section className="stack" aria-label="Potential incidents">
           <div className="spread"><h2 style={{ margin: 0 }}>{ov.incidents.length ? "Potential fight incidents" : "No potential fight incidents"}</h2>
@@ -119,8 +118,8 @@ function FightWorkspace({ ev, caseId }: { ev: Evidence; caseId: string }) {
         </section>}
       </div>
       <aside className="stack" aria-label="AI Detection Analyst">
-        <div className="card">
-          <div className="card-title"><h2>AI Detection Analyst</h2>
+        <div className="card analyst-card">
+          <div className="card-title"><h2 style={{ display: "flex", alignItems: "center", gap: 10 }}><span className="ai-orb"><Glyph name="radar" sm /></span>AI Detection Analyst</h2>
             {an?.run && <span className="small">Measurements only</span>}</div>
           <p className="note">It doesn't detect fights. It checks the footage for conditions that make the detector struggle, and explains what the detector may have missed. Every statement says whether it was measured or only suggested.</p>
           {pend && ["queued", "running"].includes(pend.status) && <div style={{ marginTop: 12 }}><div className="small" style={{ marginBottom: 6 }}><span className="status-dot live" /> {pend.status === "queued" ? "Waiting to start" : pend.progress_message || "Analysing"}</div>
@@ -311,7 +310,12 @@ function RecordingTime({ ev, onChange }: { ev: Evidence; onChange: () => void })
 function Custody({ id }: { id: string }) {
   const { data } = useData(() => api.get<any[]>(`/api/evidence/${id}/custody`), [id]);
   return <Panel title="Chain of custody" flush>
-    <table><tbody>{data?.map((c) => <tr key={c.id}><td className="faint mono" style={{ whiteSpace: "nowrap" }}>{fmtTime(c.at)}</td><td>{label(c.action)}<div className="faint">{c.actor?.full_name || "system"}</div></td>
-      <td>{c.sha256_observed && <Hash value={c.sha256_observed} />}</td></tr>)}</tbody></table>
+    <div className="custody">{data?.map((c) => <div key={c.id} className="custody-row">
+      <span className="custody-dot" aria-hidden="true" />
+      <div style={{ minWidth: 0 }}>
+        <div className="spread" style={{ gap: 10 }}><b>{label(c.action)}</b><span className="faint mono" style={{ fontSize: 12 }}>{fmtTime(c.at)}</span></div>
+        <div className="faint">{c.actor?.full_name || "system"}</div>
+        {c.sha256_observed && <div style={{ marginTop: 6 }}><Hash value={c.sha256_observed} /></div>}
+      </div></div>)}</div>
   </Panel>;
 }

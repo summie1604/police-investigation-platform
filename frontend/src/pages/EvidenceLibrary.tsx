@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import { fmtBytes, fmtTime } from "../api/format";
 import type { Evidence } from "../api/types";
-import { Badge, Empty, Hash, Loading, PageHead, Panel } from "../components/ui";
+import { Badge, Empty, Hash, Loading, PageHead, Panel, Search } from "../components/ui";
 import { useData } from "../state/useData";
 
 export default function EvidenceLibrary() {
@@ -11,9 +11,9 @@ export default function EvidenceLibrary() {
   const { data, error } = useData(() => api.get<Evidence[]>("/api/evidence", { q, kind }), [q, kind]);
   return (
     <div className="page">
-      <PageHead title="Evidence Library" sub="All evidence in the investigations you are assigned to" />
+      <PageHead eyebrow="Chain of custody" title="Evidence Library" sub="All evidence in the investigations you are assigned to" />
       <div className="row" style={{ marginBottom: 12 }}>
-        <input placeholder="Filename, evidence number or SHA-256" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 360 }} />
+        <Search placeholder="Filename, evidence number or SHA-256" value={q} onChange={setQ} width={380} />
         <select value={kind} onChange={(e) => setKind(e.target.value)} style={{ maxWidth: 160 }}><option value="">All types</option>{["video", "image", "document"].map((k) => <option key={k}>{k}</option>)}</select>
       </div>
       <Panel flush>{!data ? <Loading error={error} /> : data.length ? <table><thead><tr><th>Case</th><th>No.</th><th>File</th><th>Type</th><th>Size</th><th>Uploaded</th><th>SHA-256</th><th>Status</th></tr></thead><tbody>

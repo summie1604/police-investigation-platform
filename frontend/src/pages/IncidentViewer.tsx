@@ -2,7 +2,9 @@
 // investigator's decision sit beside it.
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { motion } from "motion/react";
 import { api } from "../api/client";
+import { ease, Glyph, RingMeter, Window } from "../components/fx";
 import type { Evidence } from "../api/types";
 import { Analysis, clock, clockPrecise, FightOverview, frameUrl, span, STATE_LABEL } from "../api/fight";
 import { DecisionPanel, FindingCard, Icon, Skeleton } from "../components/fight";
@@ -58,20 +60,25 @@ export default function IncidentViewer() {
   const phase = now < inc.start - 0.1 ? "before" : now > inc.end + 0.1 ? "after" : "during";
   return <div className="page">
     <div className="crumbs"><Link to={`/cases/${caseId}/evidence/${evidenceId}?tab=fight`}>{ev.evidence_number} · Fight detection</Link><span aria-hidden="true">/</span><span>Incident {inc.number}</span></div>
-    <div className="rec-head">
-      <div><h1>Incident {inc.number} · {inc.indication.label}</h1>
+    <motion.div className="rec-head inc-head" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+      <RingMeter value={inc.peak} text={inc.peak.toFixed(2)} label={`Highest detector score ${inc.peak.toFixed(2)}`} size={76} />
+      <div style={{ flex: 1, minWidth: 0 }}><div className="eyebrow">Potential incident · {ev.evidence_number}</div>
+        <h1 style={{ marginTop: 10 }}><span className="grad-text">Incident {inc.number}</span> · {inc.indication.label}</h1>
         <div className="rec-meta"><span><Icon name="timer" sm />{span(inc.start, inc.end)} ({Math.round(inc.duration)} s)</span>
           <span className={`state ${inc.state}`}>{STATE_LABEL[inc.state]}</span>
           <span>Highest detector score {inc.peak.toFixed(2)}</span></div></div>
       <div className="row">
-        {others.length > 0 && others.map((o) => <button key={o.number} className="ghost" onClick={() => nav(`/cases/${caseId}/evidence/${evidenceId}/incidents/${o.number}`)}>Incident {o.number}</button>)}
+        {others.length > 0 && <span className="faint" style={{ fontSize: 12.5 }}>Jump to</span>}
+        {others.map((o) => <button key={o.number} className={`inc-chip ${o.state}`} onClick={() => nav(`/cases/${caseId}/evidence/${evidenceId}/incidents/${o.number}`)}><i />Incident {o.number}</button>)}
       </div>
-    </div>
+    </motion.div>
     <div className="viewer">
       <div className="stack">
-        <div className="card" style={{ padding: 12 }}>
+        <Window title={<span className="mono">{rec.camera_label || ev.evidence_number} · incident {inc.number}</span>} live={playing ? true : "idle"}
+          right={<span className={`phase-pill ${phase}`}>{phase === "during" ? "IN INCIDENT" : phase.toUpperCase()}</span>}>
+          <div className="hud"><span className="hud-tag">INCIDENT {inc.number} · {span(inc.start, inc.end)}</span><span className="hud-time">{clockPrecise(now)}</span>
           <VideoPlayer ref={player} src={`/api/recordings/${rec.id}/playback`} recordingId={rec.id} duration={rec.duration_s} showOverlay={false} hideScrub
-            fps={rec.fps} onTime={setNow} onPlayState={setPlaying} />
+            fps={rec.fps} onTime={setNow} onPlayState={setPlaying} /></div>
           <div className="transport">
             <div className="row" style={{ gap: 6 }}>
               <button onClick={() => player.current?.step(-1)} aria-label="Previous frame" title="Previous frame (,)"><Icon name="prevf" sm /></button>
@@ -89,34 +96,35 @@ export default function IncidentViewer() {
               {RATES.map((r) => <button key={r} className={rate === r ? "on" : ""} onClick={() => { setRate(r); player.current?.setRate(r); }}>{r}×</button>)}
             </div>
           </div>
-        </div>
+        </Window>
 
         <div className="card">
-          <div className="card-title"><h2>What the detector saw, second by second</h2><span className="small">{clock(lo)} – {clock(hi)}</span></div>
+          <div className="card-title"><h2>What the detector saw, second by second</h2><span className="small mono">{clock(lo)} – {clock(hi)}</span></div>
           <div style={{ position: "relative" }}>
             <div className="windows" aria-label="Detector score for each 4-second window">
-              {wins.map((w) => <button key={w.start} className={`${w.score >= ov.thresholds.incident ? "hi" : ""}${now >= w.start && now < w.start + 2 ? " cur" : ""}`}
+              <span className="win-thr" style={{ bottom: `${ov.thresholds.incident * 100}%` }}><b>{ov.thresholds.incident}</b></span>
+              {wins.map((w, k) => <motion.button initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.5, delay: Math.min(0.6, k * 0.012), ease }} key={w.start} className={`${w.score >= ov.thresholds.incident ? "hi" : ""}${now >= w.start && now < w.start + 2 ? " cur" : ""}`}
                 style={{ height: `${Math.max(4, w.score * 100)}%` }} onClick={() => seek(w.start)}
                 title={`${span(w.start, w.end)}: score ${w.score.toFixed(2)}`} aria-label={`${span(w.start, w.end)}, score ${w.score.toFixed(2)}`} />)}
             </div>
             <div style={{ position: "absolute", top: 0, bottom: 0, left: pct(inc.start), width: `calc(${pct(inc.end)} - ${pct(inc.start)})`, boxShadow: "inset 0 0 0 1.5px var(--manila-line)", borderRadius: 6, pointerEvents: "none" }} />
             {now >= lo && now <= hi && <div className="playhead" style={{ left: pct(now), top: -4, bottom: -4 }} />}
           </div>
-          <div className="spread small" style={{ marginTop: 8 }}><span>Each bar is one 4-second stretch the detector scored. Gold bars reached {ov.thresholds.incident}, the level that raises an incident.</span></div>
+          <div className="spread small" style={{ marginTop: 8 }}><span>Each bar is one 4-second stretch the detector scored. Glowing bars reached {ov.thresholds.incident}, the level that raises an incident.</span></div>
         </div>
 
         <div className="card">
           <div className="card-title"><h2>Before, during and after</h2><span className="small">Same camera, same scale</span></div>
           <div className="registered">{stills.map(([l, t]) => <figure key={l}>
-            <button className={Math.abs(now - t) < 1 ? "cur" : ""} onClick={() => seek(t)} aria-label={`${l}, ${clock(t)}`}><img src={frameUrl(rec.id, t, 640)} alt={`${l} at ${clock(t)}`} /></button>
+            <button className={`hud-lite${Math.abs(now - t) < 1 ? " cur" : ""}`} onClick={() => seek(t)} aria-label={`${l}, ${clock(t)}`}><img src={frameUrl(rec.id, t, 640)} alt={`${l} at ${clock(t)}`} /></button>
             <figcaption><span>{l}</span><span>{clock(t)}</span></figcaption></figure>)}</div>
         </div>
       </div>
 
       <aside className="stack">
         <DecisionPanel key={inc.key + (inc.review?.id || "")} recId={rec.id} inc={inc} onSaved={() => { reload(); reloadAn(); }} />
-        <div className="card">
-          <div className="card-title"><h2>AI analyst observations</h2><span className="small">{findings.length}</span></div>
+        <div className="card analyst-card">
+          <div className="card-title"><h2 style={{ display: "flex", alignItems: "center", gap: 10 }}><span className="ai-orb"><Glyph name="radar" sm /></span>AI analyst observations</h2><span className="small">{findings.length}</span></div>
           {an?.pending && ["queued", "running"].includes(an.pending.status) && <p className="note"><span className="status-dot live" /> The analyst is looking at this recording now.</p>}
           {findings.length === 0 ? <p className="note">{an?.run ? "The analyst measured nothing unusual about this incident's footage." : "No analysis yet."}</p>
             : <div className="finds">{findings.map((f) => <FindingCard key={f.id} f={f} recId={rec.id} onSeek={seek} onChanged={reloadAn} />)}</div>}

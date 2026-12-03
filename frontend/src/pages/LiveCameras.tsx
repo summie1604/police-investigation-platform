@@ -11,7 +11,7 @@ export default function LiveCameras() {
   const [adding, setAdding] = useState(false);
   return (
     <div className="page">
-      <PageHead title="Live Cameras" sub="Viewing, recording and AI analysis are separate, individually authorised operations."
+      <PageHead eyebrow="Live CCTV" title="Live Cameras" sub="Viewing, recording and AI analysis are separate, individually authorised operations."
         actions={<button className="primary" onClick={() => setAdding(!adding)}>{adding ? "Cancel" : "Register camera"}</button>} />
       {adding && <AddCamera cases={cases || []} onDone={() => { setAdding(false); reload(); }} />}
       {!cams ? <Loading error={error} /> : cams.length ? <div className="grid g2">{cams.map((c) => <CameraCard key={c.id} cam={c} cases={cases || []} onChange={reload} />)}</div>
@@ -53,10 +53,10 @@ function CameraCard({ cam, cases, onChange }: { cam: Camera; cases: Case[]; onCh
         <button onClick={() => act(() => api.post(`/api/cameras/${cam.id}/probe`), "Connection tested.")}>Test connection</button>
         <button onClick={() => setViewing(!viewing)}>{viewing ? "Stop viewing" : "View live"}</button>
       </div>
-      <div className="grid g3" style={{ marginTop: 10 }}>
+      <div className="grid g3" style={{ marginTop: 10, alignItems: "end" }}>
         <Field label="Investigation"><select value={caseId} onChange={(e) => setCaseId(e.target.value)}><option value="">Select…</option>{cases.map((c) => <option key={c.id} value={c.id}>{c.case_number}</option>)}</select></Field>
         <Field label="Duration (s)"><input type="number" min={5} max={14400} value={dur} onChange={(e) => setDur(+e.target.value)} /></Field>
-        <Field label="Recording authorisation ref"><input value={auth} onChange={(e) => setAuth(e.target.value)} placeholder="warrant / authority ref" /></Field>
+        <Field label="Authorisation ref"><input value={auth} onChange={(e) => setAuth(e.target.value)} placeholder="warrant / authority ref" /></Field>
       </div>
       <div className="row" style={{ marginTop: 8 }}>
         {cam.recording_active ? <button className="danger" onClick={() => act(() => api.post(`/api/cameras/${cam.id}/recording/stop`), "Stopping; captured footage is kept.")}>Stop recording</button>

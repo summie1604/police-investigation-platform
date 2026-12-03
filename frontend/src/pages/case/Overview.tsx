@@ -69,12 +69,12 @@ function Members({ c }: { c: Case }) {
     <Panel title="Assigned investigators" flush>
       <table><tbody>{data?.map((m) => <tr key={m.user.id}><td>{m.user.full_name}<div className="faint">{m.user.badge_number}</div></td><td>{m.case_role}</td>
         <td style={{ textAlign: "right" }}>{c.my_role === "lead" && <button className="ghost" onClick={() => remove(m.user.id)}>Remove</button>}</td></tr>)}</tbody></table>
-      {c.my_role === "lead" && <div className="row" style={{ padding: 12 }}>
-        <select value={uid} onChange={(e) => setUid(e.target.value)} style={{ flex: 2 }}><option value="">Add user…</option>{dir?.map((u) => <option key={u.id} value={u.id}>{u.full_name} ({u.username})</option>)}</select>
-        <select value={role} onChange={(e) => setRole(e.target.value)} style={{ flex: 1 }}>{["lead", "investigator", "reviewer", "viewer"].map((r) => <option key={r}>{r}</option>)}</select>
+      {c.my_role === "lead" && <div className="row" style={{ padding: "12px 20px 18px", flexWrap: "nowrap" }}>
+        <select value={uid} onChange={(e) => setUid(e.target.value)} style={{ flex: "1 1 150px", minWidth: 0 }}><option value="">Add user…</option>{dir?.map((u) => <option key={u.id} value={u.id}>{u.full_name} ({u.username})</option>)}</select>
+        <select value={role} onChange={(e) => setRole(e.target.value)} style={{ flex: "0 0 128px" }}>{["lead", "investigator", "reviewer", "viewer"].map((r) => <option key={r}>{r}</option>)}</select>
         <button disabled={!uid} onClick={add}>Add</button>
       </div>}
-      {err && <div className="err" style={{ padding: "0 12px 12px" }}>{err}</div>}
+      {err && <div className="err" style={{ padding: "0 20px 16px" }}>{err}</div>}
     </Panel>
   );
 }

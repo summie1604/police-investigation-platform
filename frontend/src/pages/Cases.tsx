@@ -3,7 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import { fmtTime, fromLocalInput } from "../api/format";
 import type { Case } from "../api/types";
-import { Badge, Empty, Field, Loading, PageHead, Panel } from "../components/ui";
+import { Badge, Empty, Field, Loading, PageHead, Panel, Search } from "../components/ui";
+import { AnimatePresence, motion } from "motion/react";
+import { ease, Glyph } from "../components/fx";
 import { useData } from "../state/useData";
 import { useAuth } from "../state/auth";
 
@@ -14,20 +16,20 @@ export default function Cases() {
   const { data, error } = useData(() => api.get<Case[]>("/api/cases", { q, status }), [q, status]);
   return (
     <div className="page">
-      <PageHead title="Investigations" sub="Only cases you are assigned to are shown"
-        actions={user?.role !== "admin" && <button className="primary" onClick={() => setShowNew(!showNew)}>{showNew ? "Cancel" : "New investigation"}</button>} />
-      {showNew && <NewCase />}
+      <PageHead eyebrow="Case management" title="Investigations" sub="Only cases you are assigned to are shown"
+        actions={user?.role !== "admin" && <button className={showNew ? "" : "primary"} onClick={() => setShowNew(!showNew)}>{showNew ? "Cancel" : <><Glyph name="plus" sm />New investigation</>}</button>} />
+      <AnimatePresence>{showNew && <motion.div key="new" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.4, ease }} style={{ overflow: "hidden" }}><NewCase /></motion.div>}</AnimatePresence>
       <div className="row" style={{ marginBottom: 12 }}>
-        <input placeholder="Search case number or title" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 320 }} />
+        <Search placeholder="Search case number or title" value={q} onChange={setQ} />
         <select value={status} onChange={(e) => setStatus(e.target.value)} style={{ maxWidth: 200 }}>
           <option value="">All statuses</option>{["open", "under_investigation", "pending_review", "closed", "archived"].map((s) => <option key={s} value={s}>{s.replace(/_/g, " ")}</option>)}
         </select>
       </div>
       <Panel flush>
         {!data ? <Loading error={error} /> : data.length ? <table><thead><tr><th>Case number</th><th>Title</th><th>Location</th><th>Incident</th><th>Status</th><th>My role</th><th>Evidence</th><th>To review</th></tr></thead><tbody>
-          {data.map((c) => <tr key={c.id}><td><Link className="mono" to={`/cases/${c.id}`}>{c.case_number}</Link></td><td>{c.title}</td><td className="muted">{c.incident_location || "—"}</td>
+          {data.map((c, i) => <motion.tr key={c.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04, duration: 0.35, ease }}><td><Link className="mono" to={`/cases/${c.id}`}>{c.case_number}</Link></td><td>{c.title}</td><td className="muted">{c.incident_location || "—"}</td>
             <td className="faint">{c.incident_start ? fmtTime(c.incident_start) + (c.incident_time_approximate ? " (approx.)" : "") : "—"}</td>
-            <td><Badge value={c.status} /></td><td>{c.my_role}</td><td className="num">{c.evidence_count}</td><td className="num">{c.pending_reviews || ""}</td></tr>)}
+            <td><Badge value={c.status} /></td><td>{c.my_role}</td><td className="num">{c.evidence_count}</td><td className="num">{c.pending_reviews ? <Badge value={String(c.pending_reviews)} tone="warn" /> : ""}</td></motion.tr>)}
         </tbody></table> : <Empty>No investigations match.</Empty>}
       </Panel>
     </div>

@@ -1,6 +1,8 @@
 // Fight-detection investigation components (Exhibit Bundle world, docs/19).
 import { ReactNode, useState } from "react";
+import { motion } from "motion/react";
 import { api } from "../api/client";
+import { CountUp, ease } from "./fx";
 import { clock, DECISIONS, EV_LABEL, Finding, FightOverview, frameUrl, Incident, Label, span, STATE_LABEL } from "../api/fight";
 
 // ---------------------------------------------------------------- icons (authored, one stroke weight)
@@ -52,7 +54,7 @@ export function Counts({ c }: { c: FightOverview["counts"] }) {
     [c.rejected, c.rejected === 1 ? "alert rejected" : "alerts rejected", "bad"],
   ];
   return <div className="counts">{items.map(([n, l, tone]) =>
-    <div key={l} className={`count ${n === 0 ? "zero" : tone}`}><b>{n}</b><span>{l}</span></div>)}</div>;
+    <div key={l} className={`count ${n === 0 ? "zero" : tone}`}><b><CountUp value={n} /></b><span>{l}</span></div>)}</div>;
 }
 
 // ---------------------------------------------------------------- exhibit timeline
@@ -65,7 +67,7 @@ export function ExhibitTimeline({ ov, now, active, onPick, onSeek, onMissed }: {
   // the detector's score per window, drawn as a soft area so the tabs read against the detector's reaction
   const pts = ov.windows.map((w) => `${((w.start + w.end) / 2 / dur) * 1000},${64 - w.score * 58}`).join(" ");
   const step = [5, 10, 15, 30, 60, 120, 300, 600, 900, 1800].find((x) => dur / x <= 8) || 3600;
-  const ticks = Array.from({ length: Math.floor(dur / step) + 1 }, (_, k) => k * step);
+  const ticks = Array.from({ length: Math.floor(dur / step) + 1 }, (_, k) => k * step).filter((t) => t === 0 || dur - t > dur * 0.06);
   return <section className="exhibit" aria-label="Whole-recording timeline">
     <div className="exhibit-top">
       <h2 style={{ margin: 0 }}>Whole recording</h2>
@@ -78,7 +80,8 @@ export function ExhibitTimeline({ ov, now, active, onPick, onSeek, onMissed }: {
     <div className="track">
       <div className="track-bed">
         {ov.windows.length > 0 && <svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
-          <polygon className="score" points={`0,64 ${pts} 1000,64`} />
+          <motion.polygon className="score" points={`0,64 ${pts} 1000,64`} fill="url(#scoreGrad)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} />
+          <motion.polyline className="score-line" points={pts} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, ease }} />
           <line className="thr" x1="0" x2="1000" y1={64 - thr * 58} y2={64 - thr * 58} />
         </svg>}
         {onSeek && <div className="track-hit" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); onSeek(((e.clientX - r.left) / r.width) * dur); }}
@@ -106,10 +109,11 @@ const DESCRIBE: Record<string, string> = {
   low: "The detector reacted only weakly here.",
 };
 export function IncidentCard({ i, recId, active, onView, onSeek }: { i: Incident; recId: string; active?: boolean; onView: () => void; onSeek: () => void }) {
-  return <article className={`inc${active ? " active" : ""}`}>
-    <button className="inc-still" style={{ padding: 0, border: 0 }} onClick={onSeek} aria-label={`Play incident ${i.number} in the player`}>
+  return <motion.article className={`inc${active ? " active" : ""}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45, ease }}>
+    <button className="inc-still hud-lite" style={{ padding: 0, border: 0 }} onClick={onSeek} aria-label={`Play incident ${i.number} in the player`}>
       <img src={frameUrl(recId, i.peak_start + 2, 432)} alt={`Still from incident ${i.number} at ${clock(i.peak_start + 2)}`} loading="lazy" />
       <span className={`num-tab ${i.state}`}>INCIDENT {i.number}</span>
+      <span className="still-time">{clock(i.peak_start + 2)}</span>
     </button>
     <div className="inc-body">
       <div className="inc-time">{span(i.start, i.end)} · {i.duration < 60 ? `${Math.round(i.duration)} seconds` : `${Math.round(i.duration / 60)} min`}</div>
@@ -121,7 +125,7 @@ export function IncidentCard({ i, recId, active, onView, onSeek }: { i: Incident
         <button className="primary" onClick={onView}>View incident <Icon name="arrow" sm /></button>
       </div>
     </div>
-  </article>;
+  </motion.article>;
 }
 
 // ---------------------------------------------------------------- AI analyst findings

@@ -1,10 +1,13 @@
 // AI Detection Analysis dashboard (docs/19): how X3D-M is performing and where it falls short, from stored data only.
 import { useState } from "react";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import { clock, Finding, frameUrl, Incident, Label, span } from "../api/fight";
 import { CATEGORY_ICON, Icon, Skeleton } from "../components/fight";
 import { useData } from "../state/useData";
+import { Badge, PageHead } from "../components/ui";
+import { CountUp, ease, Funnel, Item, PillTabs, Reveal, Swap, Window } from "../components/fx";
 
 type Row = { recording_id: string; evidence_id: string; case_id: string; evidence_number: string; name: string };
 interface Overview {
@@ -27,49 +30,63 @@ export default function DetectionAnalysis() {
   const { data, error } = useData(() => api.get<Overview>("/api/detection-analysis/overview"), []);
   const [tab, setTab] = useState<"weak" | "false" | "missed" | "recs">("weak");
   if (error) return <div className="page"><div className="err">{error}</div></div>;
-  if (!data) return <div className="page"><Skeleton h={60} /><div style={{ height: 16 }} /><Skeleton h={120} /><div style={{ height: 16 }} /><Skeleton h={320} /></div>;
+  if (!data) return <div className="page"><Skeleton h={60} /><div style={{ height: 16 }} /><Skeleton h={220} /><div style={{ height: 16 }} /><Skeleton h={320} /></div>;
   const t = data.totals;
   const link = (r: Row, extra = "") => `/cases/${r.case_id}/evidence/${r.evidence_id}${extra}`;
+  const labelled = t.confirmed + t.rejected + t.missed_reported;
   const tiles: [number | undefined, string, string?][] = [
-    [t.recordings_analysed, "recordings analysed"], [t.windows, "4-second stretches scored"], [t.high_windows, "stretches scored 0.7 or more"],
-    [t.incidents, "potential incidents raised", "lead"], [t.confirmed, "confirmed by investigators", "ok"], [t.rejected, "alerts rejected", "bad"],
-    [t.unreviewed, "incidents not yet reviewed"], [t.missed_reported, "missed fights reported"],
+    [t.recordings_analysed, "recordings analysed"], [t.unreviewed, "incidents not yet reviewed", t.unreviewed ? "lead" : ""],
+    [t.missed_reported, "missed fights reported", t.missed_reported ? "bad" : ""], [labelled, "items with an investigator label"],
   ];
   return <div className="page">
-    <div className="rec-head"><div><h1>AI Detection Analysis</h1>
-      <div className="rec-meta"><span>How the X3D-M fight detector is performing on your cases, and where it falls short.</span></div></div>
-      <div className="row"><a className="btn" href="/api/detection-analysis/dataset?fmt=csv"><Icon name="download" sm />Export evaluation dataset</a></div></div>
+    <PageHead eyebrow="Model oversight · X3D-M" title={<>AI Detection <span className="grad-text">Analysis</span></>}
+      sub="How the fight detector is performing on your cases, and where it falls short. Built from stored detector output and investigator decisions only."
+      actions={<a className="btn" href="/api/detection-analysis/dataset?fmt=csv"><Icon name="download" sm />Export evaluation dataset</a>} />
 
-    <section aria-label="Detector activity" className="counts" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
-      {tiles.map(([n, l, tone]) => <div key={l} className={`count ${!n ? "zero" : tone || ""}`}><b>{n ?? 0}</b><span>{l}</span></div>)}
-    </section>
-    <div className="card" style={{ marginBottom: 16, display: "flex", gap: 14, alignItems: "flex-start" }}>
-      <span style={{ color: "var(--manila)" }}><Icon name="info" /></span>
-      <div><h3 style={{ marginBottom: 4 }}>Why there is no accuracy score</h3>
-        <p className="note">{data.metrics_note} So far, {t.confirmed + t.rejected + t.missed_reported} item{t.confirmed + t.rejected + t.missed_reported === 1 ? " has" : "s have"} an investigator label.</p></div>
-    </div>
+    <Reveal className="an-hero" stagger={0.08}>
+      <Item><Window title="Detection pipeline" right={<span className="mono faint">all recordings in your cases</span>}>
+        <div style={{ padding: "10px 8px 6px" }}>
+          <Funnel stages={[
+            { label: "4-second stretches scored", value: t.windows ?? 0 },
+            { label: "stretches scored 0.7 or more", value: t.high_windows ?? 0 },
+            { label: "potential incidents raised", value: t.incidents ?? 0, tone: "lead", hint: "Neighbouring high stretches are merged into one incident." },
+            { label: "confirmed by investigators", value: t.confirmed ?? 0, tone: "ok" },
+          ]} />
+          <div className="row" style={{ gap: 8, marginTop: 16, paddingLeft: 108 }}>
+            <Badge value={`${t.rejected ?? 0} rejected`} tone="bad" /><Badge value={`${t.unreviewed ?? 0} awaiting review`} tone="warn" />
+          </div>
+        </div>
+      </Window></Item>
+      <Item><div className="an-tiles">
+        {tiles.map(([n, l, tone]) => <div key={l} className={`count ${!n ? "zero" : tone || ""}`}><b><CountUp value={n ?? 0} /></b><span>{l}</span></div>)}
+      </div></Item>
+    </Reveal>
 
-    <nav className="tabs" aria-label="Analysis sections">
-      <button className={tab === "weak" ? "active" : ""} onClick={() => setTab("weak")}>Where the detector struggles</button>
-      <button className={tab === "false" ? "active" : ""} onClick={() => setTab("false")}>False alarms ({data.false_alarms.length})</button>
-      <button className={tab === "missed" ? "active" : ""} onClick={() => setTab("missed")}>Missed incidents ({data.missed.length})</button>
-      <button className={tab === "recs" ? "active" : ""} onClick={() => setTab("recs")}>Recordings ({data.recordings.length})</button>
-    </nav>
+    <motion.div className="note-card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.5, ease }}>
+      <span className="ni"><Icon name="info" /></span>
+      <div><b>Why there is no accuracy score</b>
+        <p className="note" style={{ marginTop: 4 }}>{data.metrics_note} So far, {labelled} item{labelled === 1 ? " has" : "s have"} an investigator label.</p></div>
+    </motion.div>
 
-    {tab === "weak" && <div className="card">
-      <p className="note" style={{ marginBottom: 6 }}>Recurring conditions the AI Detection Analyst found in footage the detector handled. A pattern counts as confirmed only when an investigator agreed with the analyst's observation; until then it is a suggestion.</p>
-      {data.weaknesses.length === 0 ? <div className="empty">No analysis has run yet on recordings in your cases.</div> :
-        data.weaknesses.map((w) => <div key={w.category} className="pattern">
+    <PillTabs id="an-tabs" label="Analysis sections" value={tab} onChange={setTab} items={[
+      ["weak", "Where the detector struggles"], ["false", `False alarms (${data.false_alarms.length})`],
+      ["missed", `Missed incidents (${data.missed.length})`], ["recs", `Recordings (${data.recordings.length})`]]} />
+
+    <Swap k={tab}>
+    {tab === "weak" && <div>
+      <p className="note" style={{ marginBottom: 12, maxWidth: "80ch" }}>Recurring conditions the AI Detection Analyst found in footage the detector handled. A pattern counts as confirmed only when an investigator agreed with the analyst's observation; until then it is a suggestion.</p>
+      {data.weaknesses.length === 0 ? <div className="hero-empty"><h2>No analysis yet</h2><p>No analysis has run yet on recordings in your cases.</p></div> :
+        <Reveal className="pat-grid" stagger={0.06}>{data.weaknesses.map((w) => <Item key={w.category}><div className="card pat-card">
           <span className="glyph"><Icon name={CATEGORY_ICON[w.category] || "info"} /></span>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="row" style={{ gap: 10 }}><h3 style={{ margin: 0, fontSize: 16 }}>{w.label}</h3><span className={`badge ${STATUS[w.status][1]}`}>{STATUS[w.status][0]}</span></div>
             <div className="small" style={{ margin: "4px 0 8px" }}>{w.recordings} recording{w.recordings === 1 ? "" : "s"} · {w.reviewed_cases} tied to an investigator decision · investigators agreed {w.confirmed}, rejected {w.rejected}</div>
-            <p className="note" style={{ color: "#d8d2c6", maxWidth: "72ch" }}>{w.examples[0]?.explanation}</p>
-            <div className="row" style={{ marginTop: 8 }}>{w.examples.map((x) => <Link key={x.finding_id} className="btn" to={`/cases/${x.case_id}/evidence/${x.evidence_id}`} title={x.title}>
-              <img src={frameUrl(x.recording_id, (x.start + x.end) / 2, 160)} alt="" style={{ width: 54, height: 30, objectFit: "cover", borderRadius: 4 }} />{span(x.start, x.end)}</Link>)}</div>
+            <p className="note" style={{ color: "var(--text)", opacity: .86, maxWidth: "72ch" }}>{w.examples[0]?.explanation}</p>
+            <div className="row" style={{ marginTop: 10, gap: 8 }}>{w.examples.map((x) => <Link key={x.finding_id} className="thumb-chip" to={`/cases/${x.case_id}/evidence/${x.evidence_id}`} title={x.title}>
+              <img src={frameUrl(x.recording_id, (x.start + x.end) / 2, 160)} alt="" />{span(x.start, x.end)}</Link>)}</div>
           </div>
-          <div className="pattern-n">{w.findings}<div className="small" style={{ fontWeight: 400 }}>times</div></div>
-        </div>)}
+          <div className="pat-n"><b>{w.findings}</b><span>findings</span></div>
+        </div></Item>)}</Reveal>}
     </div>}
 
     {tab === "false" && <div className="stack">
@@ -105,5 +122,6 @@ export default function DetectionAnalysis() {
             <td>{clock(r.duration_s)}</td><td>{r.incidents}</td><td>{r.reviewed} of {r.incidents}</td><td>{r.missed}</td>
             <td><Link className="btn" to={link(r)}>Open <Icon name="arrow" sm /></Link></td></tr>)}</tbody></table>}
     </div>}
+    </Swap>
   </div>;
 }

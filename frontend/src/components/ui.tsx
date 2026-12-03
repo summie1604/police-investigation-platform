@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import { motion } from "motion/react";
+import { ease, Glyph } from "./fx";
 import { label } from "../api/format";
 
 const STATUS_TONE: Record<string, string> = {
@@ -14,18 +16,28 @@ export const Badge = ({ value, tone }: { value: string; tone?: string }) =>
 
 export const Panel = ({ title, actions, children, flush }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; flush?: boolean }) => (
   <section className={`panel ${flush ? "flush" : ""}`}>
-    {(title || actions) && <div className="spread" style={{ marginBottom: 10, padding: flush ? "12px 14px 0" : 0 }}>
+    {(title || actions) && <div className="spread" style={{ marginBottom: 10, padding: flush ? "18px 20px 2px" : 0 }}>
       {title ? <h2 style={{ margin: 0 }}>{title}</h2> : <span />}{actions}</div>}
     {children}
   </section>
 );
 
-export const PageHead = ({ title, sub, actions }: { title: ReactNode; sub?: ReactNode; actions?: ReactNode }) => (
-  <div className="page-head"><div><h1>{title}</h1>{sub && <div className="sub">{sub}</div>}</div>{actions && <div className="row">{actions}</div>}</div>
+export const PageHead = ({ title, sub, actions, eyebrow }: { title: ReactNode; sub?: ReactNode; actions?: ReactNode; eyebrow?: string }) => (
+  <motion.div className="page-head" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+    <div>{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h1>{title}</h1>{sub && <div className="sub">{sub}</div>}</div>
+    {actions && <div className="row">{actions}</div>}
+  </motion.div>
+);
+
+/** Search field with a leading icon. */
+export const Search = ({ value, onChange, placeholder, width = 340 }: { value: string; onChange: (v: string) => void; placeholder: string; width?: number }) => (
+  <div className="search" style={{ maxWidth: width, flex: 1 }}><Glyph name="search" sm />
+    <input aria-label={placeholder} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} /></div>
 );
 
 export const Loading = ({ error }: { error?: string | null }) =>
-  error ? <div className="err">{error}</div> : <div className="empty">Loading…</div>;
+  error ? <div className="err" style={{ padding: 16 }}>{error}</div>
+    : <div style={{ display: "grid", gap: 10, padding: 16 }} aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: 18, opacity: 1 - i * 0.25 }} />)}</div>;
 
 export const Empty = ({ children }: { children: ReactNode }) => <div className="empty">{children}</div>;
 

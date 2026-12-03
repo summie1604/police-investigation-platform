@@ -2,6 +2,12 @@ import { FormEvent, useState } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../state/auth";
 import { Field, PageHead } from "../components/ui";
+import { AnimatePresence, motion } from "motion/react";
+import { ease, Glyph, Item, Reveal } from "../components/fx";
+
+const ORBIT_CHIPS: [string, string, number, number][] = [
+  ["Object", "detection", 50, 0], ["Multi-camera", "tracking", 100, 50], ["Evidence", "integrity", 50, 100], ["Timeline", "fusion", 0, 50],
+];
 
 export default function Login() {
   const { login } = useAuth();
@@ -17,13 +23,42 @@ export default function Login() {
   };
   return (
     <div className="login">
-      <form className="panel form" onSubmit={submit}>
-        <div><h1>Investigation Platform</h1><div className="faint" style={{ marginTop: 4 }}>Authorised personnel only. All access is logged.</div></div>
+      <Reveal className="login-copy" stagger={0.09}>
+        <Item><span className="eyebrow">CCTV forensics · Restricted system</span></Item>
+        <Item><h1>Every frame.<br /><span className="grad-text">Every fact.</span></h1></Item>
+        <Item><p>Tamper-evident evidence, AI-assisted video analysis and a unified case timeline. The AI suggests leads. Investigators decide.</p></Item>
+        <Item>
+          <div className="trust">
+            <span><Glyph name="shield" sm />SHA-256 sealed evidence</span>
+            <span><Glyph name="lock" sm />Runs on your hardware</span>
+            <span><Glyph name="report" sm />Hash-chained audit log</span>
+          </div>
+        </Item>
+        <Item>
+          <div className="orbit" aria-hidden="true">
+            <div className="ring" /><div className="ring r2" /><div className="ring r3" />
+            <div className="spin"><span className="sat" style={{ left: "calc(50% - 5px)", top: -5 }} /></div>
+            <div className="spin rev"><span className="sat" style={{ left: -5, top: "calc(50% - 5px)", background: "var(--violet)", boxShadow: "0 0 14px var(--violet)" }} /></div>
+            <div className="core"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 4 15 12M20 12 12 15M12 20 9 12M4 12 12 9" /></svg></div>
+            {ORBIT_CHIPS.map(([a, b, x, y], i) => <motion.span key={a} className="chip-o" style={{ left: `${x}%`, top: `${y}%` }}
+              initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+              transition={{ opacity: { delay: 0.6 + i * 0.12 }, scale: { delay: 0.6 + i * 0.12 }, y: { duration: 4 + i, repeat: document.documentElement.dataset.perf === "lite" ? 0 : Infinity, ease: "easeInOut" } }}>
+              <b>{a}</b> {b}</motion.span>)}
+          </div>
+        </Item>
+      </Reveal>
+      <motion.form className="login-form" onSubmit={submit} initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.7, ease, delay: 0.15 }}>
+        <div>
+          <h2>Sign in</h2>
+          <div className="faint" style={{ marginTop: 6 }}>Authorised personnel only. All access is logged.</div>
+        </div>
         <Field label="Username"><input autoFocus autoComplete="username" value={u} onChange={(e) => setU(e.target.value)} /></Field>
         <Field label="Password"><input type="password" autoComplete="current-password" value={p} onChange={(e) => setP(e.target.value)} /></Field>
-        {err && <div className="err">{err}</div>}
-        <button className="primary" disabled={busy || !u || !p}>{busy ? "Signing in…" : "Sign in"}</button>
-      </form>
+        <AnimatePresence>{err && <motion.div className="err" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: [0, -6, 6, -4, 4, 0] }} exit={{ opacity: 0 }}>{err}</motion.div>}</AnimatePresence>
+        <button className="primary" style={{ justifyContent: "center", padding: "12px 16px" }} disabled={busy || !u || !p}>
+          {busy ? "Signing in…" : <>Sign in <Glyph name="arrow" sm /></>}
+        </button>
+      </motion.form>
     </div>
   );
 }
@@ -48,5 +83,5 @@ export function ChangePassword({ forced }: { forced?: boolean }) {
       <div className="row"><button className="primary">Change password</button>{forced && <button type="button" onClick={logout}>Sign out</button>}</div>
     </form>
   );
-  return forced ? <div className="login">{body}</div> : <div className="page"><PageHead title="Account" />{body}</div>;
+  return forced ? <div className="login" style={{ gridTemplateColumns: "1fr", justifyItems: "center" }}>{body}</div> : <div className="page"><PageHead title="Account" />{body}</div>;
 }

@@ -15,7 +15,7 @@ export default function DetectionReport() {
   const rec = c["1_recording"], d = c["2_detector_summary"], miss = c["5_possible_missed"];
   return <div className="page report">
     <div className="crumbs"><Link to={`/cases/${rec.case_id}/evidence/${rec.evidence_id}?tab=fight`}>{rec.evidence_number} · Fight detection</Link><span aria-hidden="true">/</span><span>Report</span></div>
-    <div className="rec-head"><div><h1>{c.title}</h1><div className="rec-meta"><span>Generated {new Date(c.generated_at).toLocaleString()} by {c.generated_by}</span></div></div>
+    <div className="rec-head"><div><div className="eyebrow">Detection analysis report</div><h1 style={{ marginTop: 10 }}>{c.title}</h1><div className="rec-meta"><span>Generated {new Date(c.generated_at).toLocaleString()} by {c.generated_by}</span></div></div>
       <div className="row"><a className="btn primary" href={`/api/detection-reports/${r.id}/pdf`}><Icon name="download" sm />Export PDF</a>
         <a className="btn" href={`/api/detection-reports/${r.id}/json`}><Icon name="download" sm />Export JSON</a></div></div>
     <div className="banner exp">{c.notice}</div>
