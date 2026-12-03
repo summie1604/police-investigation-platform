@@ -1,0 +1,40 @@
+{
+ "fight_windows": {
+  "average_precision": 0.5636,
+  "windows": 6507,
+  "positive_windows": 215
+ },
+ "firearm_frames": {
+  "average_precision": 0.6096,
+  "frames": 4530,
+  "gun_frames": 1235,
+  "empty_frames": 3295,
+  "wall_s": 258.4,
+  "device": "mps",
+  "peak_rss_mb": 602.6,
+  "median_person_ms": 11.7,
+  "median_gun_ms": 22.4,
+  "at_0.40": {
+   "tp": 674,
+   "fn": 561,
+   "fp": 261,
+   "tn": 3034,
+   "localisation_misses": 77
+  },
+  "at_0.77": {
+   "tp": 123,
+   "fn": 1112,
+   "fp": 10,
+   "tn": 3285,
+   "localisation_misses": 1
+  },
+  "cam_Cam5": {
+   "frames": 1019,
+   "gun_frames": 803
+  },
+  "cam_Cam7": {
+   "frames": 3511,
+   "gun_frames": 432
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "machine": {
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "processor": "Apple M4 Max",
+  "cpu_count": 14,
+  "ram_gb": 38.7,
+  "torch_device_main": "mps"
+ },
+ "versions": {
+  "python": "3.12.13",
+  "torch": "2.15.0",
+  "ultralytics": "8.4.220",
+  "opencv": "5.1.0",
+  "x3d_venv_torch": "2.14.1"
+ },
+ "models": {
+  "backend/models/yolov8s.pt": {
+   "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+   "bytes": 22588772
+  },
+  "backend/models/x3d_m/x3d_m_best.pt": {
+   "sha256": "5b8e4f95d3b7aa0d9df941f3fffbf07b8b35dac82ded4e994c60b91daa138a50",
+   "bytes": 36353579
+  },
+  "backend/models/experimental/weapon/cctv_gun_detector.pt": {
+   "sha256": "b51fdc4c17f977721a21296ed6b2afc4954dd14e44386459d6ff1f72ce5872c3",
+   "bytes": 52031058
+  },
+  ".devdata/models/torch/hub/checkpoints/resnet50-11ad3fa6.pth": {
+   "sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+   "bytes": 102540417
+  }
+ },
+ "model_names": {
+  "people": "~/Downloads/police-investigation-platform/backend/models/yolov8s.pt",
+  "fight": "X3D-M violence classifier",
+  "firearm": "PAWS cctv_gun_detector.pt (YanKylee/PAWS, 2026-05-06), firearm class only",
+  "firearm_expected_sha256": "b51fdc4c17f977721a21296ed6b2afc4954dd14e44386459d6ff1f72ce5872c3"
+ },
+ "configs": {
+  "analysis_params_default": {
+   "sample_fps": 5.0,
+   "events": [
+    "running",
+    "fall",
+    "altercation",
+    "loitering"
+   ],
+   "loitering_seconds": 60,
+   "lines": [],
+   "occupancy_max": null
+  },
+  "x3d": {
+   "num_frames": 32,
+   "window_s": 4.0,
+   "stride_s": 2.0,
+   "sample_step_s": 0.125,
+   "size": 224,
+   "crop": "centre",
+   "normalise": {
+    "mean": 0.45,
+    "std": 0.225
+   },
+   "review_threshold": 0.7,
+   "merge_s": 20.0
+  },
+  "weapon": {
+   "version": 1,
+   "classes": [
+    "firearm"
+   ],
+   "sample_fps": 2.0,
+   "mode": "crops",
+   "full_imgsz": 640,
+   "crop_imgsz": 640,
+   "crop_margin": 0.25,
+   "min_person_px": 24,
+   "conf": 0.4,
+   "link_margin": 0.25,
+   "vote_min": 3,
+   "vote_window_s": 4.0,
+   "merge_gap_s": 4.0,
+   "small_px": 24,
+   "low_light_luma": 60.0
+  },
+  "theft": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 8.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0
+  },
+  "verification_categories": [
+   "firearm"
+  ]
+ },
+ "ollama_models": [
+  {
+   "name": "gemma4:26b",
+   "digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+   "size": 17987581215
+  }
+ ],
+ "settings_rows_copied_from_dev": {
+  "experimental_movinet": {
+   "enabled": true,
+   "default_config": {
+    "stride_s": 1.0,
+    "flag_threshold": 0.5,
+    "frame_spacing_s": 0.5,
+    "frames_per_window": 5,
+    "damaged_white_fraction": 0.6
+   },
+   "acknowledged_experimental": true
+  },
+  "experimental_x3d": {
+   "enabled": true,
+   "acknowledged_experimental": true
+  },
+  "detection_analyst": {
+   "enabled": true,
+   "vision_enabled": false
+  },
+  "experimental_weapon": {
+   "enabled": true,
+   "vision_enabled": false
+  },
+  "experimental_theft": {
+   "enabled": true,
+   "vision_enabled": false
+  },
+  "verification": {
+   "model": "gemma4:26b",
+   "enabled": true,
+   "timeout_s": 600,
+   "categories": {
+    "firearm": true
+   },
+   "max_backlog": 200,
+   "max_attempts": 2,
+   "max_concurrent": 1
+  }
+ }
+}

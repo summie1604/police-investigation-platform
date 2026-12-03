@@ -39,7 +39,8 @@ def ci(v):
 
 
 def table(rows, widths=None, head=True, font=7.5):
-    t = Table([[Paragraph(str(c), SM) if isinstance(c, str) and len(c) > 28 else c for c in r] for r in rows],
+    t = Table([[Paragraph(str(c), SM) if isinstance(c, str) and (len(c) > 28 or (head and i == 0)) else c for c in r]
+               for i, r in enumerate(rows)],
               colWidths=widths, repeatRows=1 if head else 0)
     st = [("FONT", (0, 0), (-1, -1), "Helvetica", font), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#cccccc")),
           ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3)]
@@ -234,7 +235,7 @@ def build():
         E += [Paragraph(title, H3)] + [Paragraph("• " + x, P) for x in N[k]]
 
     E += [PageBreak(), Paragraph("10. Reproducibility", H2)] + [Paragraph(x, P) for x in N["repro"]]
-    E += [Preformatted(N["commands"], CODE)]
+    E += [Preformatted(N["commands"], CODE, maxLineLength=118, newLineChars="    ")]
     E += [Paragraph("Model files", H3), table([["File", "SHA-256", "Bytes"]] + [[k, v["sha256"], v["bytes"]] for k, v in M["models"].items()],
                                               [5.5 * cm, 9.5 * cm, 2.5 * cm], font=6)]
     E += [Paragraph("Software", H3), Paragraph(", ".join(f"{k} {v}" for k, v in M["versions"].items()) + f"; {M['machine']['platform']}", SM)]
@@ -242,7 +243,7 @@ def build():
           Preformatted(json.dumps(M["configs"], indent=1)[:6000], CODE)]
     E += [Paragraph("Execution evidence", H3)] + [Paragraph(x, P) for x in N["evidence"]]
     log = (HERE / "logs" / "run_pipeline.log").read_text().splitlines()
-    E += [Preformatted("\n".join(log[:60] + (["..."] if len(log) > 60 else [])), CODE)]
+    E += [Preformatted("\n".join(log), CODE)]
     for shot in sorted((HERE / "figures").glob("screenshot_*.png")):
         E += [Paragraph(shot.stem.replace("screenshot_", "Screenshot: ").replace("_", " "), SM), img(shot.name, 16)]
 

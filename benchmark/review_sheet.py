@@ -45,10 +45,11 @@ def build():
         v = VIDEOS / a["video_id"]
         iv = [(float(a[f"interval{k}_start_s"]), float(a[f"interval{k}_end_s"])) for k in (1, 2) if a[f"interval{k}_start_s"]]
         d = float(a["duration_s"])
-        times = [(s - 2, "2 s before"), ((s + e) / 2, "middle"), (e + 2, "2 s after")] if iv else []
-        for s, e in iv[1:]:
-            times += [((s + e) / 2, "middle of 2nd interval")]
-        s0, e0 = iv[0] if iv else (0, 0)
+        times = []
+        if iv:
+            s0, e0 = iv[0]
+            times = [(s0 - 2, "2 s before"), ((s0 + e0) / 2, "middle"), (e0 + 2, "2 s after")]
+            times += [((s1 + e1) / 2, "middle of 2nd interval") for s1, e1 in iv[1:]]
         if not iv:
             times = [(d * f, f"{int(f * 100)}% through") for f in (0.2, 0.5, 0.8)]
         imgs = []

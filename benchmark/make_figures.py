@@ -209,7 +209,8 @@ def perf(S):
         b.set_facecolor(BLUE)
         b.set_alpha(0.8)
     a1.set_xticks(range(1, len(keys) + 1), [l for _, l in keys], fontsize=7)
-    a1.set_ylabel("source-video frames per second")
+    a1.set_yscale("log")
+    a1.set_ylabel("source-video frames per second (log scale)")
     for i, d in enumerate(data, 1):
         if d:
             a1.text(i, np.median(d), f" {np.median(d):.0f}", fontsize=7, va="bottom", color=INK)

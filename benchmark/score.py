@@ -176,8 +176,12 @@ def funnel(task: str, clips: list[dict]) -> dict:
             continue
         for g in gt_intervals(c["ann"]):
             ov = lambda ps: [p for p in ps if temporal_iou((p[0], p[1]), g) >= 0.1 or abs(p[0] - g[0]) <= 2.0]  # noqa: E731
-            s = {"ingested": c["run"]["processing_status"] == "ready",
+            # "queued" is the status right after upload once the investigation was started; "invalid" = rejected file
+            s = {"ingested": bool(c["run"]["recording_id"]) and c["run"]["processing_status"] in ("ready", "queued"),
                  "analysis_ok": c["out"]["capabilities"].get("people") in ("found", "none"),
+                 "detector_ran": c["out"]["capabilities"].get({"fight": "fight", "firearm": "weapon", "item": "theft",
+                                                               "altercation": "altercation"}.get(task, "")) in ("found", "none")
+                                 or task == "altercation",
                  "person_tracked": (c["out"]["persons"] or 0) > 0}
             if task == "fight":
                 s["model_signal_any"] = any(w[2] >= 0.5 and temporal_iou((w[0], w[1]), g) > 0 for w in c["out"]["x3d_windows"])

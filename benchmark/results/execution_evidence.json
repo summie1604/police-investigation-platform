@@ -1,0 +1,32 @@
+{
+ "evidence_items": 112,
+ "recordings": 112,
+ "jobs_by_type_status": {
+  "analyse_recording:succeeded": 112,
+  "detection_analysis:succeeded": 112,
+  "theft_analyse:succeeded": 112,
+  "verify_detection:succeeded": 34,
+  "weapon_analyse:succeeded": 112,
+  "x3d_analyse:succeeded": 112
+ },
+ "tracks_person": 2243,
+ "track_observations": 157053,
+ "x3d_windows_scored": 8472,
+ "detector_detections": {
+  "weapon": 151,
+  "theft": 95
+ },
+ "rule_events": {
+  "running": 9,
+  "loitering": 31
+ },
+ "verifications": {
+  "uncertain": 5,
+  "verification_failed": 1,
+  "insufficient_evidence": 25,
+  "not_supported": 3
+ },
+ "audit_entries": 964,
+ "first_job": "2026-12-03 17:12:07.862176+00",
+ "last_job": "2026-12-03 18:52:38.129928+00"
+}

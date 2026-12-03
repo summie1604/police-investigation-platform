@@ -1,0 +1,74 @@
+{
+ "video_id": "Shoplifting031_x264.mp4",
+ "evidence_id": "a17c442f-367f-473a-9fec-150f7eb5864b",
+ "recording_id": "42f68ff8-1388-4720-acbc-14c9a984a2c4",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "5262fd02-3e3c-4d5f-a918-93968e777bcb"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796321623.4028559,
+ "ingest_s": 0.161,
+ "wall_s": 8.264,
+ "jobs": [
+  {
+   "id": "5262fd02-3e3c-4d5f-a918-93968e777bcb",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796321623.570169,
+   "started_at": 1796321623.72828,
+   "finished_at": 1796321625.060954
+  },
+  {
+   "id": "9f51c0a2-a7b1-4c71-b561-b0095a4990b5",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796321623.57616,
+   "started_at": 1796321625.32199,
+   "finished_at": 1796321629.786798
+  },
+  {
+   "id": "3eb0abac-bf56-4eab-bbce-6fc3b660f9cc",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796321625.050311,
+   "started_at": 1796321625.191934,
+   "finished_at": 1796321625.834203
+  },
+  {
+   "id": "0cad05b5-281e-49d3-a229-cc8adfe5935d",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796321625.056629,
+   "started_at": 1796321626.35775,
+   "finished_at": 1796321626.413049
+  },
+  {
+   "id": "f63d57f7-221b-4a4b-8de2-73bf0e314fb9",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796321629.781471,
+   "started_at": 1796321629.87503,
+   "finished_at": 1796321629.965881
+  }
+ ],
+ "finished_at": "2026-12-03T18:13:51.670520+00:00"
+}

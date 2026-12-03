@@ -1,0 +1,183 @@
+{
+ "summary": [
+  "This report measures the platform <b>as it exists</b>: no model, threshold or setting was changed. 112 labelled clips from the official UCF-Crime test set (4.80 h of footage) were uploaded through the platform's own upload path into an isolated copy of the platform, and every enabled capability ran exactly as it does for real evidence. All 672 processing jobs succeeded and no job failed or timed out. The firearm detector was also tested frame by frame on 4,530 labelled frames from the Seville Mock Attack dataset (the two cameras held out when its settings were chosen).",
+  "<b>Fight detection (X3D-M)</b> found all 8 clips with a labelled fight (recall 1.00, 95% CI 0.68–1.00) and 8 of 9 labelled fight events. But it also flagged 22 of 69 clips with no fight (false positive rate 0.32), so only 27% of flagged clips actually contain a fight, and it raised 10.5 false alarms per hour of fight-free footage. It behaves like a detector of general criminal or agitated activity: it flagged 11 of 13 burglaries, 5 of 5 robberies and 19 of 23 shootings, but only 4 of 30 normal clips.",
+  "<b>Firearm detection (PAWS)</b> is weak on real CCTV video at this resolution: it flagged 4 of 23 shooting clips (recall 0.17) while firing on 25 of 69 gun-free clips. The 0.77 display threshold halves the false alarms (12 of 69 clips) but also halves recall (2 of 23). The second-stage visual check (gemma4:26b) never confirmed any of the 34 firearm detections it saw, including the one real one, and rejected only 3. Per frame on the staged Mock Attack footage it does much better: at its 0.40 cut-off it finds the gun on 55% of gun frames (674 of 1,235) with false alarms on 8% of empty frames (precision 0.72); at the 0.77 display threshold precision rises to 0.92 but recall falls to 10%.",
+  "<b>Item handling (rules)</b> flagged 15 of 26 shoplifting/stealing clips and 5 of 30 normal clips (precision 0.75, recall 0.58), but its episodes rarely coincide with the labelled theft moment: only 5 of 32 labelled theft events were matched in time. It points to the right <i>clip</i> more often than to the right <i>moment</i>.",
+  "<b>Complete pipeline.</b> For fight and item handling, the results page lists exactly what the models produce, so pipeline accuracy equals model accuracy. For firearms the display threshold removes about half of the detections, true and false alike. No item-handling episode with every observation marked 'Measured' was hidden from the results page (0 of 95). Processing ran at 2.9× real time on an Apple M4 Max using its GPU; the CPU-only production target was not measured.",
+  "<b>Overall:</b> none of the behaviour detectors is reliable enough to make decisions on its own. Fight detection is a useful <i>recall-oriented triage</i> tool (it did not miss a fight clip here) if an investigator reviews every alert. Firearm detection on low-resolution CCTV is not fit for purpose. All accuracy figures are <b>preliminary</b>: the positive sets are small (8 fight clips, 23 shooting clips, 26 theft clips) and the published labels have not yet been re-checked by a person on this project."
+ ],
+ "status_table": [
+  [
+   "Video ingestion (upload, hash, store, probe)",
+   "Verified",
+   "112 of 112 clips ingested and analysed; median 0.18 s per clip."
+  ],
+  [
+   "Fight detection (X3D-M)",
+   "Preliminary",
+   "8 positive clips / 9 events, 69 negative clips, published labels. Wide confidence intervals."
+  ],
+  [
+   "Firearm detection, per frame (PAWS)",
+   "Verified",
+   "4,530 frames with published boxes (Mock Attack, staged footage, held-out cameras). Not real incidents."
+  ],
+  [
+   "Firearm detection, on real CCTV video",
+   "Preliminary",
+   "23 Shooting clips, 69 negatives. UCF labels mark when a shooting happens, not whether a gun is visible."
+  ],
+  [
+   "Item handling (rules)",
+   "Preliminary",
+   "26 positive / 30 negative clips; 18 Burglary/Robbery clips reported separately."
+  ],
+  [
+   "Second-stage firearm verification (gemma4:26b)",
+   "Insufficiently tested",
+   "34 detections checked, only 1 of them a true firearm event."
+  ],
+  [
+   "Altercation rule",
+   "Preliminary",
+   "Produced 0 events on 112 clips (0 of 9 fight events). Not shown on the results page by design."
+  ],
+  [
+   "Person/vehicle detection (YOLOv8s), tracking (ByteTrack), re-identification",
+   "Not benchmarked",
+   "No box or identity labels exist for this footage. Outputs counted only (2,243 person tracks)."
+  ],
+  [
+   "Running, fall, loitering, line crossing, occupancy rules",
+   "Not benchmarked",
+   "No event labels. Fired 9 (running) and 31 (loitering) times; correctness unknown."
+  ],
+  [
+   "Detection analyst (measurement summaries)",
+   "Not benchmarked",
+   "Runs on every clip; no reference answers exist."
+  ],
+  [
+   "Throughput, latency, CPU and RAM",
+   "Verified",
+   "Measured on all 112 runs on one machine (Apple M4 Max, GPU via MPS)."
+  ],
+  [
+   "Performance on the CPU-only production server",
+   "Not benchmarked",
+   "The target is an 8-core Windows CPU server; not available for this benchmark."
+  ]
+ ],
+ "system": [
+  "The platform is a FastAPI + PostgreSQL backend with background workers and a React frontend. A video upload is hashed and stored read-only (chain of custody), then one investigation starts every enabled capability: detection and tracking of people and vehicles (YOLOv8s + ByteTrack, sampled at 5 frames per second, with appearance features), rule-based events on the tracks, fight detection with an X3D-M video model on 4-second windows (independent of tracking), and two experimental detectors that use the tracks: firearm detection (PAWS gun detector on zoomed crops around each person) and item handling (dwell and upper-body-motion rules). Firearm detections at or above the 0.77 display threshold are sent to a local vision model (gemma4:26b) for a second look, whose verdict is only a note. The Investigation results page lists every result except those an investigator rejected.",
+  "Thresholds as configured and left unchanged: X3D-M window 0.7 (windows grouped into incidents with a 20 s merge gap); firearm frame cut-off 0.40, at least 3 hits within 4 s per episode, display threshold 0.77; item handling dwell 8 s and upper/lower motion ratio 1.5."
+ ],
+ "dataset": [
+  "<b>Source.</b> All accuracy clips are from the official UCF-Crime <i>test</i> set (Sultani, Chen and Shah, CVPR 2018): real surveillance footage, 320×240, 30 fps. The dataset's authors published, for every test video, its class and up to two time intervals in which the anomaly happens. Those intervals are the ground truth here; no model output was ever used as a label. The selection was made by class only (every test video of the chosen classes; Normal videos every fifth of the 150 sorted by name), before any result was seen. No clip was removed for any reason.",
+  "<b>Which clips count for which task</b> was fixed before running (benchmark/build_annotations.py): fight = Fighting and Assault positive; firearm = Shooting positive; item handling = Shoplifting and Stealing positive. Negatives are Normal, Shoplifting, Stealing and Burglary clips for fight and firearm, and Normal clips for item handling. Classes where the behaviour may or may not occur (for example Abuse, Arrest or Robbery for fight) are marked ambiguous: their outputs are reported but not scored.",
+  "<b>Annotator verification status.</b> Every row is currently 'published-dataset': labelled by the dataset authors, not yet re-checked by a person on this project. A review sheet (benchmark/review_sheet/index.html and review.csv) lists every clip with stills at the labelled moments. A reviewer records agree / disagree / unsure; agreed rows become 'manually verified', and disagreements are reported, never silently relabelled.",
+  "<b>Firearm frame set.</b> University of Seville Mock Attack dataset (CC BY-NC 4.0): staged armed attacks filmed by real CCTV cameras, with a box drawn on every visible handgun or rifle. Cameras 5 and 7 are used (camera 1 was used earlier to choose the detector's settings, so it is excluded). Frames with only a knife are left out.",
+  "Conditions measured without any model (benchmark/conditions.py): brightness, greyscale/IR, resolution and labelled event length."
+ ],
+ "gaps": [
+  "Positive sets are small: 8 fight clips (9 events), 23 shooting clips (25 events), 26 theft clips (32 events). Confidence intervals are wide and every behaviour result is preliminary.",
+  "All UCF-Crime clips are 320×240. Performance on modern 1080p CCTV is not measured here.",
+  "UCF-Crime Shooting labels mark when a shooting happens, not whether a gun is visible in frame. Firearm recall on video is therefore a lower bound on what the detector could see.",
+  "No person-box, identity or rule-event labels exist for this footage, so person detection, tracking, re-identification and the running/fall/loitering rules are not benchmarked.",
+  "Labels have not yet been manually re-verified (review sheet provided).",
+  "Only one machine (GPU-accelerated) was available; the CPU-only Windows production target was not measured."
+ ],
+ "method": [
+  "<b>Isolation.</b> A separate database (pip_bench) and storage folder were created, the platform's settings were copied unchanged from the development install, and six workers were started with the same code and models. The development data was not touched.",
+  "<b>Execution.</b> benchmark/run_pipeline.py uploads each clip through the platform's own ingest function and starts the investigation exactly as the upload page does, then waits until every job is finished before the next clip, so time and resources can be attributed to a clip. CPU % and resident memory of every worker (including the X3D subprocess) and of the Ollama model server were sampled twice a second with psutil.",
+  "<b>Two levels are scored separately.</b> <i>Model level</i> uses everything the model or rule stored, before any display rule. <i>Pipeline level</i> uses exactly what the Investigation results page lists for the clip (the same function the page calls, minus rejected items).",
+  "<b>Clip level:</b> a clip is flagged if it has at least one result. <b>Event level:</b> a result matches a labelled interval if the two overlap with temporal IoU ≥ 0.1 or start within 2 s of each other; each interval can be matched once, and a second alert on the same event counts as a false positive (it costs reviewer time). Precision, recall, F1, false positive and false negative rates are reported with 95% Wilson confidence intervals; accuracy is shown, but balanced accuracy is the fairer single number because positives are rare.",
+  "<b>Timing:</b> start error = result start minus labelled start (negative = earlier). Detection latency = seconds from upload until each capability's result is stored. Processing FPS = source-video frames divided by the stage's processing time.",
+  "<b>Funnel:</b> for every labelled positive event, the stages it passed are recorded: ingested, analysis succeeded, the detector ran, a person was tracked, the model produced an overlapping output, and that output is listed on the results page."
+ ],
+ "fight_detail": [
+  "On the 6,507 four-second windows from clips scored for fight (215 of them inside a labelled fight), the average precision is 0.56. The score distribution shows why false alarms are common: many windows from burglary and other non-fight clips score above 0.9. Inside labelled fights the model reliably scores high; the problem is specificity, not sensitivity.",
+  "Timing: matched fight results start a median 2.6 s before the labelled start (the 4-second windows and 20-second merge widen incidents) and end a median 8 s after it; median temporal overlap (IoU) is 0.51. The one missed fight event (Assault010, 377–389 s) is the first of two labelled intervals in that clip; no window overlapping it scored even 0.5."
+ ],
+ "item_detail": [
+  "Clip-level precision 0.75 (15 of 20 flagged clips are real theft clips) and recall 0.58. At event level only 5 of 32 labelled theft events were matched in time, and 29 episodes did not match a labelled event: the rule finds people lingering and handling things somewhere in the clip, often before or after the labelled moment. It also flagged 9 of 18 burglary/robbery clips.",
+  "The altercation rule ran on all 112 clips and produced no event at all, including on the 8 fight clips. By design it is not shown on the results page, so this has no effect on what investigators see, but it means the rule contributes nothing."
+ ],
+ "pipeline": [
+  "For each capability, the chart shows how many labelled events are still alive after each stage. Ingestion, analysis and the detector itself never lost an event: every clip was processed. Events are lost at the model stage (the model never produced an output overlapping the event) or, for firearms, at the display threshold.",
+  "Fight: 8 of 9 labelled events reached the results page; the one loss is at the model. Firearm: 1 of 25 labelled shooting events reached the results page. 22 had no detector output at all, 1 clip had no tracked person (the firearm detector only looks around tracked people), and 1 was detected at a score below 0.77 and therefore not displayed. Item handling: 5 of 32 events matched in time on the results page; 27 had no overlapping episode.",
+  "<b>Measured but hidden.</b> All 95 item-handling episodes were listed; none with every observation 'Measured' was hidden. The only results deliberately not displayed are the 117 of 151 firearm episodes scoring below the 0.77 display threshold. One of those was a real shooting (Shooting048), so the threshold cost one true detection while removing 116 others.",
+  "Final investigation output versus individual models: for fight and item handling they are identical (no filtering between them). For firearms, the pipeline is more precise per clip (false positive rate 0.17 instead of 0.36) but even less sensitive (recall 0.09 instead of 0.17)."
+ ],
+ "perf": [
+  "Measured on an Apple M4 Max (14 cores, 38.7 GB). The detection, X3D-M and firearm models ran on the Apple GPU (MPS), so CPU % understates the compute used, and these speeds are not those of the CPU-only production server. Workers run in parallel; X3D-M starts at once while detection and tracking runs, and the firearm and item detectors start when tracking finishes.",
+  "Across 112 clips (4.80 h of video) processing took 1.67 h: 2.9× faster than real time end to end. Median upload-to-all-results latency was 24.5 s; the one-hour Normal_Videos_924 clip took 19 minutes. The firearm stage is very fast on clips with few people because it only examines crops around tracked people (on clips with no one tracked its frame rate is meaningless, which is why the maximum is extreme; the median is the meaningful number).",
+  "The worker processes together used a median of about half a core on average and two cores at peak, with a median peak of 1.4 GB of RAM (maximum 3.1 GB). The vision model used for firearm verification is separate: while loaded, the Ollama server held about 20 GB of memory."
+ ],
+ "errors": [
+  "Every detected event, missed event and unmatched alert is listed below for the results page level, by clip. Nothing is omitted. Unmatched alerts include alerts on ambiguous clips, for example fight alerts on robbery clips, which may be genuine violence that the UCF class does not label as a fight."
+ ],
+ "conditions": [
+  "Condition tags were measured from the video (brightness, greyscale/IR) or taken from the label (event length). Every clip is 320×240, so resolution could not be compared. The groups are very small, so these breakdowns show tendencies only.",
+  "Fight detection found every fight in every condition; its false positive rate was highest on greyscale/IR clips (5 of 9 negatives flagged). Firearm detection found nothing on dark or greyscale clips (0 of 5 and 0 of 8 shooting clips) and nothing on short events. Item handling showed no clear pattern by lighting."
+ ],
+ "well": [
+  "Robust engineering pipeline: 112 of 112 uploads and 672 of 672 jobs completed without failure, with chain-of-custody hashing, and every output is stored and traceable to a model version and configuration.",
+  "High fight recall: X3D-M flagged every clip containing a labelled fight and 8 of 9 fight events, with results starting a median 2.6 s before the labelled start.",
+  "Item handling points to the right clip in 15 of 26 theft clips while flagging only 5 of 30 normal clips.",
+  "Nothing measured is hidden: what the detectors store is what the results page lists, apart from the documented firearm display threshold and investigator rejections.",
+  "Fast: 2.9× real time on one workstation with modest memory per worker."
+ ],
+ "fails": [
+  "Fight detection is not specific: 32% of fight-free clips were flagged, 10.5 false alarms per hour, and most burglary, robbery and shooting clips trigger it.",
+  "Firearm detection on real 320×240 CCTV misses most shootings (4 of 23 clips at model level, 2 of 23 displayed) and produces about 7 displayed false alarms per hour.",
+  "Item handling rarely locates the theft moment (5 of 32 events).",
+  "The altercation rule produced nothing.",
+  "The second-stage visual check did not separate real from false firearm detections (0 confirmed, 3 rejected out of 34)."
+ ],
+ "reliable": [
+  "No behaviour model is reliable enough to act on without human review.",
+  "Most dependable in this benchmark: X3D-M for <i>not missing</i> fights (high recall), and item handling at clip level (precision 0.75). Both are preliminary because the positive sets are small.",
+  "Not reliable: firearm detection on low-resolution video, the altercation rule, and the second-stage check as a filter."
+ ],
+ "missed": [
+  "Shootings and visible firearms in low-resolution, dark or greyscale footage (0 of 11 dark or greyscale shooting clips, at model and results-page level).",
+  "The exact moment of theft (27 of 32 labelled theft events had no overlapping episode).",
+  "Shooting events where nobody is tracked (the firearm detector only looks near tracked people)."
+ ],
+ "suitability": [
+  "As a <b>triage aid</b> that tells an investigator where to look first in long footage, the fight detector and item-handling rules are usable today, provided every alert is reviewed and absence of an alert is never taken as evidence that nothing happened (the platform already states this on screen).",
+  "As an <b>automatic classifier</b>, the pipeline is not suitable: at the measured false alarm rates an investigator would review roughly 10 false fight alerts and 7 false firearm alerts per hour of ordinary footage, and firearm detection would miss most real shootings.",
+  "These conclusions rest on 320×240 public footage; they must be repeated on the department's own cameras before any operational use, as docs/07 requires."
+ ],
+ "limitations": [
+  "Small positive sets (8, 23 and 26 clips), so wide confidence intervals; all behaviour results are preliminary.",
+  "Ground truth is published, not yet re-verified on this project (review sheet provided).",
+  "UCF-Crime is 320×240 and its labels are anomaly intervals, not behaviour-specific annotations (for example, gun visibility is not labelled).",
+  "The Mock Attack firearm frames are staged attacks at 2 frames per second, so they test the detector per frame, not the platform's 3-hits-in-4-seconds episode rule.",
+  "Speed and resource figures come from one GPU-equipped machine and do not represent the CPU-only production server.",
+  "Person detection, tracking, re-identification and the other rules were not benchmarked for lack of labels."
+ ],
+ "recommendations": [
+  "Before any tuning, label a sample of the department's own footage (docs/07) and re-run this benchmark unchanged: the scripts take any labelled clip set.",
+  "Fight: the measured false positive rate suggests a second cue before alerting, such as requiring two or more tracked people in contact during the flagged window, evaluated on a separate development split. Do not lower the threshold: recall is already 1.0 here.",
+  "Firearm: low resolution is the dominant failure. Evaluate on higher-resolution footage; consider scanning the full frame as well as crops around people (one shooting was lost because nobody was tracked); re-examine the 0.77 display threshold against labelled data, since here it removed the only detection of one real shooting.",
+  "Item handling: report episodes as clip-level leads rather than moments, or add a cue tied to the hand-to-shelf or hand-to-bag contact.",
+  "Remove or replace the altercation rule, which produced nothing.",
+  "Do not use the second-stage visual check as a filter; it did not confirm a single detection.",
+  "Measure the pipeline on the actual CPU-only Windows server before sizing hardware."
+ ],
+ "repro": [
+  "Everything below was produced by the scripts in benchmark/, committed with the platform code. Model files are identified by SHA-256; settings are copied unchanged from the development install into results/frozen_settings.json; the per-clip run records, resource samples and all scores are in benchmark/results/. Research data (UCF-Crime, Mock Attack) is not redistributed: it is fetched from its public source with the given script, and every clip's SHA-256 is recorded in annotations.csv."
+ ],
+ "commands": "# 1. fetch the UCF-Crime test clips (Hugging Face mirror jinmang2/ucf_crime), research use only\npython3 -I ~/Downloads/police-model-research/code/fetch_ucf.py   # + benchmark fetch for Fighting/Assault/Abuse/Arrest/Shooting\n# 2. ground truth from the official temporal annotations; measured conditions\nbackend/.venv/bin/python -I benchmark/build_annotations.py\nbackend/.venv/bin/python -I benchmark/conditions.py\n# 3. isolated database + workers (same code, models and settings)\ncreatedb pip_bench; PIP_DATABASE_URL=.../pip_bench backend/.venv/bin/alembic upgrade head\nPIP_DATABASE_URL=.../pip_bench PIP_SECRET_KEY=... benchmark/start_bench_workers.sh\n# 4. run every clip through the platform, one at a time\nPIP_DATABASE_URL=.../pip_bench PIP_EVIDENCE_ROOT=$PWD/.benchdata/evidence \\\n  backend/.venv/bin/python benchmark/run_pipeline.py --manifest benchmark/annotations.csv\n# 5. firearm frame test (Mock Attack held-out cameras 5 and 7)\nbackend/.venv/bin/python benchmark/firearm_frames.py --images <Mock Attack>/Images --out benchmark/results/firearm_frames.json\n# 6. score, manifest, figures, report\nbackend/.venv/bin/python benchmark/score.py && backend/.venv/bin/python benchmark/manifest.py\nbackend/.venv/bin/python benchmark/make_figures.py && backend/.venv/bin/python benchmark/make_report.py",
+ "evidence": [
+  "Proof that the benchmark ran: the isolated database holds 112 evidence items and 112 recordings, 672 succeeded jobs (112 each of detection and tracking, fight, firearm, item handling and analyst, plus 34 firearm verifications) and no failed job, 2,243 person tracks with 157,053 track observations, 8,472 scored X3D-M windows, 151 firearm and 95 item-handling episodes, and 964 audit-log entries. The first job was created on 2026-12-03 at 17:12 UTC and the last finished at 18:52 UTC (results/execution_evidence.json). The per-clip run log follows; each line was written by the runner after the clip's jobs finished."
+ ],
+ "firearm_detail": [
+  "<b>Per frame (Mock Attack, cameras 5 and 7, 4,530 frames: 1,235 with a labelled firearm, 3,295 empty).</b> A gun frame counts as found only if a detection overlaps the labelled gun (IoU ≥ 0.1). At the platform's 0.40 frame cut-off: 674 found, 561 missed, 261 empty frames with a false alarm (recall 0.55, precision 0.72, false-alarm rate 0.08); 77 gun frames had a detection somewhere other than on the gun. At the 0.77 display threshold: 123 found, 1,112 missed, 10 false alarms (recall 0.10, precision 0.92, false-alarm rate 0.003). Average precision over all thresholds is 0.61. These match the earlier measurement in docs/22 (54.6% to 9.5% recall; 7.9% to 0.3% false alarms), which shows the result is reproducible.",
+  "<b>On real CCTV video (UCF-Crime Shooting).</b> At 320×240 the guns are a few pixels wide and often not visible at all, and the detector only examines people that tracking found. It produced an output overlapping only 3 of 25 labelled shooting events, and one of those (Shooting048) scored below 0.77, so it was not displayed. Per frame on clearer staged footage the detector is a reasonable gun finder; on low-resolution real incidents it is not.",
+  "Median time per frame on the Apple GPU: 11.7 ms for the person detector plus 22.4 ms for the gun detector (about 29 frames per second for both)."
+ ]
+}

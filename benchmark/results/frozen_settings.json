@@ -1,0 +1,40 @@
+{
+ "experimental_movinet": {
+  "enabled": true,
+  "default_config": {
+   "stride_s": 1.0,
+   "flag_threshold": 0.5,
+   "frame_spacing_s": 0.5,
+   "frames_per_window": 5,
+   "damaged_white_fraction": 0.6
+  },
+  "acknowledged_experimental": true
+ },
+ "experimental_x3d": {
+  "enabled": true,
+  "acknowledged_experimental": true
+ },
+ "detection_analyst": {
+  "enabled": true,
+  "vision_enabled": false
+ },
+ "experimental_weapon": {
+  "enabled": true,
+  "vision_enabled": false
+ },
+ "experimental_theft": {
+  "enabled": true,
+  "vision_enabled": false
+ },
+ "verification": {
+  "model": "gemma4:26b",
+  "enabled": true,
+  "timeout_s": 600,
+  "categories": {
+   "firearm": true
+  },
+  "max_backlog": 200,
+  "max_attempts": 2,
+  "max_concurrent": 1
+ }
+}
