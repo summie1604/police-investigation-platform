@@ -6,7 +6,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
-from app.routers import admin, assistant_reports, auth, cameras, cases, evidence, investigation
+from app.routers import (admin, assistant_reports, auth, cameras, cases, detectors, evidence, experimental_x3d,
+                         fight, investigation, verification)
 
 
 def create_app() -> FastAPI:
@@ -32,7 +33,7 @@ def create_app() -> FastAPI:
         logging.getLogger("app").exception("unhandled error on %s", request.url.path)
         return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
-    for r in (auth, cases, evidence, investigation, cameras, assistant_reports, admin):
+    for r in (auth, cases, evidence, investigation, cameras, assistant_reports, admin, experimental_x3d, fight, detectors, verification):
         app.include_router(r.router)
 
     @app.get("/api/health")

@@ -17,6 +17,12 @@ router = APIRouter(prefix="/api", tags=["admin"])
 ALLOWED_SETTINGS = {
     "llm": {"provider": {"none", "ollama", "auto", "external"}},
     "retention": None,
+    "experimental_x3d": None,      # fight detection (X3D-M); validated by app.services.experimental_x3d.validate_setting
+    "detection_analyst": None,     # AI Detection Analyst; validated by app.services.analyst.validate_setting
+    "experimental_weapon": None,   # experimental detectors (docs/20); validated by app.services.detectors
+    "experimental_theft": None,
+    "auto_investigate": None,
+    "verification": None,          # second-stage visual verification (docs/23); validated by app.services.verification      # start the full investigation when video is uploaded (docs/21); {"enabled": bool}
 }
 
 
@@ -79,7 +85,47 @@ def get_settings_(auth: AuthContext = Depends(require_role(GlobalRole.admin)), d
     return {"llm": llm_settings(db), "ollama_reachable": ollama_available(), "ollama_model": s.ollama_model,
             "external_configured": bool(s.external_llm_url and s.external_llm_api_key),
             "display_timezone": s.display_timezone, "yolo_model": s.yolo_model, "sample_fps": s.sample_fps,
-            "appearance_backend": s.appearance_backend}
+            "appearance_backend": s.appearance_backend,
+            "experimental_x3d": {**_x3d_setting(db), "availability": _x3d_availability()},
+            "detection_analyst": {**_analyst_setting(db), "availability": _analyst_availability(db)},
+            "experimental_detectors": _detectors_info(db),
+            "auto_investigate": _auto_investigate(db),
+            "verification": _verification(db)}
+
+
+def _verification(db: Session) -> dict:
+    from app.services import verification
+    return {**verification.setting(db), "availability": verification.availability(db)}
+
+
+def _auto_investigate(db: Session) -> dict:
+    from app.services import investigation_overview as io
+    return io.auto_setting(db)
+
+
+def _detectors_info(db: Session) -> dict:
+    from app.services import detectors
+    return {m.SETTING_KEY: detectors.info(db, det) for det, m in detectors.REGISTRY.items()}
+
+
+def _x3d_setting(db: Session) -> dict:
+    from app.services import experimental_x3d
+    return experimental_x3d.setting(db)
+
+
+def _x3d_availability() -> dict:
+    from app.services import experimental_x3d
+    return experimental_x3d.availability()
+
+
+def _analyst_setting(db: Session) -> dict:
+    from app.services import analyst
+    return analyst.setting(db)
+
+
+def _analyst_availability(db: Session) -> dict:
+    from app.services import analyst
+    return analyst.availability(db)
 
 
 @router.put("/settings/{key}")
@@ -96,6 +142,39 @@ def put_setting(key: str, body: SettingIn, auth: AuthContext = Depends(require_r
                                      "(acknowledging that minimised case text will leave this server)")
         body.value = {k: body.value[k] for k in ("provider", "external_enabled", "external_include_notes")
                       if k in body.value}
+    if key == "detection_analyst":
+        from app.services import analyst
+        try:
+            body.value = analyst.validate_setting(body.value)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+    from app.services import detectors
+    if (dm := detectors.by_setting_key(key)) is not None:
+        try:
+            body.value = detectors.validate_setting(dm.DETECTOR, body.value)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+    if key == "verification":
+        from app.services import verification
+        try:
+            # partial updates merge into the stored value, so two quick edits never overwrite each other
+            old = (db.get(SystemSetting, key).value if db.get(SystemSetting, key) else {}) or {}
+            old_cats = {c: x for c, x in (old.get("categories") or {}).items() if c in verification.CATEGORIES}
+            new = {**old, **body.value, "categories": old_cats}
+            if isinstance(body.value.get("categories"), dict):
+                new["categories"] = {**old_cats, **body.value["categories"]}
+            body.value = verification.validate_setting(new)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+    if key == "auto_investigate":
+        if set(body.value) - {"enabled"} or not isinstance(body.value.get("enabled"), bool):
+            raise HTTPException(422, "auto_investigate takes {\"enabled\": true|false}")
+    if key == "experimental_x3d":
+        from app.services import experimental_x3d
+        try:
+            body.value = experimental_x3d.validate_setting(body.value)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
     row = db.get(SystemSetting, key)
     before = row.value if row else None
     if row:

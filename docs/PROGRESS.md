@@ -1,6 +1,6 @@
 # Implementation Progress and Verification Status
 
-Last updated: 2026-11-28 (second session).
+Last updated: 2026-11-29 (fight investigation redesign: X3D-M only, AI Detection Analyst, investigator feedback, doc 19).
 
 > **The platform is NOT production-ready.** Live CCTV has not yet been tested against real department
 > cameras. AI accuracy has not been measured on department footage. Access control and evidence
@@ -51,10 +51,17 @@ Last updated: 2026-11-28 (second session).
 | Asynchronous job queue, crash re-queue, failure rollback | Tested | Unit tests. Worker-restart re-queue was not exercised on the stack (5-min lease) |
 | YOLOv8 detection, ByteTrack tracking, overlays | Verified (functionally) | Real footage, tests, UI. **Accuracy unmeasured on department footage** |
 | ResNet50 appearance candidates + investigator decisions | Verified (functionally) | Real two-camera footage. **Accuracy unmeasured**; see `08-reid-osnet-evaluation.md` |
-| Running / fall / altercation heuristics | Partial | Logic tests pass. Reference precision/recall for running was 0/0. Altercation missed a real fight clip |
+| Running / fall / altercation heuristics | Partial | Logic tests pass. Reference precision/recall for running was 0/0. **Altercation missed both visible fights in validation sample 1** (exploratory, no verified labels; `14-pune-street-fight-validation-report.md`) |
 | Loitering / line / occupancy rules | Tested | Logic tests; loitering seen on real footage |
 | AI accuracy evaluation tooling | Tested | `evaluation/` scorer verified against hand-computed answers; runner plumbing run; test-split safeguards tested |
 | **AI accuracy on department footage** | **Unverified** | Needs labelled footage (`07-ai-evaluation-framework.md`) |
+| MoViNet altercation scores | **Removed** (2026-11-29) | Deleted from the codebase at the user's request; its stored predictions are kept untouched in the database (doc 19). |
+| Fight investigation workspace, incident viewer, investigator decisions and missed-fight reports (append-only labels, evaluation dataset export) | Tested (integration) / browser-checked | doc 19; `tests/test_fight_review.py` |
+| AI Detection Analyst (measured footage checks only; never detects fights) | Tested (integration) / **Unvalidated** | doc 19; thresholds fixed, not tuned on any clip. Its optional Gemma vision descriptions were switched off on 2026-12-01 (docs/23 §0); the setting refuses them. |
+| Second-stage **firearm** verification by local `gemma4:26b` (the only use of that model; fight and item handling are never sent to it) | Tested (integration) / evaluated / **Not reliable enough to act on** | docs/23. Mock Attack: 0 of 30 real guns corroborated, 2 of 30 false alarms removed. Two gun-free UCF clips: 7 of 7 false alarms "insufficient evidence". Shown as a note only. |
+| AI Detection Analysis dashboard and Detection Analysis Report (PDF/JSON) | Tested / browser-checked | doc 19; no accuracy metrics without a labelled test set |
+| Fight evaluation tool (X3D-M vs rule-based baseline; latency, FP/hour, score distributions, AUC) | Tested (helpers and guards) | `evaluation/altercation_compare.py`; no labelled footage yet |
+| X3D-M violence scores (**EXPERIMENTAL**, restored unchanged from the hotel demo; off by default; isolated env torch 2.14.1 / OpenCV 5.0; own tables) | Tested (reproduction + integration) / **Unvalidated (accuracy)** / **licence not cleared** | 13 tests; `video171` reproduces the October scan within 0.05; on Pune it flags fight A's onset with 0 FP and misses B (docs 17, 18) |
 
 ### Live CCTV
 
@@ -105,7 +112,7 @@ Last updated: 2026-11-28 (second session).
 
 ## Test totals
 
-- **Backend:** 51 passed, 0 skipped. This includes 4 live-RTSP tests and 6 evaluation-metric tests.
+- **Backend:** 109 passed, 0 skipped (2026-12-01, with a test that reasonable lighting is not listed as an unmet detector sign). Before that, 108 passed (2026-12-01, after the firearm-only change, docs/23 §0: the verification tests were rewritten around firearm detections, and the item-handling verification test was replaced by one proving fight and item handling are never verified). Before that, 108 passed (2026-12-01; 11 second-stage verification tests added, docs/23). Before that, 97 passed (2026-11-30, after docs/22: the 8 vehicle break-in tests were removed with the detector, and 1 firearm display-threshold test was added). Before that, 104 passed, including 8 multi-detector investigation tests (docs/21). Before that, 96 passed, including 8 vehicle break-in, 6 firearm and 3 item-handling (theft) experimental detector tests (docs/20). Before that, 79 passed (2026-11-29). This includes 4 live-RTSP tests, 6 evaluation-metric tests, 6 comparison-tool tests, 14 X3D-M tests and 8 fight-review / analyst tests. The 19 MoViNet tests were removed with MoViNet.
 - **Frontend:** typecheck and build clean.
 
 ## Next steps (priority order)

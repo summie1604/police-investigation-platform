@@ -14,3 +14,19 @@ frontend/dist/
 # backend/scripts/make_test_fixtures.sh
 backend/tests/fixtures/*.mp4
 frontend/*.tsbuildinfo
+
+# local-only env files (dev login prefill etc.)
+*.local
+
+backend/.venv-x3d/
+# Experimental X3D-M weights (research/non-commercial terms, RWF-2000): never committed. See docs/18.
+backend/models/x3d_m/*.pt
+# Experimental detector weights (docs/20): copied in by hand, pinned by SHA-256, never committed.
+backend/models/experimental/
+
+# Isolated benchmark database storage and its local login (docs/24): never committed.
+.benchdata/
+# Benchmark review stills are cut from research datasets (UCF-Crime, no clear licence): never committed.
+benchmark/review_sheet/stills/
+# Design-tool working state
+.impeccable/

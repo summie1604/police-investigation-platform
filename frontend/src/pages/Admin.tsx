@@ -70,7 +70,126 @@ export function SystemSettings() {
         </Panel>
       </div>
       <div style={{ height: 14 }} />
+      <div className="grid g2">
+        <FightSettings value={data.experimental_x3d} onChange={reload} />
+        <AnalystSettings value={data.detection_analyst} onChange={reload} />
+      </div>
+      {data.verification && <><div style={{ height: 14 }} /><VerificationSettings value={data.verification} onChange={reload} /></>}
+      {data.experimental_detectors && <>
+        <div style={{ height: 14 }} />
+        <div className="grid g2">{Object.entries(data.experimental_detectors).map(([key, v]: [string, any]) =>
+          <ExperimentalDetectorSettings key={key} settingKey={key} value={v} onChange={reload} />)}</div>
+      </>}
+      <div style={{ height: 14 }} />
       <Panel title="Recent audit log" flush><table><tbody>{audit?.map((a) => <tr key={a.id}><td className="mono faint">{fmtTime(a.at)}</td><td>{a.actor || "system"}</td><td>{label(a.action)}</td><td className="faint">{a.object_type}</td><td><Badge value={a.outcome} tone={a.outcome === "success" ? "" : "bad"} /></td><td className="faint">{a.ip}</td></tr>)}</tbody></table></Panel>
     </div>
   );
+}
+
+function FightSettings({ value, onChange }: { value: any; onChange: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const av = value?.availability || {};
+  const save = async (enabled: boolean) => {
+    setErr(null);
+    try { await api.put("/api/settings/experimental_x3d", { value: { enabled } }); onChange(); } catch (x: any) { setErr(x.message); }
+  };
+  return <Panel title="Fight detection (X3D-M)">
+    <dl className="kv">
+      <dt>Status</dt><dd>{value?.enabled ? <Badge value="on" tone="ok" /> : <Badge value="switched off" />}</dd>
+      <dt>Model</dt><dd>{av.model_version} · {av.available ? <Badge value="available" tone="ok" /> : <Badge value={`unavailable: ${(av.problems || []).join("; ")}`} tone="bad" />}</dd>
+      <dt>Isolated runtime</dt><dd>{av.runtime ? `torch ${av.runtime.torch} · OpenCV ${av.runtime.opencv}` : "—"}</dd>
+      <dt>Pipeline</dt><dd>Original, fixed: centre crop, 32 frames per 4 s, every 2 s, threshold 0.7</dd>
+    </dl>
+    <p className="note" style={{ marginTop: 10 }}>The platform's only fight detector. Runs automatically after a recording is analysed, on its own worker (<code>PIP_WORKER_JOB_TYPES=x3d_analyse</code>). Licence: the weights' model card says research and non-commercial use, and the RWF-2000 training data forbids commercial use without approval (docs/18 §2). Not yet validated on independently labelled CCTV.</p>
+    <div style={{ marginTop: 10 }}>{value?.enabled ? <button onClick={() => save(false)}>Switch fight detection off</button> : <button className="manila" onClick={() => save(true)}>Switch fight detection on</button>}</div>
+    {err && <div className="err">{err}</div>}
+  </Panel>;
+}
+
+function AnalystSettings({ value, onChange }: { value: any; onChange: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const save = async (v: { enabled: boolean; vision_enabled: boolean }) => {
+    setErr(null);
+    try { await api.put("/api/settings/detection_analyst", { value: v }); onChange(); } catch (x: any) { setErr(x.message); }
+  };
+  return <Panel title="AI Detection Analyst">
+    <dl className="kv">
+      <dt>Footage measurements</dt><dd>{value?.enabled ? <Badge value="on" tone="ok" /> : <Badge value="switched off" />}</dd>
+      <dt>Local vision model</dt><dd><Badge value="not used" /> <span className="small">Gemma is used only for firearm verification</span></dd>
+    </dl>
+    <p className="note" style={{ marginTop: 10 }}>Explains where the fight detector may be struggling, from measurements of the footage only; it never detects fights and never changes the detector.</p>
+    <div className="row" style={{ marginTop: 10 }}>
+      {value?.enabled ? <button onClick={() => save({ enabled: false, vision_enabled: false })}>Switch analyst off</button> : <button className="manila" onClick={() => save({ enabled: true, vision_enabled: false })}>Switch analyst on</button>}
+    </div>
+    {err && <div className="err">{err}</div>}
+  </Panel>;
+}
+
+function ExperimentalDetectorSettings({ settingKey, value, onChange }: { settingKey: string; value: any; onChange: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const st = value?.setting || {};
+  const hasThr = typeof st.min_score === "number";
+  const [thr, setThr] = useState<string>(hasThr ? String(st.min_score) : "");
+  const save = async (v: { enabled: boolean; vision_enabled: boolean; min_score?: number }) => {
+    setErr(null);
+    // keep the current display threshold unless this save changes it
+    const body = hasThr ? { min_score: st.min_score, ...v } : v;
+    try { await api.put(`/api/settings/${settingKey}`, { value: body }); onChange(); } catch (x: any) { setErr(x.message); }
+  };
+  return <Panel title={value.title}>
+    <dl className="kv">
+      <dt>Status</dt><dd>{st.enabled ? <Badge value="on (experimental)" tone="warn" /> : <Badge value="off (default)" />}</dd>
+      <dt>Method</dt><dd>{value.model_version} · {value.available ? <Badge value="available" tone="ok" /> : <Badge value={`unavailable: ${(value.problems || []).join("; ")}`} tone="bad" />}</dd>
+      <dt>Local vision model</dt><dd><Badge value="not used" /> <span className="small">{settingKey === "experimental_weapon" ? "Gemma checks firearm detections in the second-stage verification below" : "Gemma is used only for firearm verification"}</span></dd>
+      {hasThr && <><dt>Display threshold</dt><dd>
+        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+          <input type="number" min={0.4} max={1} step={0.01} value={thr} onChange={(e) => setThr(e.target.value)} style={{ width: 96 }} aria-label="Display threshold (0 to 1)" />
+          <button disabled={thr === String(st.min_score) || thr === ""} onClick={() => save({ enabled: !!st.enabled, vision_enabled: false, min_score: Number(thr) })}>Save threshold</button>
+        </div>
+        <div className="small" style={{ marginTop: 4 }}>Episodes whose highest detector score (0–1, not a percentage) is below {st.min_score} are kept for audit but not shown, counted or described. Default 0.77.</div>
+      </dd></>}
+      {value.weights_sha256 && <><dt>Weights</dt><dd className="mono small" style={{ overflowWrap: "anywhere" }}>sha256 {value.weights_sha256.slice(0, 16)}… (pinned)</dd></>}
+    </dl>
+    <p className="note" style={{ marginTop: 10 }}>{value.summary} {value.disclaimer} When switched on, it runs after each analysis on its own worker (<code style={{ overflowWrap: "anywhere" }}>PIP_WORKER_JOB_TYPES={value.job_type}</code>). Fight detection is not affected.</p>
+    <div className="row" style={{ marginTop: 10 }}>
+      {st.enabled ? <button onClick={() => save({ enabled: false, vision_enabled: false })}>Switch off</button> : <button className="manila" onClick={() => save({ enabled: true, vision_enabled: false })}>Switch on (experimental)</button>}
+    </div>
+    {err && <div className="err">{err}</div>}
+  </Panel>;
+}
+
+function VerificationSettings({ value, onChange }: { value: any; onChange: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  const av = value.availability || {};
+  const [model, setModel] = useState<string>(value.model);
+  const [conc, setConc] = useState<number>(value.max_concurrent);
+  const [timeout, setTimeoutS] = useState<number>(value.timeout_s);
+  // Send only what changed: the server merges it into the stored setting, so quick successive edits never clobber
+  // each other with stale values.
+  const save = async (v: Record<string, any>) => {
+    setErr(null);
+    try { await api.put("/api/settings/verification", { value: v }); onChange(); } catch (x: any) { setErr(x.message); }
+  };
+  const labels: Record<string, string> = { firearm: "Firearm (PAWS detector, experimental)" };
+  return <Panel title="Second-stage firearm verification">
+    <dl className="kv">
+      <dt>Status</dt><dd>{value.enabled ? <Badge value="on" tone="warn" /> : <Badge value="off (default)" />}</dd>
+      <dt>Vision model</dt><dd><div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+        <select value={model} onChange={(e) => setModel(e.target.value)} aria-label="Vision model" style={{ maxWidth: 240 }}>
+          {Array.from(new Set([value.model, ...(av.installed_vision_models || [])])).map((m: string) => <option key={m} value={m}>{m}</option>)}
+        </select>
+        <button disabled={model === value.model} onClick={() => save({ model })}>Use this model</button></div>
+        <div className="small" style={{ marginTop: 4 }}>{av.available ? <Badge value={`ready at ${av.endpoint}`} tone="ok" /> : <Badge value={av.problem || "not checked"} tone="bad" />} Only vision models installed in the local Ollama are listed.</div></dd>
+      <dt>Checks</dt><dd>{Object.keys(labels).map((c) => <label key={c} className="row" style={{ gap: 6 }}>
+        <input type="checkbox" style={{ width: "auto" }} checked={!!value.categories?.[c]} onChange={(e) => save({ categories: { [c]: e.target.checked } })} />{labels[c]}</label>)}</dd>
+      <dt>Resources</dt><dd><div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+        <label className="row" style={{ gap: 6 }}>At most <input type="number" min={1} max={8} value={conc} onChange={(e) => setConc(+e.target.value)} style={{ width: 64 }} /> at once</label>
+        <label className="row" style={{ gap: 6 }}>timeout <input type="number" min={30} max={3600} value={timeout} onChange={(e) => setTimeoutS(+e.target.value)} style={{ width: 80 }} /> s</label>
+        <button disabled={conc === value.max_concurrent && timeout === value.timeout_s} onClick={() => save({ max_concurrent: conc, timeout_s: timeout })}>Save</button></div>
+        <div className="small" style={{ marginTop: 4 }}>{value.max_attempts} attempts per check; new automatic checks pause when {value.max_backlog} are waiting.</div></dd>
+    </dl>
+    <p className="note" style={{ marginTop: 10 }}>Firearm detections only. Fight (X3D-M) and item-handling detections are never sent to this check. After the firearm detector flags something, a local vision model looks at the actual frames and says whether they visibly support it: corroborated, uncertain, not supported, insufficient evidence, or verification failed. It never changes the detection or anyone's review, and "corroborated" is not confirmation. Frames go only to the local Ollama. Runs on its own worker (<code style={{ overflowWrap: "anywhere" }}>PIP_WORKER_JOB_TYPES=verify_detection</code>). On an 8-core CPU one check takes minutes (docs/23).</p>
+    <div style={{ marginTop: 10 }}>{value.enabled ? <button onClick={() => save({ enabled: false })}>Switch verification off</button> : <button className="manila" disabled={!av.available} onClick={() => save({ enabled: true })}>Switch verification on</button>}</div>
+    {err && <div className="err">{err}</div>}
+  </Panel>;
 }

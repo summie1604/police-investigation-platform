@@ -283,3 +283,29 @@ def person_matches(case_id: uuid.UUID, auth: AuthContext = Depends(require_passw
     return [{"candidate_id": str(c.id), "query_track_id": str(c.query_track_id),
              "candidate_track_id": str(c.candidate_track_id), "score": c.score, "decision": c.decision,
              "comment": c.comment, "decided_at": c.decided_at} for c in rows]
+
+
+# ---------------------------------------------------------------- one investigation across every capability (docs/21)
+@router.get("/recordings/{recording_id}/investigation")
+def investigation_overview(recording_id: uuid.UUID, auth: AuthContext = Depends(require_password_current),
+                           db: Session = Depends(get_db)):
+    """Every detection capability for this recording: whether it checked the footage, what it found, and one
+    timeline of all results. Read-only over stored results."""
+    from app.services import investigation_overview as io
+    return io.overview(db, load(db, auth, "recording", recording_id))
+
+
+@router.post("/recordings/{recording_id}/investigation/run", status_code=202)
+def investigation_run(recording_id: uuid.UUID, auth: AuthContext = Depends(require_password_current),
+                      db: Session = Depends(get_db)):
+    """Start every enabled, available capability that has not processed this footage yet. Completed results are
+    never re-run here; each capability keeps its own run button for that."""
+    from app.services import investigation_overview as io
+    rec = load(db, auth, "recording", recording_id, "edit")
+    if rec.evidence.processing_status == ProcessingStatus.invalid.value:
+        raise HTTPException(409, "Evidence is not decodable video")
+    out = io.start(db, rec, auth.user)
+    audit.record(db, "investigation.start", actor=auth.user, case_id=rec.case_id, object_type="recording",
+                 object_id=rec.id, ip=auth.ip, details=out)
+    db.commit()
+    return out

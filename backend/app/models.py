@@ -518,3 +518,262 @@ class SystemSetting(Base):
     value: Mapped[dict] = mapped_column(JSONType)
     updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
     updated_at: Mapped[datetime] = _ts(onupdate=utcnow)
+
+
+# ---------------------------------------------------------------- Removed: MoViNet (docs/16, removed 2026-11-29, docs/19)
+# Its tables (experimental_runs, experimental_predictions; migration 0004) are deliberately left in the database,
+# untouched and unmapped: stored predictions are preserved, never shown, never used.
+
+
+# ---------------------------------------------------------------- X3D-M fight detector (docs/18, docs/19): its own tables
+# Scores only; never events or findings. Investigator reviews and AI analysis live in their own tables below.
+class X3dRun(Base):
+    __tablename__ = "x3d_runs"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"), index=True)
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id"))
+    model_name: Mapped[str] = mapped_column(String(200))
+    model_version: Mapped[str] = mapped_column(String(200))
+    weights_sha256: Mapped[str] = mapped_column(String(64))
+    runtime: Mapped[dict | None] = mapped_column(JSONType)       # torch / opencv / numpy / device reported by the isolated env
+    config: Mapped[dict] = mapped_column(JSONType)               # fixed original configuration (not tunable yet)
+    config_hash: Mapped[str] = mapped_column(String(64))
+    evidence_sha256: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16), default="queued")
+    message: Mapped[str | None] = mapped_column(Text)
+    windows_scored: Mapped[int] = mapped_column(Integer, default=0)
+    inference_seconds: Mapped[float | None] = mapped_column(Float)
+    wall_seconds: Mapped[float | None] = mapped_column(Float)
+    experimental: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class X3dPrediction(Base):
+    __tablename__ = "x3d_predictions"
+    __table_args__ = (Index("ix_x3d_pred_run_start", "run_id", "window_start"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("x3d_runs.id"), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"), index=True)
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"))
+    model_name: Mapped[str] = mapped_column(String(200))
+    weights_sha256: Mapped[str] = mapped_column(String(64))
+    config_hash: Mapped[str] = mapped_column(String(64))
+    window_index: Mapped[int] = mapped_column(Integer)
+    window_start: Mapped[float] = mapped_column(Float)
+    window_end: Mapped[float] = mapped_column(Float)
+    frame_start: Mapped[int] = mapped_column(Integer)
+    frame_end: Mapped[int] = mapped_column(Integer)
+    violent_score: Mapped[float] = mapped_column(Float)
+    class_scores: Mapped[dict] = mapped_column(JSONType)          # {"violent": p, "non-violent": p}
+    flagged: Mapped[bool] = mapped_column(Boolean, default=False)  # violent_score >= 0.7 (original threshold; review aid)
+    inference_ms: Mapped[float | None] = mapped_column(Float)
+    experimental: Mapped[bool] = mapped_column(Boolean, default=True)
+    processed_at: Mapped[datetime] = _ts()
+
+
+# ---------------------------------------------------------------- Fight-detection review & AI Detection Analyst (docs/19)
+# Everything here is append-only (triggers in migration 0006) except AnalystRun's status fields. Nothing here
+# modifies X3D-M predictions, events, tracks or evidence.
+class FightLabel(Base):
+    """An investigator's decision about an X3D-M incident, or a report of a fight X3D-M missed.
+
+    Never updated: a changed decision is a new row whose `supersedes_id` points at the previous one. Together these
+    rows are the labelled evaluation dataset (the only ground truth in the system)."""
+    __tablename__ = "fight_labels"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"), index=True)
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("x3d_runs.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))            # incident_review | missed_incident
+    decision: Mapped[str] = mapped_column(String(30))        # see app.services.fight.DECISIONS
+    media_start: Mapped[float] = mapped_column(Float)
+    media_end: Mapped[float] = mapped_column(Float)
+    model_snapshot: Mapped[dict] = mapped_column(JSONType)   # the original prediction(s) and scores at decision time
+    comment: Mapped[str | None] = mapped_column(Text)
+    supersedes_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("fight_labels.id"))
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+
+
+class AnalystRun(Base):
+    __tablename__ = "analyst_runs"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"), index=True)
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    x3d_run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("x3d_runs.id"), index=True)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id"))
+    status: Mapped[str] = mapped_column(String(16), default="queued")  # queued|running|completed|failed|cancelled
+    message: Mapped[str | None] = mapped_column(Text)
+    vision_model: Mapped[str | None] = mapped_column(String(100))      # e.g. ollama:gemma4:26b, or None (measurements only)
+    config: Mapped[dict] = mapped_column(JSONType)
+    footage_profile: Mapped[dict | None] = mapped_column(JSONType)     # measured per-second profile (see services/analyst)
+    labels_seen: Mapped[int] = mapped_column(Integer, default=0)       # investigator labels considered by this run
+    evidence_sha256: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AnalystFinding(Base):
+    __tablename__ = "analyst_findings"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analyst_runs.id"), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"))
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    subject: Mapped[str] = mapped_column(String(30))       # incident | missed_report | unflagged_activity | recording
+    subject_label_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("fight_labels.id"))
+    category: Mapped[str] = mapped_column(String(40))      # weakness / explanation category
+    evidence_status: Mapped[str] = mapped_column(String(20))  # measured | ai_suggested | insufficient
+    media_start: Mapped[float] = mapped_column(Float)
+    media_end: Mapped[float] = mapped_column(Float)
+    title: Mapped[str] = mapped_column(String(300))
+    explanation: Mapped[str] = mapped_column(Text)
+    support: Mapped[dict] = mapped_column(JSONType)        # measurements, X3D-M scores, frame times, VLM output
+    created_at: Mapped[datetime] = _ts()
+
+
+class AnalystFindingReview(Base):
+    __tablename__ = "analyst_finding_reviews"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    finding_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analyst_findings.id"), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    decision: Mapped[str] = mapped_column(String(20))      # agree | disagree | unsure
+    comment: Mapped[str | None] = mapped_column(Text)
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+
+
+class DetectionReport(Base):
+    __tablename__ = "detection_reports"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"))
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    content: Mapped[dict] = mapped_column(JSONType)        # immutable snapshot
+    content_sha256: Mapped[str] = mapped_column(String(64))
+    pdf_key: Mapped[str | None] = mapped_column(String(500))
+    pdf_sha256: Mapped[str | None] = mapped_column(String(64))
+    generated_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+
+
+# ---------------------------------------------------------------- experimental detectors (docs/20)
+# One shared set of tables for the experimental theft / weapon / vehicle break-in detectors. Every row carries its
+# `detector`; queries always filter on it and a database trigger rejects a review whose detector differs from its
+# detection's. These tables are never joined with, and never write to, the X3D-M fight-detection tables.
+DETECTOR_IDS = ("weapon", "theft")   # "vehicle_interaction" removed 2026-11-30; old rows stay (append-only), never read
+
+
+class DetectorRun(Base):
+    __tablename__ = "detector_runs"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    detector: Mapped[str] = mapped_column(String(32), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"), index=True)
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id"))
+    status: Mapped[str] = mapped_column(String(16), default="queued")  # queued|running|completed|failed|cancelled
+    message: Mapped[str | None] = mapped_column(Text)
+    model_name: Mapped[str] = mapped_column(String(200))
+    model_version: Mapped[str] = mapped_column(String(200))
+    weights_sha256: Mapped[str | None] = mapped_column(String(64))     # None for rule-based detectors
+    config: Mapped[dict] = mapped_column(JSONType)
+    config_hash: Mapped[str] = mapped_column(String(64))
+    vision_model: Mapped[str | None] = mapped_column(String(100))      # local Gemma used for descriptions, if any
+    evidence_sha256: Mapped[str] = mapped_column(String(64))
+    detections_count: Mapped[int] = mapped_column(Integer, default=0)
+    stats: Mapped[dict | None] = mapped_column(JSONType)
+    experimental: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DetectorDetection(Base):
+    """One episode a detector raised. Never updated or deleted (append-only trigger)."""
+    __tablename__ = "detector_detections"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("detector_runs.id"), index=True)
+    detector: Mapped[str] = mapped_column(String(32), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"))
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    number: Mapped[int] = mapped_column(Integer)                        # 1..n within the run, in time order
+    media_start: Mapped[float] = mapped_column(Float)
+    media_end: Mapped[float] = mapped_column(Float)
+    kind: Mapped[str] = mapped_column(String(40))                       # detector-specific episode type
+    score: Mapped[float | None] = mapped_column(Float)                  # detector-specific; see its docs (not a probability)
+    title: Mapped[str] = mapped_column(String(300))
+    explanation: Mapped[str] = mapped_column(Text)
+    track_ids: Mapped[list] = mapped_column(JSONType)                   # [{"track_id", "track_number", "class_name"}]
+    cues: Mapped[list] = mapped_column(JSONType)                        # [{"key", "met", "evidence_status", "text", "value"}]
+    frame_times: Mapped[list] = mapped_column(JSONType)                 # stills to show (seconds)
+    boxes: Mapped[dict | None] = mapped_column(JSONType)                # boxes at the frame times, for drawing
+    vision: Mapped[dict | None] = mapped_column(JSONType)               # local Gemma description (ai_suggested) or problem
+    created_at: Mapped[datetime] = _ts()
+
+
+class DetectorReview(Base):
+    """An investigator's decision on a detection. Never updated: a changed decision is a new row (supersedes_id)."""
+    __tablename__ = "detector_reviews"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    detection_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("detector_detections.id"), index=True)
+    detector: Mapped[str] = mapped_column(String(32), index=True)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    decision: Mapped[str] = mapped_column(String(30))
+    comment: Mapped[str | None] = mapped_column(Text)
+    snapshot: Mapped[dict] = mapped_column(JSONType)                    # the detection as it was shown
+    supersedes_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("detector_reviews.id"))
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+
+
+VERIFICATION_OUTCOMES = ("corroborated", "uncertain", "not_supported", "insufficient_evidence", "verification_failed")
+
+
+class Verification(Base):
+    """Second-stage visual verification of one FIREARM detection by a local vision model (docs/23). Never changes the
+    detection; final rows are read-only (trigger) and never deleted; re-verifying adds a new row."""
+    __tablename__ = "verifications"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=_uuid)
+    case_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("cases.id"), index=True)
+    evidence_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evidence_items.id"))
+    recording_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("recordings.id"), index=True)
+    category: Mapped[str] = mapped_column(String(20))                   # firearm (fight / item_handling only on rows from before docs/23 removed them)
+    target_kind: Mapped[str] = mapped_column(String(20))                # x3d_incident | detection
+    target_key: Mapped[str] = mapped_column(String(200), index=True)    # incident key or detection id
+    x3d_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("x3d_runs.id"))
+    detection_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("detector_detections.id"))
+    detector_name: Mapped[str] = mapped_column(String(200))
+    detector_score: Mapped[float | None] = mapped_column(Float)
+    detector_snapshot: Mapped[dict] = mapped_column(JSONType)          # the original prediction, frozen
+    model: Mapped[str] = mapped_column(String(100))
+    prompt_version: Mapped[str] = mapped_column(String(40))
+    config: Mapped[dict] = mapped_column(JSONType)
+    status: Mapped[str] = mapped_column(String(16), default="queued")
+    outcome: Mapped[str | None] = mapped_column(String(30))
+    explanation: Mapped[str | None] = mapped_column(Text)
+    frames: Mapped[list | None] = mapped_column(JSONType)               # exactly what the model was shown
+    supporting_frames: Mapped[list | None] = mapped_column(JSONType)    # validated frame numbers
+    observations: Mapped[dict | None] = mapped_column(JSONType)
+    limitations: Mapped[list | None] = mapped_column(JSONType)
+    raw_response: Mapped[str | None] = mapped_column(Text)
+    message: Mapped[str | None] = mapped_column(Text)
+    latency_s: Mapped[float | None] = mapped_column(Float)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id"))
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = _ts()
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

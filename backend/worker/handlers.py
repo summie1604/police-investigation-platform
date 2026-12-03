@@ -73,6 +73,18 @@ def analyse_recording(db: Session, job: Job) -> dict:
                      details={"job_id": str(job.id), **{k: summary[k] for k in ("tracks", "events")}})
         db.commit()
         analysis_svc.cleanup_derived(cleanup)
+        from app.services import experimental_x3d
+        try:  # fight detection (X3D-M) follows automatically on its own worker
+            experimental_x3d.maybe_queue(db, rec, job.created_by)
+            db.commit()
+        except Exception:  # noqa: BLE001 - never fail a finished analysis over the follow-up
+            db.rollback()
+        from app.services import detectors
+        try:  # experimental detectors (docs/20): only those an administrator switched on; each on its own worker
+            detectors.maybe_queue(db, rec, job.created_by)
+            db.commit()
+        except Exception:  # noqa: BLE001
+            db.rollback()
         return summary
     except Cancelled:
         db.rollback()
@@ -288,7 +300,36 @@ def analyse_camera(db: Session, job: Job) -> dict:
     return {"events": len(result.events), **result.stats}
 
 
+def x3d_analyse(db: Session, job: Job) -> dict:
+    """Fight detection (docs/18, 19). Drives the isolated X3D-M process; writes only x3d_runs / x3d_predictions."""
+    from app.services import experimental_x3d
+    return experimental_x3d.run_job(db, job, lambda frac, msg: jobs_svc.heartbeat(db, job.id, round(frac, 3), msg))
+
+
+def detection_analysis(db: Session, job: Job) -> dict:
+    """AI Detection Analyst (docs/19). Writes only analyst_runs / analyst_findings."""
+    from app.services import analyst
+    return analyst.run_job(db, job, lambda frac, msg: jobs_svc.heartbeat(db, job.id, round(frac, 3), msg))
+
+
+def experimental_detector(db: Session, job: Job) -> dict:
+    """Experimental detectors (docs/20). Writes only detector_runs / detector_detections, for its own detector."""
+    from app.services import detectors
+    return detectors.run_job(db, job, lambda frac, msg: jobs_svc.heartbeat(db, job.id, round(frac, 3), msg))
+
+
+def verify_detection(db: Session, job: Job) -> dict:
+    """Second-stage firearm verification by the local vision model (docs/23). Writes only `verifications`."""
+    from app.services import verification
+    return verification.run_job(db, job, lambda frac, msg: jobs_svc.heartbeat(db, job.id, round(frac, 3), msg))
+
+
 HANDLERS = {
+    "verify_detection": verify_detection,
+    "weapon_analyse": experimental_detector,
+    "theft_analyse": experimental_detector,
+    "detection_analysis": detection_analysis,
+    "x3d_analyse": x3d_analyse,
     "analyse_recording": analyse_recording,
     "make_playback": make_playback,
     "extract_clip": extract_clip,

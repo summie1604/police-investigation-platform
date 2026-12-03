@@ -41,8 +41,17 @@ def _reset_db() -> None:
 @pytest.fixture(scope="session", autouse=True)
 def database():
     _reset_db()
-    from app.db import reset_engine
+    from app.db import reset_engine, session_scope
     reset_engine()
+    # Fight detection and the analyst are on by default in a real install (docs/19) and chain automatically after
+    # analysis. Tests start with both switched OFF so unrelated tests never queue model jobs; tests that need them
+    # switch them on explicitly.
+    from app.models import SystemSetting
+    with session_scope() as db:
+        db.add(SystemSetting(key="experimental_x3d", value={"enabled": False}))
+        db.add(SystemSetting(key="detection_analyst", value={"enabled": False, "vision_enabled": False}))
+        db.add(SystemSetting(key="auto_investigate", value={"enabled": False}))  # tests start analysis explicitly
+        db.add(SystemSetting(key="verification", value={"enabled": False}))      # docs/23; tests switch it on
     yield
     reset_engine()
     shutil.rmtree(_EVIDENCE, ignore_errors=True)

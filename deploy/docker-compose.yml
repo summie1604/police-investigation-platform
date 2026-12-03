@@ -67,6 +67,77 @@ services:
     #     reservations:
     #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
 
+  # AI Detection Analyst worker (docs/19). Takes only detection_analysis jobs so long analyses never block ingest.
+  # It uses measurements only: the local vision model is used solely by worker-verify for firearm verification
+  # (docs/23). It reads evidence read-only.
+  # Fight detection itself (X3D-M) is NOT containerised: its weights' licence is unresolved (docs/18 §2).
+  worker-analyst:
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: detection_analysis
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "${ANALYST_CPUS:-2}", memory: 2g }
+
+  worker-weapon:    # experimental firearm detector (docs/20); idle unless an administrator switches it on.
+    # Weights are NOT in the image: copy cctv_gun_detector.pt (pinned SHA-256) to ${MODELS_DIR}/experimental/weapon/.
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: weapon_analyse
+      PIP_WEAPON_WEIGHTS: /models/experimental/weapon/cctv_gun_detector.pt
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "${WEAPON_CPUS:-2}", memory: 3g }
+
+  worker-verify:    # second-stage visual verification (docs/23); idle unless an administrator switches it on.
+    # One process = one check at a time; the admin "at most N at once" limit applies across all of them. Images go
+    # only to the local Ollama (PIP_ANALYST_OLLAMA_URL). On a CPU-only host also set OLLAMA_NUM_PARALLEL=1 and
+    # OLLAMA_MAX_LOADED_MODELS=1 on the Ollama service so verification cannot starve evidence analysis.
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: verify_detection
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "${VERIFY_CPUS:-1}", memory: 1g }
+
+  worker-theft:     # experimental item-handling (theft) check (docs/20); idle unless an administrator switches it on
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: theft_analyse
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "${THEFT_CPUS:-1}", memory: 1g }
+
   mediamtx:
     image: bluenviron/mediamtx:1.9.3
     restart: unless-stopped

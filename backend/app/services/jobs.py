@@ -9,7 +9,7 @@ from __future__ import annotations
 import uuid
 from datetime import timedelta
 
-from sqlalchemy import or_, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -47,10 +47,34 @@ def requeue_expired(db: Session) -> int:
     return len(expired)
 
 
+# Experimental job types run ONLY on a worker that lists them explicitly in PIP_WORKER_JOB_TYPES, so they can
+# never occupy or slow the standard worker that handles evidence analysis and live recording.
+# Job types the standard worker never claims: each runs on its own worker so long model work never blocks ingest.
+# "movinet_analyse" stays listed so any leftover queued MoViNet job (detector removed, docs/19) is never picked up.
+# The experimental detectors (docs/20) each have their own job type and worker, too.
+# "vehicle_interaction_analyse" stays listed so a leftover job of the removed vehicle break-in detector is never
+# claimed by the standard worker (migration 0008 cancels any that were queued).
+EXPERIMENTAL_JOB_TYPES = ("movinet_analyse", "x3d_analyse", "detection_analysis", "vehicle_interaction_analyse",
+                          "weapon_analyse", "theft_analyse", "verify_detection")
+
+
 def claim_next(db: Session, worker_id: str, job_types: list[str] | None = None) -> Job | None:
     q = select(Job).where(Job.status == JobStatus.queued.value)
     if job_types:
+        if "verify_detection" in job_types:
+            # Visual verification is CPU/GPU-heavy: never more running at once than the configured limit, however
+            # many verification workers are started (docs/23).
+            from app.services import verification
+            running = db.execute(select(func.count()).select_from(Job).where(
+                Job.job_type == "verify_detection", Job.status == JobStatus.running.value)).scalar()
+            if running >= verification.setting(db)["max_concurrent"]:
+                job_types = [t for t in job_types if t != "verify_detection"]
+                if not job_types:
+                    db.rollback()
+                    return None
         q = q.where(Job.job_type.in_(job_types))
+    else:
+        q = q.where(Job.job_type.not_in(EXPERIMENTAL_JOB_TYPES))
     job = db.execute(q.order_by(Job.created_at).limit(1).with_for_update(skip_locked=True)).scalar_one_or_none()
     if job is None:
         db.rollback()

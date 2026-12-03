@@ -41,6 +41,14 @@ async def upload(case_id: uuid.UUID, request: Request, x_filename: str = Header(
                                     description=description, source_description=source_description,
                                     camera_id=camera_id, camera_label=camera_label, ip=auth.ip)
     db.refresh(ev)
+    from app.services import investigation_overview as io
+    if io.auto_setting(db)["enabled"] and ev.recording is not None and ev.processing_status == "ready":
+        try:  # docs/21: one upload starts every enabled capability (never fails the upload itself)
+            io.start(db, ev.recording, auth.user)
+            db.commit()
+        except Exception:  # noqa: BLE001
+            db.rollback()
+        db.refresh(ev)
     return evidence_out(ev)
 
 

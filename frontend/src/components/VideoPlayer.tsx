@@ -4,25 +4,33 @@ import { fmtMedia } from "../api/format";
 
 interface Box { t: number; track_id: string; track_number: number; class_name: string; bbox: number[]; confidence: number }
 export interface Marker { start: number; end?: number | null; label: string; status?: string; id: string }
-export interface PlayerHandle { seek: (t: number) => void; time: () => number }
+export interface PlayerHandle { seek: (t: number) => void; time: () => number; setRate: (r: number) => void; step: (frames: number) => void; toggle: () => void; playing: () => boolean }
 
 const COLORS: Record<string, string> = { person: "#5b8def", car: "#3fb27f", truck: "#3fb27f", bus: "#3fb27f", motorcycle: "#d9a441", bicycle: "#d9a441" };
 
 interface Props {
   src: string; recordingId?: string; duration?: number | null; markers?: Marker[]; showOverlay?: boolean;
   highlightTrack?: string | null; selection?: [number, number] | null; onTime?: (t: number) => void; onMarker?: (m: Marker) => void;
+  hideScrub?: boolean; fps?: number | null; onPlayState?: (playing: boolean) => void; nativeControls?: boolean;
 }
 
 /** Plays evidence (via authenticated same-origin URL) and draws stored detection boxes for the current time. */
 const VideoPlayer = forwardRef<PlayerHandle, Props>(function VideoPlayer(
-  { src, recordingId, duration, markers = [], showOverlay = true, highlightTrack, selection, onTime, onMarker }, ref) {
+  { src, recordingId, duration, markers = [], showOverlay = true, highlightTrack, selection, onTime, onMarker, hideScrub, fps, onPlayState, nativeControls = true }, ref) {
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const boxes = useRef<{ from: number; to: number; items: Box[]; w: number; h: number; step: number }>({ from: -1, to: -1, items: [], w: 0, h: 0, step: 0.2 });
   const [t, setT] = useState(0);
   const [dur, setDur] = useState(duration || 0);
 
-  useImperativeHandle(ref, () => ({ seek: (s) => { if (video.current) video.current.currentTime = s; }, time: () => video.current?.currentTime || 0 }));
+  useImperativeHandle(ref, () => ({
+    seek: (s) => { if (video.current) video.current.currentTime = Math.max(0, s); },
+    time: () => video.current?.currentTime || 0,
+    setRate: (r) => { if (video.current) video.current.playbackRate = r; },
+    step: (n) => { const v = video.current; if (!v) return; v.pause(); v.currentTime = Math.max(0, v.currentTime + n / (fps || 25)); },
+    toggle: () => { const v = video.current; if (!v) return; v.paused ? v.play() : v.pause(); },
+    playing: () => !!video.current && !video.current.paused,
+  }), [fps]);
 
   const ensureBoxes = useCallback(async (now: number) => {
     if (!recordingId || !showOverlay) return;
@@ -85,18 +93,19 @@ const VideoPlayer = forwardRef<PlayerHandle, Props>(function VideoPlayer(
   return (
     <div>
       <div className="player">
-        <video ref={video} src={src} controls preload="metadata" onTimeUpdate={onTimeUpdate} onSeeked={onTimeUpdate}
+        <video ref={video} src={src} controls={nativeControls} preload="metadata" onTimeUpdate={onTimeUpdate} onSeeked={onTimeUpdate}
+          onPlay={() => onPlayState?.(true)} onPause={() => onPlayState?.(false)} onClick={() => !nativeControls && video.current && (video.current.paused ? video.current.play() : video.current.pause())}
           onLoadedMetadata={() => setDur(video.current!.duration || duration || 0)} controlsList="nodownload" />
         <canvas ref={canvas} />
       </div>
-      <div className="scrub" onClick={scrub} title="Event markers — click to seek">
+      {!hideScrub && <><div className="scrub" onClick={scrub} title="Event markers — click to seek">
         {selection && <div className="sel" style={{ left: pct(selection[0]), width: pct(selection[1] - selection[0]) }} />}
         {markers.map((m) => <div key={m.id} className={`mark ${m.status || ""}`} title={`${m.label} @ ${fmtMedia(m.start)}`}
           style={{ left: pct(m.start), width: m.end ? `max(3px, ${pct(m.end - m.start)})` : 3 }}
           onClick={(e) => { e.stopPropagation(); if (video.current) video.current.currentTime = m.start; onMarker?.(m); }} />)}
         <div className="head" style={{ left: pct(t) }} />
       </div>
-      <div className="spread faint" style={{ marginTop: 4 }}><span className="mono">media {fmtMedia(t)} / {fmtMedia(dur)}</span><span>Boxes are stored analysis results at the sampled rate, not live inference.</span></div>
+      <div className="spread faint" style={{ marginTop: 4 }}><span className="mono">media {fmtMedia(t)} / {fmtMedia(dur)}</span><span>Boxes are stored analysis results at the sampled rate, not live inference.</span></div></>}
     </div>
   );
 });

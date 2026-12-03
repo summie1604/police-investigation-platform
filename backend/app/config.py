@@ -40,6 +40,18 @@ class Settings(BaseSettings):
     sample_fps: float = 5.0
     appearance_backend: str = "resnet50"  # resnet50 | histogram
     ffmpeg_binary: str = ""  # empty → PATH or bundled imageio-ffmpeg
+    # EXPERIMENTAL (docs/18): X3D-M runs in an ISOLATED interpreter (pinned original versions), driven as a subprocess
+    # by a worker started with PIP_WORKER_JOB_TYPES=x3d_analyse, only after an administrator enables `experimental_x3d`.
+    x3d_python: str = ".venv-x3d/bin/python"
+    x3d_weights: str = "models/x3d_m/x3d_m_best.pt"
+    # Local vision model (gemma4:26b), used ONLY for second-stage firearm verification (docs/23; the analyst's own
+    # descriptions are switched off). Reached ONLY on a local Ollama (localhost / the compose service); images never
+    # go to the external LLM provider. Empty url = use ollama_url. The verification admin setting may name another
+    # locally installed vision model.
+    analyst_ollama_url: str = ""
+    analyst_vision_model: str = "gemma4:26b"
+    # Experimental weapon detector (docs/20, phase 2): PAWS firearm weights, copied in by hand and pinned by SHA-256.
+    weapon_weights: str = "models/experimental/weapon/cctv_gun_detector.pt"
 
     # --- assistant / LLM ---
     llm_provider: str = "auto"  # none | ollama | external | auto (ollama if reachable else none)

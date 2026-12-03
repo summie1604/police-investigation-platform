@@ -32,7 +32,7 @@ def local(dt: datetime | None) -> str:
 @dataclass
 class Record:
     cid: str
-    kind: str  # event | appearance | recording | evidence | note | match
+    kind: str  # event | detection | appearance | recording | evidence | note | match
     text: str
     start: datetime | None = None
     end: datetime | None = None
@@ -58,7 +58,7 @@ class Record:
 def build_records(db: Session, case_id: uuid.UUID) -> list[Record]:
     recs = recordings_for_case(db, case_id)
     out: list[Record] = []
-    n = {"E": 0, "A": 0, "R": 0, "V": 0, "N": 0, "M": 0}
+    n = {"E": 0, "D": 0, "A": 0, "R": 0, "V": 0, "N": 0, "M": 0}
 
     def nid(p: str) -> str:
         n[p] += 1
@@ -77,6 +77,8 @@ def build_records(db: Session, case_id: uuid.UUID) -> list[Record]:
                           src["evidence_number"], ref={"evidence_id": src["evidence_id"]}, clock_corrected=a.corrected))
 
     for e in db.execute(select(Event).where(Event.case_id == case_id)).scalars():
+        if e.event_type == "altercation":   # never a fight source: X3D-M is the only fight detector (docs/19, docs/21)
+            continue
         rec = recs.get(e.recording_id) if e.recording_id else None
         src = source_label(rec) if rec else {"camera": None, "camera_id": str(e.camera_id) if e.camera_id else None}
         if rec:
@@ -96,6 +98,8 @@ def build_records(db: Session, case_id: uuid.UUID) -> list[Record]:
                           str(rec.id) if rec else None, src.get("evidence_number"), e.event_type, e.review_status,
                           e.certainty, e.track_ids or [], {"event_id": str(e.id), "evidence_id": src.get("evidence_id")},
                           corrected))
+
+    out += prediction_records(db, recs, nid)
 
     for t in db.execute(select(Track).where(Track.case_id == case_id)).scalars():
         rec = recs.get(t.recording_id)
@@ -128,4 +132,52 @@ def build_records(db: Session, case_id: uuid.UUID) -> list[Record]:
     for note in db.execute(select(CaseNote).where(CaseNote.case_id == case_id)).scalars():
         out.append(Record(nid("N"), "note", f"Investigator note by {note.author.full_name} at {local(note.created_at)}: "
                           f"{note.body}", ref={"note_id": str(note.id)}))
+    return out
+
+
+DETECTION_TYPES = {"fight": "fight", "weapon": "firearm", "theft": "item_handling"}
+_STATE = {"potential": "NOT yet reviewed", "under_review": "under investigator review", "confirmed": "investigator-confirmed",
+          "rejected": "REJECTED by an investigator", "uncertain": "marked uncertain by an investigator",
+          "insufficient_footage": "marked insufficient footage by an investigator"}
+
+
+def prediction_records(db: Session, recs: dict, nid) -> list[Record]:
+    """Model predictions (docs/21): X3D-M fight incidents and the results of experimental detectors that are switched
+    on. Each record says it is a model prediction and gives its review state; nothing here is verified evidence."""
+    from app.services import detectors as dets
+    from app.services import fight as fight_svc
+    from app.services import verification
+    on = [d for d in dets.REGISTRY if dets.setting(db, d)["enabled"]]
+    out = []
+    for rec in recs.values():
+        src = source_label(rec)
+        checks = verification.for_recording(db, rec.id)
+        items = []
+        run = fight_svc.latest_run(db, rec.id)
+        if run:
+            for i in fight_svc.incidents(db, run):
+                items.append(("fight", "Fight detection (X3D-M)", i["indication"]["label"], i["start"], i["end"],
+                              f"peak X3D-M score {i['peak']:.2f} (not a probability)", i["state"], [], i["key"]))
+        for d in on:
+            if dets.latest_run(db, d, rec.id) is None:
+                continue
+            m = dets.get(d)
+            for x in dets.overview(db, d, rec)["detections"]:
+                nums = [t.get("track_number") for t in (x["track_ids"] or []) if isinstance(t, dict)]
+                score = (f"highest detector score {x['score']:.2f} (not a probability)" if d == "weapon"
+                         else f"{x['score']:g} of the rule's signs met")
+                items.append((d, m.TITLE, x["title"], x["start"], x["end"], score, x["state"], nums, x["id"]))
+        for det, title, what, a, b, score, state, nums, key in items:
+            ti, te = time_info(rec, a), time_info(rec, b)
+            chk = checks.get(key)
+            vtxt = (f" Independent visual check by a second model ({chk['model']}): {chk['state_label']}"
+                    f" — not confirmation." if chk else "")
+            out.append(Record(nid("D"), "detection",
+                              f"MODEL PREDICTION by {title} — {what}; {score}; {_STATE.get(state, state)}.{vtxt} "
+                              f"Camera: {src['camera'] or 'unknown'}; time {local(ti.effective)} (media {a:.1f}–{b:.1f}s)"
+                              f"{'; tracks #' + ', #'.join(map(str, nums)) + ' (within this recording only)' if nums else ''}.",
+                              ti.effective, te.effective, a, src["camera"], src["camera_id"], str(rec.id),
+                              src["evidence_number"], DETECTION_TYPES[det], state, "model_prediction",
+                              ref={"detector": det, "result_id": key, "evidence_id": src["evidence_id"]},
+                              clock_corrected=ti.corrected))
     return out

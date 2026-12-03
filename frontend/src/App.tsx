@@ -9,10 +9,13 @@ import EvidenceLibrary from "./pages/EvidenceLibrary";
 import LiveCameras from "./pages/LiveCameras";
 import CasePicker from "./pages/CasePicker";
 import { Users, SystemSettings } from "./pages/Admin";
+import IncidentViewer from "./pages/IncidentViewer";
+import DetectionAnalysis from "./pages/DetectionAnalysis";
+import DetectionReport from "./pages/DetectionReport";
 
 const NAV: [string, string, string[]?][] = [
   ["/", "Dashboard"], ["/cases", "Investigations"], ["/evidence", "Evidence Library"], ["/cameras", "Live Cameras"],
-  ["sep", ""], ["/go/timeline", "Timeline"], ["/go/people", "Person Search"], ["/go/assistant", "AI Investigation Assistant"],
+  ["sep", ""], ["/go/timeline", "Timeline"], ["/go/people", "Person Search"], ["/go/assistant", "AI Investigation Assistant"], ["/detection-analysis", "AI Detection Analysis"],
   ["/go/reports", "Reports"], ["sep", ""], ["/admin/users", "User Management", ["admin"]], ["/admin/settings", "System Settings", ["admin"]],
 ];
 
@@ -43,6 +46,9 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/cases" element={<Cases />} />
           <Route path="/cases/:caseId/evidence/:evidenceId" element={<EvidenceViewer />} />
+          <Route path="/cases/:caseId/evidence/:evidenceId/incidents/:n" element={<IncidentViewer />} />
+          <Route path="/detection-analysis" element={<DetectionAnalysis />} />
+          <Route path="/detection-reports/:id" element={<DetectionReport />} />
           <Route path="/cases/:caseId/*" element={<CaseWorkspace />} />
           <Route path="/evidence" element={<EvidenceLibrary />} />
           <Route path="/cameras" element={<LiveCameras />} />

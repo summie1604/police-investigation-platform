@@ -5,7 +5,11 @@ import { Field, PageHead } from "../components/ui";
 
 export default function Login() {
   const { login } = useAuth();
-  const [u, setU] = useState(""); const [p, setP] = useState("");
+  // Dev server only: prefill from frontend/.env.development.local (git-ignored). Vite loads that file only
+  // in `vite dev`, and import.meta.env.DEV is false in production builds, so nothing reaches a deployed bundle.
+  const devUser = import.meta.env.DEV ? (import.meta.env.VITE_DEV_LOGIN_USER ?? "") : "";
+  const devPass = import.meta.env.DEV ? (import.meta.env.VITE_DEV_LOGIN_PASSWORD ?? "") : "";
+  const [u, setU] = useState(devUser); const [p, setP] = useState(devPass);
   const [err, setErr] = useState<string | null>(null); const [busy, setBusy] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErr(null);

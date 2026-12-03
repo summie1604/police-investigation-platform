@@ -1,0 +1,14 @@
+{
+  "experimental": true,
+  "model_name": "X3D-M violence classifier (visionlab-ai school-violence-detection-models)",
+  "model_version": "x3d_m_best.pt (best epoch 14 of 18; validation acc 0.92 on its own test set)",
+  "file": "x3d_m_best.pt",
+  "sha256": "5b8e4f95d3b7aa0d9df941f3fffbf07b8b35dac82ded4e994c60b91daa138a50",
+  "bytes": 36353579,
+  "architecture": "pytorchvideo x3d_m (Kinetics-400 pretrained backbone), head Sequential(Dropout(0.3), Linear(2048,2)), weights under 'backbone.'",
+  "input": "(1, 3, 32, 224, 224) float32, RGB, /255, (x-0.45)/0.225; frames: short side 224 then centre crop 224",
+  "classes": {"0": "non-violent", "1": "violent"},
+  "training_data": "RWF-2000 (per the Hugging Face model card; the local MODEL_CARD.md does not name it)",
+  "source": "Local copy of ~/Desktop/x3d-m-violence-model/x3d_m/x3d_m_best.pt (the file the hotel demo used). Not downloaded during integration.",
+  "licence": "UNRESOLVED for deployment. HF card tagged MIT but states research and non-commercial use; out of scope: surveillance without consent, production without human review. RWF-2000: no commercial use or redistribution without SMIIP Lab approval. Local experimental research use only."
+}

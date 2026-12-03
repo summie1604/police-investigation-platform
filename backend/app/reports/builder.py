@@ -36,6 +36,11 @@ LIMITATIONS = [
     "model. Similarity scores are ranking aids; only investigator decisions are recorded as matches.",
     "Wall-clock times derive from each recording's reported start time and any approved clock corrections. Camera clocks "
     "are not assumed to be synchronised.",
+    "Fight detection uses the X3D-M video model only (centre crop, 4-second windows). Its scores show how strongly the "
+    "model reacted; they are not probabilities or proof, and it covers fights only.",
+    "Experimental detectors (vehicle break-in, firearm, item handling) run only when an administrator switches them on, "
+    "are not validated, and their results are pointers to footage, never findings. A detector that was switched off "
+    "did not check the footage; a detector that found nothing does not show that nothing happened.",
     "AI-generated text is produced from structured records and checked by deterministic rules; it must be verified "
     "against the footage before reliance.",
 ]
@@ -77,6 +82,8 @@ def build_content(db: Session, case: Case, author: User, *, investigator_summary
     if not include_rejected:
         q = q.where(Event.review_status != "rejected")
     for e in db.execute(q).scalars():
+        if e.event_type == "altercation":   # never a fight source: X3D-M results are listed under detector coverage
+            continue
         r = recs.get(e.recording_id) if e.recording_id else None
         ti = time_info(r, e.media_start) if r else None
         events.append({"event_id": str(e.id), "type": EVENT_LABELS.get(e.event_type, e.event_type),
@@ -119,6 +126,22 @@ def build_content(db: Session, case: Case, author: User, *, investigator_summary
               "chronology": [{"category": f.category, "text": f.text, "citations": f.citations} for f in chrono.findings],
               "coverage": [{"category": f.category, "text": f.text} for f in gaps.findings]}
 
+    from app.services import investigation_overview as io
+    coverage = []
+    for r in sorted(recs.values(), key=lambda r: source_label(r)["evidence_number"] or ""):
+        o = io.overview(db, r)
+        coverage.append({"evidence_number": source_label(r)["evidence_number"], "camera": source_label(r)["camera"],
+                         "status": o["status"],
+                         "capabilities": [{"category": c["category"], "experimental": c["experimental"],
+                                           "status": c["status_label"], "finding": c["finding"], "message": c["message"]}
+                                          for c in o["capabilities"]],
+                         "model_predictions": [{"media_start": x["start"], "media_end": x["end"], "source": x["source_label"],
+                                                "title": x["title"], "score": x["score"], "score_label": x["score_label"],
+                                                "review": x["state"],
+                                                "visual_check": (x.get("verification") or {}).get("state_label")}
+                                               for x in o["timeline"]
+                                               if x["source"] not in io.RULES and (include_rejected or x["state"] != "rejected")]})
+
     tracks = db.execute(select(Track.class_name, func.count()).where(Track.case_id == case.id)
                         .group_by(Track.class_name)).all()
     return {
@@ -132,6 +155,8 @@ def build_content(db: Session, case: Case, author: User, *, investigator_summary
         "investigator_summary": {"author": "investigator", "name": author.full_name, "text": investigator_summary},
         "investigator_conclusions": {"author": "investigator", "name": author.full_name, "text": investigator_conclusions},
         "evidence_inventory": inventory, "camera_sources": list(cameras.values()), "events": events,
+        "detector_coverage": coverage,
+        "not_implemented": [{"category": c, "note": n} for c, n in io.NOT_IMPLEMENTED],
         "person_matches": matches, "track_counts": {k: v for k, v in tracks}, "notes": notes,
         "ai_observations": ai, "limitations": LIMITATIONS,
         "appearance_model_limitation": AppearanceEmbedder.LIMITATION,
@@ -210,6 +235,25 @@ def render_pdf(content: dict, version: int, report_title: str) -> bytes:
                                                                                if e["review_comment"] else "")]
                      for e in content["events"]], [30 * mm, 34 * mm, 26 * mm, 32 * mm, 58 * mm]),
               P("* time includes an approved clock correction.", small)]
+    story += [Paragraph("5a. Detector coverage and model predictions", h2),
+              P("What each capability did with each recording. Model predictions are not verified evidence; only an "
+                "investigator's review confirms anything.", small)]
+    for cov in content.get("detector_coverage", []):
+        story.append(P(f"<b>{cov['evidence_number']}</b> ({cov['camera'] or 'camera unknown'}): investigation "
+                       f"{cov['status'].replace('_', ' ')}"))
+        story.append(table([["Capability", "Status", "Finding"]] +
+                           [[c["category"] + (" (experimental)" if c["experimental"] else ""), c["status"],
+                             c["finding"] + (f" ({c['message']})" if c["message"] else "")] for c in cov["capabilities"]],
+                           [50 * mm, 45 * mm, 85 * mm]))
+        if cov["model_predictions"]:
+            story.append(table([["Media time", "Source", "Prediction", "Score", "Review", "Visual check"]] +
+                               [[f"{m['media_start']:.1f}–{(m['media_end'] or m['media_start']):.1f}s", m["source"], m["title"],
+                                 f"{m['score']:.2f} ({m['score_label']})" if m["score"] is not None else "—", m["review"],
+                                 m.get("visual_check") or "—"]
+                                for m in cov["model_predictions"]], [22 * mm, 34 * mm, 44 * mm, 30 * mm, 22 * mm, 28 * mm]))
+        story.append(Spacer(1, 4))
+    if content.get("not_implemented"):
+        story.append(P("Not available in this platform: " + "; ".join(n["category"] for n in content["not_implemented"]) + ".", small))
     story += [Paragraph("6. Person appearance candidate matches (investigator decisions)", h2),
               P(content["appearance_model_limitation"], small)]
     if content["person_matches"]:

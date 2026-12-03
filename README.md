@@ -18,9 +18,9 @@ backend/
   ai_engine/      reusable CV library (no web/DB deps): video, detector, tracker, appearance, events/, analyzer
   app/            FastAPI: models, security/, routers/, services/, assistant/, reports/, storage, audit
   worker/         background job runner (PostgreSQL SKIP LOCKED queue)
-  migrations/     Alembic (0001 schema, 0002 append-only triggers, 0003 certainty column)
+  migrations/     Alembic (0001 schema, 0002 append-only triggers, 0003 certainty column, 0004 MoViNet predictions (kept, unused), 0005 X3D-M predictions, 0006 fight labels / AI Detection Analyst / detection reports)
   scripts/        create_admin, verify_evidence
-  tests/          42 tests (+3 RTSP) on PostgreSQL with real models and footage
+  tests/          109 tests on PostgreSQL with real models and footage (4 need a local RTSP server; X3D-M tests need .venv-x3d)
 frontend/         React 18 + TypeScript (Vite)
 deploy/           docker-compose.yml, Dockerfiles, Caddyfile, mediamtx.yml, backup.sh, restore.sh, .env.example
 docs/             00 audit · 01 architecture · 02 API · 03 deployment · 04 security · 05 hardware & limitations · 06 test results · PROGRESS
@@ -65,8 +65,18 @@ The authoritative per-feature status is `docs/PROGRESS.md`.
 
 Read `docs/05-hardware-and-limitations.md` before relying on any AI output.
 
-Docs 07–10:
+Docs 07–18:
 - `07-ai-evaluation-framework.md`
 - `08-reid-osnet-evaluation.md`
 - `09-implementation-plans.md`
 - `10-live-cctv-verification.md`
+- `14-pune-street-fight-validation-report.md` (exploratory validation sample 1)
+- `15-movinet-integration-investigation.md`
+- `16-movinet-experimental-integration.md`: MoViNet experimental integration (**removed** 2026-11-29, see doc 19)
+- `17-fight-detection-regression-investigation.md`: why the previously working fight detector (X3D-M) was missing
+- `18-x3d-experimental-detector.md`: X3D-M restored unchanged (licence not cleared)
+- `19-fight-investigation-redesign.md`: X3D-M as the sole fight detector, the AI Detection Analyst, investigator feedback and the redesigned investigation workspace
+- `20-experimental-detectors-plan.md`: experimental firearm and item-handling (theft) detectors, off by default (the vehicle break-in detector was removed, docs/22)
+- `23-second-stage-verification.md`: second-stage **firearm** verification by a local vision model (`gemma4:26b`, the only use of that model). Fight and item handling are never sent to it. Includes the real-model evaluation (not reliable enough to act on yet).
+- `22-model-selection-audit.md`: model-by-model audit (KEEP / IMPROVE / REPLACE / RESEARCH / REMOVE), firearm display threshold, vehicle break-in detector removed
+- `21-multi-detector-investigation.md`: one investigation across every capability (Investigation results tab, automatic start on upload, detector coverage in the assistant and case report)

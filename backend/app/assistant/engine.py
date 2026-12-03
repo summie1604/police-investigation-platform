@@ -42,6 +42,15 @@ UNDETECTABLE = {
     "licence plates": ["licence plate", "license plate", "number plate", "registration"],
 }
 
+# Model-prediction types (docs/21). Firearm words become answerable only while the firearm detector is switched on;
+# knives stay undetectable. Theft stays undetectable: item handling is shown as an observation, never as theft.
+DETECTION_VOCAB = {
+    "firearm": ["gun", "pistol", "firearm", "rifle", "shoot", "shot ", "armed"],
+    "item_handling": ["shoplift", "steal", "stole", "theft", "handling", "took something", "pocket"],
+}
+DETECTOR_FOR = {"firearm": "weapon", "item_handling": "theft"}
+KNIFE = ("knife", "blade", "stab")
+
 _TIME_RE = r"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?"
 _BETWEEN = re.compile(rf"between\s+{_TIME_RE}\s+(?:and|to|-)\s+{_TIME_RE}", re.I)
 _AFTER = re.compile(rf"(?:after|since|from)\s+{_TIME_RE}", re.I)
@@ -60,6 +69,7 @@ class Parsed:
     camera_ids: list[str] = field(default_factory=list)
     place_words: list[str] = field(default_factory=list)
     before_incident: bool = False
+    detection_types: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -184,6 +194,7 @@ def answer(db: Session, case: Case, question: str, focus_track_id: uuid.UUID | N
     cameras = {cid: name for cid, (name, _) in camera_meta.items()}
     locations = {cid: loc or "" for cid, (_, loc) in camera_meta.items()}
     p = parse(question, case, records, cameras)
+    _detections_in_question(db, p)
     findings: list[Finding] = []
     w = p.window
     scoped = [r for r in records if _in_window(r, w) and (not p.camera_ids or r.camera_id in p.camera_ids)
@@ -193,9 +204,10 @@ def answer(db: Session, case: Case, question: str, focus_track_id: uuid.UUID | N
     if p.undetectable:
         findings.append(Finding("unverifiable",
                                 f"This system cannot detect or determine: {', '.join(p.undetectable)}. "
-                                "Object detection identifies COCO object classes and tracks movement; rule-based "
-                                "heuristics flag possible running, falls, altercations, prolonged presence, line "
-                                "crossings and occupancy. Any such claim must be verified by viewing the footage.", []))
+                                "Object detection identifies COCO object classes and tracks movement; rules flag "
+                                "possible running, falls, prolonged presence, line crossings and occupancy; X3D-M "
+                                "scores possible fights; experimental detectors run only when an administrator "
+                                "switches them on. Any such claim must be verified by viewing the footage.", []))
 
     if p.intent == "last_seen":
         _last_seen(db, focus_track_id, records, findings)
@@ -217,6 +229,8 @@ def answer(db: Session, case: Case, question: str, focus_track_id: uuid.UUID | N
                                 "supported event types can establish the claim asked about. Review the footage directly.", []))
     elif p.intent in ("events", "general"):
         _events(p, scoped, footage, records, findings, db, case)
+    if p.intent in ("events", "general", "chronology", "unverifiable_claim"):
+        _predictions(p, scoped, footage, findings)
 
     if p.window_assumption:
         findings.append(Finding("observation", f"Time interpretation: {p.window_assumption} "
@@ -224,9 +238,47 @@ def answer(db: Session, case: Case, question: str, focus_track_id: uuid.UUID | N
     return Answer(p.intent, _summary(p, findings), findings, records, p)
 
 
+def _detections_in_question(db: Session, p: Parsed) -> None:
+    """Which model-prediction types the question is about, given the detectors that are switched on."""
+    from app.services import detectors as dets
+    q = f" {p.question.lower()} "
+    if "altercation" in p.event_types:
+        p.detection_types.append("fight")
+    for t, words in DETECTION_VOCAB.items():
+        if any(w in q for w in words) and dets.setting(db, DETECTOR_FOR[t])["enabled"]:
+            p.detection_types.append(t)
+    if "firearm" in p.detection_types and "weapon" in p.undetectable and not any(k in q for k in KNIFE):
+        p.undetectable.remove("weapon")
+    if p.intent == "unverifiable_claim" and p.detection_types and not p.undetectable:
+        p.intent = "events"
+
+
+def _predictions(p: Parsed, scoped: list[Record], footage: list[Record], findings: list[Finding]) -> None:
+    """Fight incidents and experimental-detector results: always labelled as model predictions."""
+    asked = p.detection_types
+    if p.event_types and not asked:
+        return                                         # the question is about rule events only
+    preds = [r for r in scoped if r.kind == "detection" and (not asked or r.event_type in asked)]
+    for r in sorted(preds, key=lambda r: (r.start is None, r.start or datetime.min.replace(tzinfo=tz()))):
+        cat = "contradicting" if r.review_status == "rejected" else "observation"
+        findings.append(Finding(cat, r.text, [r.cid]))
+    for t in asked:
+        if not any(r.event_type == t for r in preds):
+            if footage:
+                findings.append(Finding("insufficient", f"No {t.replace('_', ' ')} result in this scope. A detector "
+                                        "that found nothing does not show that nothing happened: review the footage.",
+                                        [f.cid for f in footage]))
+    if "item_handling" in asked:
+        findings.append(Finding("unverifiable", "No detector in this platform recognises theft. Item-handling results "
+                                "only point at people handling things at one spot.", []))
+
+
 def _events(p: Parsed, scoped: list[Record], footage: list[Record], all_records: list[Record], findings: list[Finding],
             db: Session, case: Case) -> None:
-    evs = [r for r in scoped if r.kind == "event" and (not p.event_types or r.event_type in p.event_types)]
+    types = [t for t in p.event_types if t != "altercation"]
+    if (p.event_types and not types) or (p.detection_types and not types):
+        return                    # fights are answered from X3D-M predictions (_predictions), never the heuristic
+    evs = [r for r in scoped if r.kind == "event" and (not types or r.event_type in types)]
     live = [e for e in evs if e.review_status != "rejected"]
     rejected = [e for e in evs if e.review_status == "rejected"]
     for e in sorted(live, key=lambda r: (r.start is None, r.start or datetime.min.replace(tzinfo=tz()))):
@@ -235,12 +287,12 @@ def _events(p: Parsed, scoped: list[Record], footage: list[Record], all_records:
         findings.append(Finding(cat, f"{e.text} ({status.get(e.review_status, e.review_status)})", [e.cid]))
     for e in rejected:
         findings.append(Finding("contradicting", f"An investigator REJECTED this machine-flagged event: {e.text}", [e.cid]))
-    if p.event_types and not live:
+    if types and not live:
         if footage:
             analysed = [f for f in footage if "not analysed" not in f.text]
             if analysed:
                 findings.append(Finding("contradicting" if not rejected else "insufficient",
-                                        f"No {', '.join(p.event_types)} events were flagged in {len(analysed)} analysed "
+                                        f"No {', '.join(types)} events were flagged in {len(analysed)} analysed "
                                         "recording(s) covering this scope. Heuristic detectors miss events, so absence "
                                         "of a flag is NOT proof the event did not happen — review the footage.",
                                         [f.cid for f in analysed]))
@@ -249,7 +301,7 @@ def _events(p: Parsed, scoped: list[Record], footage: list[Record], all_records:
                                         [f.cid for f in footage if f not in analysed]))
         else:
             findings.append(Finding("insufficient", "There is no footage with a known time covering this scope.", []))
-    if not p.event_types and not evs:
+    if not types and not evs:
         appearances = [r for r in scoped if r.kind == "appearance"]
         if appearances:
             people = [a for a in appearances if a.ref.get("class_name") == "person"]
@@ -383,7 +435,10 @@ def _chronology(scoped: list[Record], findings: list[Finding]) -> None:
         findings.append(Finding("observation", f"{len(people)} person appearance tracks are in scope (not individually "
                                 "listed; tracks are per-recording and are not identities).", [p.cid for p in people[:15]]))
     if not timed:
-        findings.append(Finding("insufficient", "No time-placed records are available for a chronology.", []))
+        untimed = [r for r in scoped if r.kind in ("event", "detection")]
+        findings.append(Finding("insufficient", "No record has a known wall-clock time, so no chronology can be built"
+                                + (". Results are listed with their position in each recording; set each recording's "
+                                   "start time to place them in time." if untimed else "."), []))
 
 
 def _summary(p: Parsed, findings: list[Finding]) -> str:

@@ -47,7 +47,7 @@ bundled, and the reference project's OSNet path was not available either.
 |---|---|---|
 | Running | heuristic, *suspected* | Reference evaluation: precision 0.0 / recall 0.0 (n = 6; cyclists flagged as runners). Our real-footage run flagged cyclists too. |
 | Fall | heuristic, *suspected* | Logic tests only; no real-world accuracy. Bending/sitting/lying-from-above can trigger. |
-| Altercation | heuristic, *suspected* | Logic tests only. **Did not fire on a real 25-second street-fight clip** in this build's smoke test — expect misses. |
+| Altercation | heuristic, *suspected* | Logic tests only. **Missed both visible fights** in a real CCTV video (exploratory validation, doc 14): pair relative motion peaked near 1.0 body-heights/s against the 1.8 threshold. Do not read "no event" as "no altercation". |
 | Loitering | rule (dwell timer) | Correct given tracking; ID switches split dwell time. |
 | Line crossing | rule | Correct given tracking; requires configured lines. |
 | Occupancy | rule | Correct given detection; requires configured maximum. |
