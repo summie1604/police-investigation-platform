@@ -56,16 +56,16 @@ def _snapshot(ev_id):
                 ev.processing_status, ev.status_message)
 
 
-def test_default_on_admin_only_and_config_fixed(alice, sam, admin, rec):
+def test_default_off_admin_only_and_config_fixed(alice, sam, admin, rec):
     from app.db import session_scope
     from app.models import SystemSetting
     from app.services import experimental_x3d
-    with session_scope() as db:  # a fresh install has no row: fight detection is ON by default (docs/19)
+    with session_scope() as db:  # a fresh install has no row: fight detection is OFF until its licence is cleared
         row = db.get(SystemSetting, "experimental_x3d")
         saved = dict(row.value)
         db.delete(row)
     with session_scope() as db:
-        assert experimental_x3d.setting(db)["enabled"] is True
+        assert experimental_x3d.setting(db)["enabled"] is False
         db.add(SystemSetting(key="experimental_x3d", value=saved))
     st = alice.get("/api/experimental/x3d/status").json()
     assert st["enabled"] is False and st["config"]["crop"] == "centre"

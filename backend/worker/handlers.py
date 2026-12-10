@@ -28,7 +28,9 @@ KEYFRAME_WAIT_S = 30.0
 
 
 def models() -> tuple:
-    """Load detector + embedder once per worker process."""
+    """Load detector + embedder once per worker process. Production: only models whose licence is cleared."""
+    from app import model_licences
+    model_licences.require(*model_licences.analysis_keys())
     if not _models:
         from ai_engine.appearance import AppearanceEmbedder
         from ai_engine.detector import YOLODetector
@@ -60,7 +62,12 @@ def analyse_recording(db: Session, job: Job) -> dict:
     db.commit()
     params = AnalysisParams.from_dict(job.payload.get("params"))
     progress, cancelled = _progress_fns(db, job)
-    detector, embedder = models()
+    try:
+        detector, embedder = models()
+    except Exception as exc:  # licence gate or model load failure: say so on the evidence, never leave it "processing"
+        db.rollback()
+        _mark(db, ev, ProcessingStatus.failed, f"analysis could not start: {exc}"[:1000])
+        raise
     try:
         result = VideoAnalyzer(detector, embedder).analyze(str(storage.path_for(ev.storage_key)), params,
                                                            progress, cancelled)

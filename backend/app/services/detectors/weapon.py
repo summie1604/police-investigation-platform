@@ -31,6 +31,7 @@ from app.config import get_settings
 from app.models import Recording, Track, TrackObservation
 
 DETECTOR = "weapon"
+LICENCE_KEY = "weapon"          # app/model_licences.py
 SETTING_KEY = "experimental_weapon"
 JOB_TYPE = "weapon_analyse"
 TITLE = "Firearm detection (experimental)"
@@ -93,6 +94,15 @@ _cache: dict = {}
 
 
 def availability() -> dict:
+    """Pinned weights present and (production) the licence cleared; the licence check is never cached."""
+    from app import model_licences
+    out = _file_availability()
+    if lic := model_licences.problem("weapon"):
+        out = {**out, "available": False, "problems": [*out["problems"], lic]}
+    return out
+
+
+def _file_availability() -> dict:
     w = _abs(get_settings().weapon_weights)
     key = (str(w), w.stat().st_mtime_ns if w.exists() else None)
     with _lock:

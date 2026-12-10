@@ -71,6 +71,9 @@ def validate_setting(value: dict) -> dict:
     allowed = {"enabled", "categories", "model", "timeout_s", "max_attempts", "max_backlog", "max_concurrent"}
     if set(value) - allowed:
         raise ValueError(f"allowed keys: {', '.join(sorted(allowed))}")
+    if value.get("enabled"):
+        from app import model_licences
+        model_licences.require("vision_llm")       # production: refuse to switch on an uncleared model
     if not isinstance(value.get("enabled", False), bool):
         raise ValueError("enabled must be true or false")
     cats = value.get("categories", {})
@@ -432,6 +435,11 @@ def run_job(db: Session, job: Job, heartbeat) -> dict:
         v.status, v.outcome, v.finished_at = "cancelled", None, utcnow()
         v.message = ("verification was switched off before it ran" if st["enabled"] or v.category in CATEGORIES
                      else f"{v.category} is no longer verified (firearm only)")
+        db.commit()
+        return {"status": "cancelled"}
+    from app import model_licences
+    if lic := model_licences.problem("vision_llm"):
+        v.status, v.outcome, v.finished_at, v.message = "cancelled", None, utcnow(), lic[:2000]
         db.commit()
         return {"status": "cancelled"}
     v.status, v.started_at, v.attempts = "running", utcnow(), (v.attempts or 0) + 1

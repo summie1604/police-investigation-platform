@@ -56,7 +56,7 @@ def setting(db: Session) -> dict:
     row = db.get(SystemSetting, SETTING_KEY)
     v = row.value if row else {}
     cor = v.get("corroboration", "none")
-    return {"enabled": bool(v.get("enabled", True)), "config": CONFIG,
+    return {"enabled": bool(v.get("enabled", False)), "config": CONFIG,          # off until its licence is cleared
             # docs/25 phase 1: "none" = the original incident rule (default); otherwise a pre-registered candidate
             "corroboration": cor if cor == "none" or cor in fc.CANDIDATES else "none"}
 
@@ -70,7 +70,10 @@ def validate_setting(value: dict) -> dict:
     cor = value.get("corroboration", "none")
     if cor != "none" and cor not in fc.CANDIDATES:
         raise ValueError(f"corroboration must be 'none' or one of: {', '.join(fc.CANDIDATES)}")
-    return {"enabled": bool(value.get("enabled", True)), "acknowledged_experimental": bool(value.get("acknowledged_experimental", False)),
+    if value.get("enabled"):
+        from app import model_licences
+        model_licences.require("x3d")       # production: refuse to switch on an uncleared model
+    return {"enabled": bool(value.get("enabled", False)), "acknowledged_experimental": bool(value.get("acknowledged_experimental", False)),
             "corroboration": cor}
 
 
@@ -79,7 +82,16 @@ _cache: dict = {}
 
 
 def availability() -> dict:
-    """Weights present with the approved hash; isolated interpreter present and running the pinned versions."""
+    """Weights present with the approved hash, isolated interpreter running the pinned versions, and (production)
+    the licence cleared. The licence check is never cached: it depends on the environment, not on files."""
+    from app import model_licences
+    info = _file_availability()
+    if lic := model_licences.problem("x3d"):
+        info = {**info, "available": False, "problems": [*info["problems"], lic]}
+    return info
+
+
+def _file_availability() -> dict:
     s = get_settings()
     w, py = _abs(s.x3d_weights), _abs(s.x3d_python)
     key = tuple((str(p), p.stat().st_mtime_ns) if p.exists() else (str(p), None) for p in (w, py, SCRIPT))
@@ -108,7 +120,8 @@ def availability() -> dict:
                                       "'numpy': numpy.__version__}))"], capture_output=True, text=True, timeout=120)
                 info["runtime"] = json.loads(out.stdout.strip().splitlines()[-1])
                 for k, v in PINNED.items():
-                    if info["runtime"].get(k) != v:
+                    # compare the release; a local build tag ("2.14.1+cpu", "+cu121") names the CPU/GPU variant of it
+                    if str(info["runtime"].get(k) or "").split("+")[0] != v:
                         problems.append(f"isolated environment has {k} {info['runtime'].get(k)}, pinned {v}")
             except Exception as e:  # noqa: BLE001
                 problems.append(f"isolated environment does not start: {type(e).__name__}")
@@ -158,6 +171,10 @@ def run_job(db: Session, job: Job, heartbeat) -> dict:
     if not setting(db)["enabled"]:
         finish("cancelled", "experimental X3D-M analysis was disabled by an administrator before this run started")
         return {"run_id": str(run.id), "status": "cancelled"}
+    from app import model_licences
+    if lic := model_licences.problem("x3d"):           # defence in depth: never run an uncleared model in production
+        finish("failed", lic)
+        return {"run_id": str(run.id), "status": "failed"}
     run.status, run.started_at = "running", utcnow()
     db.commit()
     rec = db.get(Recording, run.recording_id)

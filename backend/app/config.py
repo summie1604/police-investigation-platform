@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     min_password_length: int = 12
 
     # --- AI engine ---
-    yolo_model: str = "models/yolov8m.pt"
+    yolo_model: str = "models/yolov8s.pt"  # the benchmarked configuration (docs/26)
     yolo_confidence: float = 0.40
     yolo_device: str = "auto"  # auto | cpu | cuda | mps
     sample_fps: float = 5.0
@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     # by a worker started with PIP_WORKER_JOB_TYPES=x3d_analyse, only after an administrator enables `experimental_x3d`.
     x3d_python: str = ".venv-x3d/bin/python"
     x3d_weights: str = "models/x3d_m/x3d_m_best.pt"
+    # Model licence approvals for production (app/model_licences.py, docs/models.md): "key:reference,key:reference"
+    approved_models: str = ""
     x3d_device: str = "auto"  # auto | cpu | mps | cuda: passed to x3d_infer.py (cpu for CPU-only benchmarks, docs/25)
     # Local vision model (gemma4:26b), used ONLY for second-stage firearm verification (docs/23; the analyst's own
     # descriptions are switched off). Reached ONLY on a local Ollama (localhost / the compose service); images never

@@ -12,11 +12,15 @@ evidence storage. Recommended: NVIDIA GPU with ≥ 8 GB VRAM (or Apple Silicon f
 
 1. Install Docker Engine + Compose plugin (and `nvidia-container-toolkit` for NVIDIA GPUs).
 2. Build images: `cd deploy && docker compose build` (for NVIDIA add `--build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121`).
-   Pull `postgres:16-alpine`, `bluenviron/mediamtx:1.9.3`, `caddy:2.8.4-alpine`, optionally `ollama/ollama:0.5.4`.
+   Pull `postgres:16-alpine`, `bluenviron/mediamtx:1.9.3`, `caddy:2.8.4-alpine`, optionally `ollama/ollama:0.23.2` (0.20 or later is needed for the Gemma 4 vision model).
+   `docker compose build` builds two targets from `deploy/backend.Dockerfile`: the API and `worker-x3d` use `x3d`
+   (adds the isolated X3D-M environment), every other worker uses the default target.
    For an air-gapped server: `docker save … | gzip > pip-images.tgz`, copy, `docker load`.
 3. Prepare the models directory (`MODELS_DIR`, default `../models`):
    ```
-   models/yolov8m.pt                                   # from cctv_nlp-main (or yolov8s.pt / yolov8n.pt from NewVis.AI-main)
+   models/yolov8s.pt                                   # the benchmarked detector (PIP_YOLO_WEIGHTS; yolov8m is not benchmarked)
+   models/x3d_m/x3d_m_best.pt                          # fight detection (pinned SHA-256; licence NOT cleared, docs/models.md)
+   models/experimental/weapon/cctv_gun_detector.pt     # experimental firearm detector (pinned SHA-256)
    models/torch/hub/checkpoints/resnet50-11ad3fa6.pth  # torchvision ResNet50 IMAGENET1K_V2 weights
    ```
    The ResNet50 file is created by running once with internet:
@@ -25,6 +29,11 @@ evidence storage. Recommended: NVIDIA GPU with ≥ 8 GB VRAM (or Apple Silicon f
    colour/edge histogram (the UI shows which backend produced each score).
 4. Local LLM (optional): `docker compose --profile llm up -d ollama` then
    `docker compose exec ollama ollama pull qwen2.5:7b` (or copy an existing `~/.ollama/models`).
+
+   Every model's licence status is in `docs/models.md`. In production a model whose licence is not cleared does not
+   run until the approval is recorded in `PIP_APPROVED_MODELS` (`deploy/.env`). Without an approval for `yolo`, uploads
+   are stored and hashed but not analysed, and the evidence shows why.
+5. Check the deployment end to end with `deploy/smoke_test.sh` (section 4).
 
 ## 3. Configure
 
@@ -56,6 +65,10 @@ docker compose stop                        # stop (jobs in progress are re-queue
 docker compose down                        # stop and remove containers (volumes and evidence are kept)
 ```
 Scale analysis: `docker compose up -d --scale worker=2` (one per GPU; on CPU-only hosts ≤ cores/8).
+
+Smoke test (run before first use and after every upgrade): `deploy/smoke_test.sh <short clip.mp4> [models_dir]`.
+It builds the images, starts an isolated throwaway project (`pip-smoke`), uploads the clip through the normal upload
+path and passes only if every job succeeds and fight detection completes. It then removes that project and its volumes.
 
 TLS: Caddy issues a certificate from its internal CA. Distribute
 `caddy_data:/data/caddy/pki/authorities/local/root.crt` to workstations via group policy, or replace

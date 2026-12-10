@@ -2,12 +2,15 @@
 # Only the reverse proxy publishes ports. Copy .env.example to .env and fill in secrets first.
 name: pip
 
+x-build-args: &build-args
+  PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}   # base image; override for a local mirror
+
 x-backend-env: &backend-env
   PIP_ENVIRONMENT: production
   PIP_DATABASE_URL: postgresql+psycopg://pip:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/pip
   PIP_SECRET_KEY: ${PIP_SECRET_KEY:?set PIP_SECRET_KEY}
   PIP_EVIDENCE_ROOT: /data/evidence
-  PIP_YOLO_MODEL: /models/${PIP_YOLO_WEIGHTS:-yolov8m.pt}
+  PIP_YOLO_MODEL: /models/${PIP_YOLO_WEIGHTS:-yolov8s.pt}   # yolov8s = the benchmarked configuration (docs/26)
   PIP_YOLO_DEVICE: ${PIP_YOLO_DEVICE:-auto}
   PIP_SAMPLE_FPS: ${PIP_SAMPLE_FPS:-5}
   PIP_DISPLAY_TIMEZONE: ${PIP_DISPLAY_TIMEZONE:-UTC}
@@ -24,6 +27,10 @@ x-backend-env: &backend-env
   HF_HOME: /models/hf
   HF_HUB_OFFLINE: "1"
   YOLO_CONFIG_DIR: /tmp/ultralytics
+  # Model licence approvals (docs/models.md): "key:reference,..." recorded only after legal sign-off.
+  PIP_APPROVED_MODELS: ${PIP_APPROVED_MODELS:-}
+  PIP_X3D_WEIGHTS: /models/x3d_m/x3d_m_best.pt
+  PIP_X3D_DEVICE: ${PIP_X3D_DEVICE:-auto}
 
 services:
   db:
@@ -38,7 +45,7 @@ services:
     networks: [internal]
 
   backend:
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, target: x3d, args: *build-args }
     restart: unless-stopped
     environment: *backend-env
     command: >
@@ -52,7 +59,7 @@ services:
     networks: [internal]
 
   worker:
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
     restart: unless-stopped
     environment: *backend-env
     command: python -m worker.runner
@@ -70,9 +77,8 @@ services:
   # AI Detection Analyst worker (docs/19). Takes only detection_analysis jobs so long analyses never block ingest.
   # It uses measurements only: the local vision model is used solely by worker-verify for firearm verification
   # (docs/23). It reads evidence read-only.
-  # Fight detection itself (X3D-M) is NOT containerised: its weights' licence is unresolved (docs/18 §2).
   worker-analyst:
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -87,9 +93,27 @@ services:
       resources:
         limits: { cpus: "${ANALYST_CPUS:-2}", memory: 2g }
 
+  worker-x3d:       # fight detection (X3D-M, docs/18-19). Runs only when an administrator switches it on, which
+    # production refuses until the weights' licence is cleared and recorded in PIP_APPROVED_MODELS (docs/models.md).
+    # Weights are NOT in the image: copy x3d_m_best.pt (pinned SHA-256) to ${MODELS_DIR}/x3d_m/.
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, target: x3d, args: *build-args }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: x3d_analyse
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+    deploy:
+      resources:
+        limits: { cpus: "${X3D_CPUS:-2}", memory: 3g }
+
   worker-weapon:    # experimental firearm detector (docs/20); idle unless an administrator switches it on.
     # Weights are NOT in the image: copy cctv_gun_detector.pt (pinned SHA-256) to ${MODELS_DIR}/experimental/weapon/.
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -109,7 +133,7 @@ services:
     # One process = one check at a time; the admin "at most N at once" limit applies across all of them. Images go
     # only to the local Ollama (PIP_ANALYST_OLLAMA_URL). On a CPU-only host also set OLLAMA_NUM_PARALLEL=1 and
     # OLLAMA_MAX_LOADED_MODELS=1 on the Ollama service so verification cannot starve evidence analysis.
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -124,7 +148,7 @@ services:
         limits: { cpus: "${VERIFY_CPUS:-1}", memory: 1g }
 
   worker-theft:     # experimental item-handling (theft) check (docs/20); idle unless an administrator switches it on
-    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile }
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -160,7 +184,7 @@ services:
 
   # Optional local LLM. Remove if Ollama runs elsewhere on the LAN (set PIP_OLLAMA_URL).
   ollama:
-    image: ollama/ollama:0.5.4
+    image: ollama/ollama:0.23.2   # >= 0.20 is needed for Gemma 4 (docs/19)
     restart: unless-stopped
     volumes: [ollama:/root/.ollama]
     networks: [internal]

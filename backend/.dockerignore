@@ -1,0 +1,13 @@
+# Keep the image build context small and free of local state: environments, weights (mounted at /models at run
+# time), caches, test evidence and local data are never copied into an image.
+.venv
+.venv-x3d
+models
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+evaluation
+*.log
+.env
+.env.*

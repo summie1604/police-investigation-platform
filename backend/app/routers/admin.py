@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import audit
+from app import audit, model_licences
 from app.db import get_db
 from app.models import (AuditEntry, Camera, Case, CaseMember, EvidenceItem, Event, GlobalRole, Job, SystemSetting)
 from app.schemas import SettingIn
@@ -86,6 +86,7 @@ def get_settings_(auth: AuthContext = Depends(require_role(GlobalRole.admin)), d
             "external_configured": bool(s.external_llm_url and s.external_llm_api_key),
             "display_timezone": s.display_timezone, "yolo_model": s.yolo_model, "sample_fps": s.sample_fps,
             "appearance_backend": s.appearance_backend,
+            "model_licences": model_licences.status(),
             "experimental_x3d": {**_x3d_setting(db), "availability": _x3d_availability()},
             "detection_analyst": {**_analyst_setting(db), "availability": _analyst_availability(db)},
             "experimental_detectors": _detectors_info(db),

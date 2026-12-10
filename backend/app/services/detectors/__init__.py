@@ -82,6 +82,9 @@ def validate_setting(detector: str, value: dict) -> dict:
             raise ValueError(f"{k} must be true or false")
     if value.get("vision_enabled"):
         raise ValueError("Gemma (the local vision model) is used only for the second-stage firearm verification (docs/23); detector descriptions are switched off")
+    if value.get("enabled") and getattr(m, "LICENCE_KEY", None):
+        from app import model_licences
+        model_licences.require(m.LICENCE_KEY)      # production: refuse to switch on an uncleared model
     out = {"enabled": bool(value.get("enabled", False)), "vision_enabled": False}
     if hasattr(m, "DISPLAY_DEFAULT"):
         ms = value.get("min_score", m.DISPLAY_DEFAULT)
