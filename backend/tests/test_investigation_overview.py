@@ -232,3 +232,62 @@ def test_case_report_lists_coverage_and_predictions(alice, investigated):
     assert c["not_implemented"] and any("X3D-M" in lim for lim in c["limitations"])
     pdf = alice.get(f"/api/report-versions/{v.json()['id']}/pdf")
     assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+
+
+def test_every_listed_result_carries_its_evidence_trail(alice, investigated):
+    """docs/25 phase 4: original video + hash, camera, time, people, model, confidence, observations (tagged measured /
+    model prediction), review state - on every listed result, and never worded as a finding of fact."""
+    o = alice.get(f"/api/recordings/{investigated['rid']}/investigation").json()
+    assert o["timeline"]
+    for r in o["timeline"]:
+        t = r["trail"]
+        assert t["video"]["sha256"] and t["video"]["evidence_number"] and t["video"]["original_filename"]
+        assert "camera" in t and set(t["camera"]) == {"id", "label"}
+        assert t["start"] == r["start"] and t["end"] == r["end"]
+        assert t["model"] and t["model"]["name"]
+        assert t["confidence"]["value"] == r["score"]
+        assert t["review"]["state"] == r["state"] and t["review"]["label"]
+        assert all(ob["type"] in ("measured", "model_prediction", "not_measured") for ob in t["observations"])
+        assert "not a finding of fact" in t["classification"]
+        assert "_model" not in r and "_observations" not in r
+    fight = next(r for r in o["timeline"] if r["source"] == "fight")
+    assert fight["trail"]["model"]["weights_sha256"] and fight["trail"]["observations"][0]["type"] == "model_prediction"
+    if fight["trail"]["people"]:
+        assert "not identified as participants" in fight["trail"]["people_basis"]
+
+
+def test_fight_corroboration_rule_is_opt_in_and_hides_nothing(alice, admin, investigated):
+    """docs/25 phase 1: default 'none' lists every X3D-M incident (original behaviour). With a rule chosen, incidents
+    that fail it are not listed on Investigation results but stay in the Fight tab with their measurements."""
+    from app.db import session_scope
+    from app.models import Recording
+    from app.services import fight
+    rid = investigated["rid"]
+    base = alice.get(f"/api/recordings/{rid}/investigation").json()
+    n_base = sum(r["source"] == "fight" for r in base["timeline"])
+    from app.models import SystemSetting
+    with session_scope() as db:
+        row = db.get(SystemSetting, "experimental_x3d")
+        before = dict(row.value) if row else None
+    assert admin.put("/api/settings/experimental_x3d", json={"value": {"enabled": True, "corroboration": "bogus"}}).status_code == 422
+    try:
+        assert admin.put("/api/settings/experimental_x3d", json={"value": {"enabled": True, "acknowledged_experimental": True,
+                                                                          "corroboration": "F2_people50"}}).status_code == 200
+        o = alice.get(f"/api/recordings/{rid}/investigation").json()
+        with session_scope() as db:
+            run = fight.latest_run(db, Recording.__table__.c.id.type.python_type(rid))
+            incs = fight.incidents(db, run)
+        assert all(i["corroboration"]["rule"] == "F2_people50" for i in incs)
+        listed = sum(r["source"] == "fight" for r in o["timeline"])
+        assert listed == sum(i["corroboration"]["passed"] or bool(i["review"]) for i in incs) <= n_base
+        assert len(incs) == n_base                                    # nothing deleted: all still in the Fight tab
+        fight_row = next(c for c in o["capabilities"] if c["key"] == "fight")
+        if listed < n_base:
+            assert "not listed" in fight_row["finding"]
+    finally:                                                          # restore exactly what was there (conftest: disabled)
+        with session_scope() as db:
+            row = db.get(SystemSetting, "experimental_x3d")
+            if before is None:
+                db.delete(row)
+            else:
+                row.value = before

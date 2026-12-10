@@ -1,0 +1,3898 @@
+{
+ "variants": {
+  "I0": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 8.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0
+  },
+  "I1": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 8.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0,
+   "localise": true,
+   "slice_s": 2.0
+  },
+  "I2": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 4.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0
+  },
+  "I3": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 8.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0,
+   "relink_gap_s": 1.5
+  },
+  "I5": {
+   "version": 1,
+   "min_person_px": 30,
+   "dwell_radius": 0.6,
+   "dwell_min_s": 4.0,
+   "motion_fps": 4.0,
+   "upper_share": 0.6,
+   "handling_min": 0.03,
+   "handling_ratio": 1.5,
+   "left_soon_s": 15.0,
+   "low_light_luma": 60.0,
+   "merge_gap_s": 3.0,
+   "localise": true,
+   "slice_s": 2.0,
+   "relink_gap_s": 1.5
+  }
+ },
+ "results": {
+  "I0": {
+   "clip_tp": 14,
+   "clip_fn": 12,
+   "clip_fp": 9,
+   "clip_tn": 31,
+   "clip_recall": 0.5385,
+   "clip_recall_ci": [
+    0.3546,
+    0.7124
+   ],
+   "clip_precision": 0.6087,
+   "clip_precision_ci": [
+    0.4079,
+    0.7784
+   ],
+   "clip_fpr": 0.225,
+   "secondary_clips_flagged": 4,
+   "median_episode_s": 15.600000000000023,
+   "labelled_clips": 26,
+   "event_tp": 11,
+   "event_fn": 15,
+   "event_fp": 28,
+   "event_recall": 0.4231,
+   "event_recall_ci": [
+    0.2554,
+    0.6105
+   ],
+   "median_best_tiou": 0.0
+  },
+  "I1": {
+   "clip_tp": 14,
+   "clip_fn": 12,
+   "clip_fp": 9,
+   "clip_tn": 31,
+   "clip_recall": 0.5385,
+   "clip_recall_ci": [
+    0.3546,
+    0.7124
+   ],
+   "clip_precision": 0.6087,
+   "clip_precision_ci": [
+    0.4079,
+    0.7784
+   ],
+   "clip_fpr": 0.225,
+   "secondary_clips_flagged": 4,
+   "median_episode_s": 8.0,
+   "labelled_clips": 26,
+   "event_tp": 8,
+   "event_fn": 18,
+   "event_fp": 31,
+   "event_recall": 0.3077,
+   "event_recall_ci": [
+    0.165,
+    0.4999
+   ],
+   "median_best_tiou": 0.0
+  },
+  "I2": {
+   "clip_tp": 17,
+   "clip_fn": 9,
+   "clip_fp": 12,
+   "clip_tn": 28,
+   "clip_recall": 0.6538,
+   "clip_recall_ci": [
+    0.4622,
+    0.8059
+   ],
+   "clip_precision": 0.5862,
+   "clip_precision_ci": [
+    0.4074,
+    0.7449
+   ],
+   "clip_fpr": 0.3,
+   "secondary_clips_flagged": 6,
+   "median_episode_s": 10.800000000000011,
+   "labelled_clips": 26,
+   "event_tp": 12,
+   "event_fn": 14,
+   "event_fp": 44,
+   "event_recall": 0.4615,
+   "event_recall_ci": [
+    0.2876,
+    0.6454
+   ],
+   "median_best_tiou": 0.027404410805167707
+  },
+  "I3": {
+   "clip_tp": 13,
+   "clip_fn": 13,
+   "clip_fp": 9,
+   "clip_tn": 31,
+   "clip_recall": 0.5,
+   "clip_recall_ci": [
+    0.3206,
+    0.6794
+   ],
+   "clip_precision": 0.5909,
+   "clip_precision_ci": [
+    0.3873,
+    0.7674
+   ],
+   "clip_fpr": 0.225,
+   "secondary_clips_flagged": 4,
+   "median_episode_s": 15.600000000000023,
+   "labelled_clips": 26,
+   "event_tp": 10,
+   "event_fn": 16,
+   "event_fp": 28,
+   "event_recall": 0.3846,
+   "event_recall_ci": [
+    0.2243,
+    0.5747
+   ],
+   "median_best_tiou": 0.0
+  },
+  "I5": {
+   "clip_tp": 17,
+   "clip_fn": 9,
+   "clip_fp": 12,
+   "clip_tn": 28,
+   "clip_recall": 0.6538,
+   "clip_recall_ci": [
+    0.4622,
+    0.8059
+   ],
+   "clip_precision": 0.5862,
+   "clip_precision_ci": [
+    0.4074,
+    0.7449
+   ],
+   "clip_fpr": 0.3,
+   "secondary_clips_flagged": 6,
+   "median_episode_s": 6.0,
+   "labelled_clips": 26,
+   "event_tp": 7,
+   "event_fn": 19,
+   "event_fp": 48,
+   "event_recall": 0.2692,
+   "event_recall_ci": [
+    0.137,
+    0.4608
+   ],
+   "median_best_tiou": 0.0
+  }
+ },
+ "chosen": "I2",
+ "temporal_labels": true,
+ "per_clip": {
+  "I0": [
+   {
+    "video_id": "Burglary001_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary007_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      13.2,
+      25.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary012_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary019_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary026_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      32.0,
+      43.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary031_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary040_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary045_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      169.0,
+      180.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary050_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary055_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary060_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary066_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      24.0,
+      55.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary071_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary077_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary083_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary088_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary094_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary099_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_006_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_015_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_025_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_041_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      9.8,
+      18.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_051_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_063_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      11.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_129_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      13.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_182_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_210_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_246_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      1.6,
+      18.2
+     ],
+     [
+      24.6,
+      45.2
+     ],
+     [
+      46.0,
+      64.4
+     ],
+     [
+      94.6,
+      106.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_289_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_345_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_401_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_452_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_597_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_634_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_696_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_710_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_745_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_781_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      121.6,
+      132.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_801_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      91.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_866_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      21.4,
+      39.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_870_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_874_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      25.6,
+      122.6
+     ],
+     [
+      30.6,
+      46.8
+     ],
+     [
+      113.0,
+      136.8
+     ],
+     [
+      131.4,
+      140.6
+     ],
+     [
+      132.2,
+      140.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_878_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_881_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_885_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_889_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_893_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_896_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_900_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_904_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_908_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_911_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_915_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_926_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_930_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_933_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_937_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      4.8,
+      27.6
+     ],
+     [
+      18.8,
+      29.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_941_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting003_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      10.8,
+      22.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      64.2,
+      77.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting014_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      402.8,
+      412.0
+     ],
+     [
+      427.2,
+      442.8
+     ],
+     [
+      444.8,
+      460.6
+     ],
+     [
+      462.2,
+      521.4
+     ],
+     [
+      633.2,
+      667.4
+     ],
+     [
+      674.4,
+      700.8
+     ],
+     [
+      706.4,
+      728.6
+     ],
+     [
+      825.2,
+      933.2
+     ],
+     [
+      1018.4,
+      1151.8
+     ],
+     [
+      1264.0,
+      1290.4
+     ],
+     [
+      1304.4,
+      1312.4
+     ],
+     [
+      1646.8,
+      1698.6
+     ],
+     [
+      1830.2,
+      1894.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting024_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting030_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      62.4,
+      78.4
+     ],
+     [
+      78.6,
+      99.8
+     ],
+     [
+      114.4,
+      123.8
+     ],
+     [
+      138.4,
+      171.2
+     ],
+     [
+      175.6,
+      223.6
+     ],
+     [
+      254.4,
+      276.4
+     ],
+     [
+      297.2,
+      307.6
+     ],
+     [
+      345.4,
+      386.4
+     ],
+     [
+      476.0,
+      505.0
+     ],
+     [
+      518.0,
+      532.6
+     ],
+     [
+      651.0,
+      662.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting038_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      29.0,
+      46.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting042_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      10.6
+     ],
+     [
+      83.6,
+      97.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      13.8,
+      24.4
+     ],
+     [
+      37.4,
+      47.0
+     ],
+     [
+      51.4,
+      79.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting051_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting054_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing002_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      40.8,
+      49.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing015_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      26.6,
+      36.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing022_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      58.6,
+      71.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing028_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing037_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      64.6,
+      77.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      18.8,
+      28.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing053_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing061_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing069_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing075_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing083_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing091_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      7.0,
+      18.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing097_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing104_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      63.0,
+      71.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing110_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   }
+  ],
+  "I1": [
+   {
+    "video_id": "Burglary001_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary007_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      23.2,
+      25.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary012_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary019_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary026_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      36.0,
+      42.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary031_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary040_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary045_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      171.0,
+      173.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary050_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary055_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary060_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary066_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      34.0,
+      46.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary071_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary077_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary083_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary088_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary094_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary099_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_006_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_015_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_025_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_041_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      13.8,
+      17.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_051_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_063_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      11.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_129_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      12.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_182_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_210_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_246_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      1.6,
+      11.6
+     ],
+     [
+      24.6,
+      38.6
+     ],
+     [
+      62.0,
+      64.4
+     ],
+     [
+      100.6,
+      102.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_289_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_345_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_401_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_452_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_597_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_634_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_696_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_710_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_745_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_781_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      123.6,
+      131.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_801_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      6.0,
+      32.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_866_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      21.4,
+      39.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_870_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_874_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      46.6,
+      46.8
+     ],
+     [
+      95.6,
+      122.6
+     ],
+     [
+      117.0,
+      127.0
+     ],
+     [
+      131.4,
+      139.4
+     ],
+     [
+      132.2,
+      138.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_878_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_881_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_885_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_889_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_893_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_896_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_900_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_904_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_908_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_911_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_915_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_926_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_930_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_933_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_937_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      18.8,
+      27.6
+     ],
+     [
+      26.8,
+      29.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_941_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting003_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      10.8,
+      12.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      72.2,
+      76.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting014_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      406.8,
+      408.8
+     ],
+     [
+      433.2,
+      441.2
+     ],
+     [
+      454.8,
+      458.8
+     ],
+     [
+      510.2,
+      521.4
+     ],
+     [
+      655.2,
+      667.4
+     ],
+     [
+      682.4,
+      690.4
+     ],
+     [
+      716.4,
+      726.4
+     ],
+     [
+      851.2,
+      869.2
+     ],
+     [
+      1020.4,
+      1034.4
+     ],
+     [
+      1278.0,
+      1286.0
+     ],
+     [
+      1304.4,
+      1312.4
+     ],
+     [
+      1650.8,
+      1686.8
+     ],
+     [
+      1864.2,
+      1874.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting024_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting030_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      70.4,
+      72.4
+     ],
+     [
+      78.6,
+      98.6
+     ],
+     [
+      116.4,
+      123.8
+     ],
+     [
+      138.4,
+      170.4
+     ],
+     [
+      195.6,
+      215.6
+     ],
+     [
+      268.4,
+      276.4
+     ],
+     [
+      299.2,
+      301.2
+     ],
+     [
+      371.4,
+      386.4
+     ],
+     [
+      484.0,
+      498.0
+     ],
+     [
+      522.0,
+      532.6
+     ],
+     [
+      651.0,
+      661.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting038_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      29.0,
+      37.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting042_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      83.6,
+      97.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      13.8,
+      21.8
+     ],
+     [
+      37.4,
+      47.0
+     ],
+     [
+      51.4,
+      63.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting051_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting054_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing002_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      42.8,
+      49.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing015_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      26.6,
+      30.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing022_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      58.6,
+      62.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing028_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing037_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      66.6,
+      70.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      18.8,
+      28.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing053_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing061_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing069_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing075_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing083_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing091_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      7.0,
+      17.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing097_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing104_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      65.0,
+      71.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing110_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   }
+  ],
+  "I2": [
+   {
+    "video_id": "Burglary001_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary007_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      13.2,
+      25.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary012_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary019_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary026_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      9.6,
+      16.0
+     ],
+     [
+      32.0,
+      43.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary031_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary040_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary045_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      168.0,
+      180.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary050_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      2.2,
+      7.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary055_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      22.2,
+      27.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary060_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary066_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      24.0,
+      55.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary071_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary077_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary083_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary088_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary094_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary099_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_006_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_015_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_025_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_041_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      9.8,
+      18.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_051_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_063_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      11.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_129_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      13.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_182_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_210_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_246_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      1.6,
+      18.2
+     ],
+     [
+      24.0,
+      46.0
+     ],
+     [
+      46.0,
+      71.8
+     ],
+     [
+      94.4,
+      101.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_289_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_345_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_401_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_452_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_597_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_634_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_696_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_710_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_745_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      7.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_781_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      121.6,
+      132.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_801_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      91.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_866_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      21.4,
+      39.8
+     ],
+     [
+      24.4,
+      29.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_870_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_874_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      4.8,
+      10.0
+     ],
+     [
+      25.6,
+      122.6
+     ],
+     [
+      30.6,
+      46.8
+     ],
+     [
+      97.2,
+      102.6
+     ],
+     [
+      104.4,
+      110.2
+     ],
+     [
+      108.6,
+      112.8
+     ],
+     [
+      113.0,
+      136.8
+     ],
+     [
+      122.2,
+      129.4
+     ],
+     [
+      131.4,
+      140.6
+     ],
+     [
+      132.2,
+      140.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_878_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_881_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_885_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_889_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_893_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_896_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      68.2,
+      72.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_900_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      14.6,
+      19.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_904_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_908_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_911_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_915_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_926_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_930_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_933_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_937_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      4.8,
+      27.6
+     ],
+     [
+      18.8,
+      29.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_941_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting003_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      10.8,
+      22.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      64.2,
+      77.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting014_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      427.2,
+      442.8
+     ],
+     [
+      444.8,
+      460.6
+     ],
+     [
+      462.2,
+      521.4
+     ],
+     [
+      633.2,
+      667.4
+     ],
+     [
+      674.4,
+      700.8
+     ],
+     [
+      706.4,
+      728.6
+     ],
+     [
+      825.2,
+      933.2
+     ],
+     [
+      1018.4,
+      1157.4
+     ],
+     [
+      1264.0,
+      1290.4
+     ],
+     [
+      1304.4,
+      1312.4
+     ],
+     [
+      1427.6,
+      1433.2
+     ],
+     [
+      1646.8,
+      1698.6
+     ],
+     [
+      1833.0,
+      1894.2
+     ],
+     [
+      1877.6,
+      1882.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting024_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting030_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      6.2,
+      11.2
+     ],
+     [
+      56.4,
+      63.6
+     ],
+     [
+      62.4,
+      78.4
+     ],
+     [
+      78.6,
+      99.8
+     ],
+     [
+      114.4,
+      123.8
+     ],
+     [
+      138.4,
+      171.2
+     ],
+     [
+      175.6,
+      223.6
+     ],
+     [
+      254.4,
+      276.4
+     ],
+     [
+      281.6,
+      286.4
+     ],
+     [
+      297.2,
+      307.6
+     ],
+     [
+      345.4,
+      386.4
+     ],
+     [
+      442.0,
+      449.0
+     ],
+     [
+      476.0,
+      505.0
+     ],
+     [
+      518.0,
+      532.6
+     ],
+     [
+      651.0,
+      662.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting038_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      1.4,
+      5.4
+     ],
+     [
+      29.0,
+      46.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting042_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      10.6
+     ],
+     [
+      83.6,
+      97.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      7.2,
+      12.8
+     ],
+     [
+      13.8,
+      31.4
+     ],
+     [
+      18.4,
+      23.4
+     ],
+     [
+      37.2,
+      45.0
+     ],
+     [
+      47.4,
+      51.8
+     ],
+     [
+      51.4,
+      79.2
+     ],
+     [
+      59.0,
+      64.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting051_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting054_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      27.8,
+      33.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing002_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      74.2,
+      80.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      40.8,
+      49.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing015_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      6.6,
+      11.4
+     ],
+     [
+      26.6,
+      36.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing022_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      6.6,
+      14.2
+     ],
+     [
+      58.6,
+      71.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing028_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing037_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      64.6,
+      77.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      18.8,
+      28.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing053_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing061_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing069_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing075_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      90.2,
+      94.4
+     ],
+     [
+      154.0,
+      162.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing083_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing091_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      4.6
+     ],
+     [
+      6.6,
+      18.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing097_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing104_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      63.0,
+      71.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing110_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   }
+  ],
+  "I3": [
+   {
+    "video_id": "Burglary001_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary007_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      13.2,
+      25.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary012_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary019_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary026_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      32.0,
+      43.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary031_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary040_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary045_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      169.0,
+      180.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary050_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary055_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary060_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary066_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      24.0,
+      55.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary071_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary077_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary083_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary088_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary094_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary099_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_006_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_015_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_025_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_041_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      9.8,
+      18.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_051_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_063_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      11.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_129_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      13.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_182_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_210_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_246_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      1.6,
+      18.2
+     ],
+     [
+      24.6,
+      45.2
+     ],
+     [
+      46.0,
+      64.4
+     ],
+     [
+      94.6,
+      106.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_289_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_345_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_401_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_452_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_597_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_634_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_696_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_710_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_745_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_781_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      121.6,
+      132.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_801_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      91.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_866_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      21.4,
+      39.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_870_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_874_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      25.6,
+      122.6
+     ],
+     [
+      30.6,
+      46.8
+     ],
+     [
+      113.0,
+      140.6
+     ],
+     [
+      129.4,
+      140.6
+     ],
+     [
+      132.2,
+      140.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_878_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_881_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_885_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_889_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_893_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_896_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_900_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_904_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_908_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_911_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_915_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_926_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_930_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_933_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_937_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      4.8,
+      27.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_941_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting003_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      10.8,
+      22.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      65.6,
+      77.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting014_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      402.8,
+      412.0
+     ],
+     [
+      427.2,
+      442.8
+     ],
+     [
+      444.8,
+      460.6
+     ],
+     [
+      462.2,
+      521.4
+     ],
+     [
+      633.2,
+      667.4
+     ],
+     [
+      674.4,
+      700.8
+     ],
+     [
+      825.2,
+      933.2
+     ],
+     [
+      1018.4,
+      1151.8
+     ],
+     [
+      1264.0,
+      1290.4
+     ],
+     [
+      1304.4,
+      1312.4
+     ],
+     [
+      1646.8,
+      1698.6
+     ],
+     [
+      1830.2,
+      1894.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting024_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting030_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      62.4,
+      78.4
+     ],
+     [
+      78.6,
+      99.8
+     ],
+     [
+      114.4,
+      123.8
+     ],
+     [
+      125.4,
+      134.0
+     ],
+     [
+      138.4,
+      171.2
+     ],
+     [
+      175.6,
+      223.6
+     ],
+     [
+      254.4,
+      276.4
+     ],
+     [
+      297.2,
+      307.6
+     ],
+     [
+      345.4,
+      386.4
+     ],
+     [
+      476.0,
+      505.0
+     ],
+     [
+      518.0,
+      532.6
+     ],
+     [
+      651.0,
+      662.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting038_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      29.0,
+      46.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting042_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      10.6
+     ],
+     [
+      83.0,
+      97.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      13.8,
+      24.4
+     ],
+     [
+      37.4,
+      47.0
+     ],
+     [
+      51.4,
+      79.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting051_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting054_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing002_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      40.8,
+      49.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing015_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      26.6,
+      36.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing022_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      58.6,
+      71.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing028_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing037_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      64.6,
+      77.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      18.8,
+      28.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing053_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing061_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing069_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing075_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing083_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing091_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing097_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing104_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      63.0,
+      71.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing110_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   }
+  ],
+  "I5": [
+   {
+    "video_id": "Burglary001_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary007_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      23.2,
+      25.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary012_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary019_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary026_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      9.6,
+      16.0
+     ],
+     [
+      36.0,
+      42.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary031_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary040_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary045_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      168.0,
+      170.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary050_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      2.2,
+      4.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary055_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      22.2,
+      27.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary060_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary066_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": [
+     [
+      34.0,
+      46.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Burglary071_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary077_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary083_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary088_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary094_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Burglary099_x264.mp4",
+    "role": "secondary-positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_006_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_015_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_025_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_041_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      13.8,
+      17.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_051_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_063_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      11.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_129_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      0.0,
+      12.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_182_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_210_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_246_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      1.6,
+      11.6
+     ],
+     [
+      24.0,
+      46.0
+     ],
+     [
+      62.0,
+      71.8
+     ],
+     [
+      100.4,
+      101.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_289_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_345_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_401_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_452_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_597_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_634_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_696_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_710_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_745_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      2.0,
+      7.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_781_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      123.6,
+      131.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_801_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      6.0,
+      32.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_866_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      21.4,
+      39.8
+     ],
+     [
+      24.4,
+      29.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_870_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_874_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      4.8,
+      8.8
+     ],
+     [
+      46.6,
+      46.8
+     ],
+     [
+      95.6,
+      122.6
+     ],
+     [
+      97.2,
+      99.2
+     ],
+     [
+      104.4,
+      110.2
+     ],
+     [
+      108.6,
+      112.8
+     ],
+     [
+      117.0,
+      127.0
+     ],
+     [
+      132.2,
+      138.2
+     ],
+     [
+      136.2,
+      140.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_878_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_881_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_885_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_889_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_893_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_896_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      70.2,
+      72.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_900_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      14.6,
+      19.2
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_904_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_908_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_911_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_915_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_926_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_930_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_933_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Normal_Videos_937_x264.mp4",
+    "role": "negative",
+    "episodes": [
+     [
+      18.8,
+      27.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Normal_Videos_941_x264.mp4",
+    "role": "negative",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting003_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      10.8,
+      12.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      71.6,
+      75.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting014_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      433.2,
+      441.2
+     ],
+     [
+      454.8,
+      458.8
+     ],
+     [
+      510.2,
+      521.4
+     ],
+     [
+      655.2,
+      667.4
+     ],
+     [
+      682.4,
+      690.4
+     ],
+     [
+      851.2,
+      869.2
+     ],
+     [
+      1020.4,
+      1034.4
+     ],
+     [
+      1278.0,
+      1286.0
+     ],
+     [
+      1304.4,
+      1312.4
+     ],
+     [
+      1427.6,
+      1429.6
+     ],
+     [
+      1650.8,
+      1686.8
+     ],
+     [
+      1863.0,
+      1875.0
+     ],
+     [
+      1877.6,
+      1882.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting024_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting030_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      6.2,
+      10.2
+     ],
+     [
+      60.4,
+      63.6
+     ],
+     [
+      70.4,
+      72.4
+     ],
+     [
+      78.6,
+      98.6
+     ],
+     [
+      116.4,
+      123.8
+     ],
+     [
+      133.4,
+      134.0
+     ],
+     [
+      138.4,
+      170.4
+     ],
+     [
+      195.6,
+      215.6
+     ],
+     [
+      268.4,
+      276.4
+     ],
+     [
+      283.6,
+      285.6
+     ],
+     [
+      299.2,
+      301.2
+     ],
+     [
+      371.4,
+      386.4
+     ],
+     [
+      448.0,
+      449.0
+     ],
+     [
+      484.0,
+      498.0
+     ],
+     [
+      522.0,
+      532.6
+     ],
+     [
+      651.0,
+      661.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting038_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      1.4,
+      3.4
+     ],
+     [
+      29.0,
+      37.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting042_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      82.6,
+      97.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      7.2,
+      12.8
+     ],
+     [
+      13.8,
+      21.8
+     ],
+     [
+      18.4,
+      23.4
+     ],
+     [
+      37.2,
+      45.0
+     ],
+     [
+      47.4,
+      51.4
+     ],
+     [
+      51.4,
+      63.4
+     ],
+     [
+      61.0,
+      64.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Shoplifting051_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Shoplifting054_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      29.8,
+      31.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing002_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      78.2,
+      80.8
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing009_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      42.8,
+      49.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing015_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      6.6,
+      8.6
+     ],
+     [
+      26.6,
+      30.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing022_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      8.6,
+      14.2
+     ],
+     [
+      58.6,
+      62.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing028_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing037_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      66.6,
+      70.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing047_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      18.8,
+      28.6
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing053_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing061_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing069_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing075_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      90.2,
+      94.2
+     ],
+     [
+      154.0,
+      162.4
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing083_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing091_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      0.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing097_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   },
+   {
+    "video_id": "Stealing104_x264.mp4",
+    "role": "positive",
+    "episodes": [
+     [
+      65.0,
+      71.0
+     ]
+    ]
+   },
+   {
+    "video_id": "Stealing110_x264.mp4",
+    "role": "positive",
+    "episodes": []
+   }
+  ]
+ }
+}

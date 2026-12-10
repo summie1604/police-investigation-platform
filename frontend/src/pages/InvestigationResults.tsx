@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { api } from "../api/client";
 import type { Evidence } from "../api/types";
 import { clock, frameUrl } from "../api/fight";
-import { Capability, InvestigationOverview, OVERALL, Result, STATE_WORDS, STATUS_TONE, Verification, VERIFY_TONE } from "../api/investigation";
+import { Capability, InvestigationOverview, OVERALL, Result, STATE_WORDS, STATUS_TONE, Trail, Verification, VERIFY_TONE } from "../api/investigation";
 import { Icon, Skeleton } from "../components/fight";
 import VideoPlayer, { PlayerHandle } from "../components/VideoPlayer";
 import { useData } from "../state/useData";
@@ -144,9 +144,39 @@ function ResultRow({ r, recId, onSeek, onOpen, verifyOn, onVerify }: { r: Result
         <button className="ghost" onClick={() => onSeek(r.start)}><Icon name="play" sm />Play</button>
         <button className="ghost" onClick={() => onOpen(r.tab)}>Review in its tab</button>
       </div>
+      {r.trail && <TrailPanel t={r.trail} onSeek={onSeek} />}
       {r.source === "weapon" && <VerifyPanel v={r.verification || null} r={r} on={verifyOn} onSeek={onSeek} onVerify={onVerify} />}
     </div>
   </article>;
+}
+
+// docs/25 phase 4: the evidence trail of one result. Measured observations, model predictions and the investigator's
+// decision are kept in separate groups so a score is never read as a measurement, and nothing reads as a finding of fact.
+function TrailPanel({ t, onSeek }: { t: Trail; onSeek: (s: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const measured = t.observations.filter((o) => o.type === "measured");
+  const predicted = t.observations.filter((o) => o.type === "model_prediction");
+  const other = t.observations.filter((o) => o.type === "not_measured");
+  const fmt = (v: number | null) => v === null ? "no score" : Number.isInteger(v) ? String(v) : v.toFixed(2);
+  return <div className="trail">
+    <button className="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"} evidence trail</button>
+    {open && <dl className="trail-grid">
+      <dt>Original video</dt><dd>{t.video.evidence_number} · {t.video.original_filename}
+        <div className="mono small" style={{ overflowWrap: "anywhere" }}>SHA-256 {t.video.sha256}</div></dd>
+      <dt>Camera</dt><dd>{t.camera.label || (t.camera.id ? t.camera.id : "Not recorded for this upload")}</dd>
+      <dt>Time in the video</dt><dd><button className="linklike" onClick={() => onSeek(t.start)}>{clock(t.start)}{t.end !== null && t.end !== t.start ? `–${clock(t.end)}` : ""}</button> (opens the original footage at this point)</dd>
+      <dt>People</dt><dd>{t.people.length ? <>track #{t.people.slice(0, 12).join(", #")}{t.people.length > 12 ? "…" : ""}<div className="small">{t.people_basis}</div></> : "No tracked person linked"}</dd>
+      <dt>Model</dt><dd>{t.model ? <>{t.model.name}{t.model.version ? ` · ${t.model.version}` : ""}
+        {t.model.threshold !== null && t.model.threshold !== undefined ? <div className="small">threshold {t.model.threshold}</div> : null}
+        {t.model.config_hash && <div className="mono small">config {t.model.config_hash.slice(0, 12)}</div>}</> : "not recorded"}</dd>
+      <dt>Model confidence</dt><dd>{fmt(t.confidence.value)}{t.confidence.scale ? ` (${t.confidence.scale})` : ""}</dd>
+      <dt>Measured</dt><dd>{measured.length ? <ul>{measured.map((o, i) => <li key={i}>{o.met === false ? "✗ " : o.met ? "✓ " : ""}{o.text}</li>)}</ul> : "None recorded"}</dd>
+      <dt>{/rule/i.test(t.model?.name || "") ? "Rule outcome" : "Model prediction"}</dt><dd>{predicted.length ? <ul>{predicted.map((o, i) => <li key={i}>{o.text}</li>)}</ul> : `Score ${fmt(t.confidence.value)}`}</dd>
+      {other.length > 0 && <><dt>Could not measure</dt><dd><ul>{other.map((o, i) => <li key={i}>{o.text}</li>)}</ul></dd></>}
+      <dt>Investigator decision</dt><dd>{t.review.label}</dd>
+      <dt>Status</dt><dd>An {t.classification}.</dd>
+    </dl>}
+  </div>;
 }
 
 // Original detection vs the independent visual check, side by side. The check never changes the detection or its review.

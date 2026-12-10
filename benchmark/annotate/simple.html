@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video marking</title>
+<style>
+  :root { --bg:#121315; --panel:#1a1b1e; --line:#2c2d32; --text:#ece7dd; --muted:#aea898; --accent:#c9a86a; --on:#d0806f; --ok:#8fb58a; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:16px; display:grid; gap:14px; }
+  h1 { font-size:20px; margin:0 } h2 { font-size:17px; margin:0 0 4px } p { margin:0 }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:12px; }
+  .muted { color:var(--muted) } .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+  video { width:100%; max-height:56vh; background:#000; border-radius:8px; }
+  button, input { font:inherit; color:var(--text); background:#212226; border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+  button { cursor:pointer } button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  button:disabled { opacity:.45; cursor:default }
+  .big { font-size:18px; font-weight:600; padding:16px 20px; flex:1 1 220px; min-height:60px; }
+  .primary { background:var(--accent); color:#1b160d; border-color:var(--accent); }
+  #mark.on { background:var(--on); border-color:var(--on); color:#1d0f0b; }
+  .choice.sel { border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent); }
+  .bar { position:relative; height:14px; background:#212226; border-radius:7px; overflow:hidden; }
+  .bar i { position:absolute; top:0; bottom:0; background:var(--on); }
+  .bar b { position:absolute; top:0; bottom:0; width:2px; background:var(--text); }
+  ul { margin:0; padding-left:20px } li { margin:2px 0 }
+  .chip { display:inline-flex; gap:8px; align-items:center; background:#212226; border:1px solid var(--line); border-radius:999px; padding:2px 4px 2px 12px; font-size:14px; }
+  .chip button { padding:2px 10px; border-radius:999px; font-size:13px; }
+  .warn { color:var(--on); min-height:1.5em }
+  [hidden] { display:none !important }
+</style>
+<main>
+  <!-- 1. start -->
+  <section class="card" id="start">
+    <h1>Mark when someone takes or hides an item</h1>
+    <p>You will watch <span id="n"></span> short CCTV clips (no sound). For each one:</p>
+    <ul>
+      <li><b>Watch the clip.</b> The moment someone starts taking or hiding an item that is not theirs, press the big red-brown button (or the <b>Space</b> bar). Press it again when the item is out of sight or they walk off with it.</li>
+      <li>If it happens more than once, mark each time. Ordinary browsing, or picking something up and putting it back, does not count.</li>
+      <li>Then pick one answer under the video. That takes you to the next clip.</li>
+    </ul>
+    <p class="muted">Judge only from what you see. Being about a second off is fine. Your progress is saved on this computer, so you can stop and come back.</p>
+    <div class="row">
+      <label for="who">Your name</label> <input id="who" autocomplete="off">
+      <button class="primary" id="go">Start</button>
+    </div>
+    <p class="warn" id="startmsg"></p>
+  </section>
+
+  <!-- 2. clip -->
+  <section class="card" id="clip" hidden>
+    <div class="row" style="justify-content:space-between">
+      <h2 id="title"></h2>
+      <span class="muted" id="saved"></span>
+    </div>
+    <video id="v" controls preload="auto" playsinline></video>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="row">
+      <button class="big" id="mark">It starts NOW (Space)</button>
+      <button id="back5">◀ Back 5 s</button>
+      <button id="replay">Replay clip</button>
+    </div>
+    <div class="row" id="marks"></div>
+    <p><b>What did you see in this clip?</b></p>
+    <div class="row">
+      <button class="big choice" data-v="yes">Someone takes or hides an item</button>
+      <button class="big choice" data-v="no">Nothing like that happens</button>
+      <button class="big choice" data-v="unsure">Can't tell</button>
+    </div>
+    <p class="warn" id="msg"></p>
+    <div class="row" style="justify-content:space-between">
+      <button id="prev">◀ Previous clip</button>
+      <span class="muted" id="prog"></span>
+    </div>
+  </section>
+
+  <!-- 3. done -->
+  <section class="card" id="done" hidden>
+    <h1>All clips done. Thank you.</h1>
+    <p>Press the button to save your answers as one file, then send that file back.</p>
+    <div class="row"><button class="primary big" id="export">Save my answers</button><button id="review">Go back and check a clip</button></div>
+    <p class="muted" id="donemsg"></p>
+  </section>
+</main>
+<script>
+const CLIPS = /*CLIPS*/[];
+const $ = (id) => document.getElementById(id);
+const KEY = "item-marking-v2";
+let store = {}, i = 0, pending = null;
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} $("saved").textContent = "Saved"; };
+try { $("who").value = localStorage.getItem(KEY + "-who") || ""; } catch (e) {}
+$("n").textContent = CLIPS.length;
+const v = $("v");
+const rec = () => store[CLIPS[i].video_id] ||= { intervals: [], present: "" };
+const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+
+$("go").onclick = () => {
+  const who = $("who").value.trim();
+  if (!who) { $("startmsg").textContent = "Please type your name first."; $("who").focus(); return; }
+  try { localStorage.setItem(KEY + "-who", who); } catch (e) {}
+  $("start").hidden = true;
+  const first = CLIPS.findIndex((c) => !(store[c.video_id] || {}).present);
+  if (first < 0) { finish(); return; }
+  i = first; show();
+};
+
+function show() {
+  $("done").hidden = true; $("clip").hidden = false;
+  const c = CLIPS[i];
+  $("title").textContent = `Clip ${i + 1} of ${CLIPS.length}`;
+  $("prog").textContent = `${CLIPS.filter((c) => (store[c.video_id] || {}).present).length} of ${CLIPS.length} answered`;
+  if (v.dataset.name !== c.video_id) { v.src = "videos/" + encodeURIComponent(c.video_id); v.dataset.name = c.video_id; }
+  pending = null; $("msg").textContent = ""; $("prev").disabled = i === 0;
+  draw(); window.scrollTo(0, 0);
+}
+function draw() {
+  const r = rec(), d = v.duration || CLIPS[i].duration_s || 1;
+  $("mark").classList.toggle("on", pending !== null);
+  $("mark").textContent = pending !== null ? "It has STOPPED (Space)" : "It starts NOW (Space)";
+  $("marks").innerHTML = r.intervals.map((iv, k) =>
+    `<span class="chip">${fmt(iv[0])} to ${fmt(iv[1])}<button data-t="${iv[0]}">watch</button><button data-k="${k}">remove</button></span>`).join("") +
+    (pending !== null ? `<span class="chip" style="padding-right:12px">started at ${fmt(pending)} …</span>` : "");
+  $("marks").querySelectorAll("button[data-k]").forEach((b) => b.onclick = () => { r.intervals.splice(+b.dataset.k, 1); save(); draw(); });
+  $("marks").querySelectorAll("button[data-t]").forEach((b) => b.onclick = () => { v.currentTime = Math.max(0, +b.dataset.t - 1); v.play(); });
+  const live = pending !== null ? [[pending, Math.max(pending, v.currentTime)]] : [];
+  $("bar").innerHTML = r.intervals.concat(live).map((iv) => `<i style="left:${100 * iv[0] / d}%;width:${Math.max(0.4, 100 * (iv[1] - iv[0]) / d)}%"></i>`).join("") +
+    `<b style="left:${100 * v.currentTime / d}%"></b>`;
+  document.querySelectorAll(".choice").forEach((b) => b.classList.toggle("sel", b.dataset.v === r.present));
+}
+function mark() {
+  const t = v.currentTime;
+  $("msg").textContent = "";
+  if (pending === null) { pending = t; if (v.paused && !v.ended) v.play(); }
+  else if (t > pending + 0.2) { const r = rec(); r.intervals.push([pending, t]); r.intervals.sort((a, b) => a[0] - b[0]); pending = null; save(); }
+  else { pending = null; }                                   // pressed twice at the same moment: cancel
+  draw();
+}
+$("mark").onclick = mark;
+$("back5").onclick = () => { v.currentTime = Math.max(0, v.currentTime - 5); };
+$("replay").onclick = () => { v.currentTime = 0; v.play(); };
+v.ontimeupdate = draw; v.onloadedmetadata = draw;
+v.onended = () => { if (pending !== null) mark(); };          // still "on" when the clip ends: close it at the end
+v.onerror = () => { $("msg").textContent = "This video did not load. Keep this page inside its folder, next to the 'videos' folder, and open it in Chrome or Edge."; };
+document.addEventListener("keydown", (e) => {
+  if ($("clip").hidden || e.target.tagName === "INPUT") return;
+  if (e.key === " ") { e.preventDefault(); mark(); }
+  else if (e.key === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 1);
+  else if (e.key === "ArrowRight") v.currentTime += 1;
+});
+document.querySelectorAll(".choice").forEach((b) => b.onclick = () => {
+  const r = rec(), a = b.dataset.v;
+  if (pending !== null) mark();
+  if (a === "yes" && !r.intervals.length) { $("msg").textContent = "Please mark when it happens first: replay the clip and press the big button when it starts and when it stops."; return; }
+  if (a !== "yes" && r.intervals.length) { $("msg").textContent = "You marked a moment in this clip. Remove the marks first if nothing happens, or choose the first answer."; return; }
+  r.present = a; save(); v.pause();
+  if (i < CLIPS.length - 1) { i++; show(); } else finish();
+});
+$("prev").onclick = () => { if (i > 0) { i--; show(); } };
+function finish() {
+  $("clip").hidden = true; $("start").hidden = true; $("done").hidden = false; v.pause();
+  const left = CLIPS.filter((c) => !(store[c.video_id] || {}).present).length;
+  $("donemsg").textContent = left ? `${left} clip(s) still have no answer.` : "";
+}
+$("review").onclick = () => { i = Math.max(0, CLIPS.findIndex((c) => !(store[c.video_id] || {}).present)); show(); };
+$("export").onclick = () => {
+  const who = ($("who").value || "").trim() || "unnamed";
+  const rows = [["video_id", "annotator", "present", "interval_start_s", "interval_end_s", "person", "note"]];
+  for (const c of CLIPS) {
+    const r = store[c.video_id]; if (!r || !r.present) continue;
+    const ivs = r.intervals.length ? r.intervals : [["", ""]];
+    for (const iv of ivs) rows.push([c.video_id, who, r.present, iv[0] === "" ? "" : iv[0].toFixed(2), iv[1] === "" ? "" : iv[1].toFixed(2), "", ""]);
+  }
+  const q = (x) => `"${String(x).replace(/"/g, '""')}"`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(",")).join("\n")], { type: "text/csv" }));
+  a.download = `dev_annotations_${who.replace(/\W+/g, "_")}.csv`; a.click();
+  $("donemsg").textContent = `Saved as ${a.download} (look in your Downloads folder). Please send that file back.`;
+};
+</script>
+</html>

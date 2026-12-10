@@ -22,6 +22,20 @@ export interface Result {
   source: string; source_label: string; kind: string; id: string; number: number | null; start: number; end: number | null;
   title: string; score: number | null; score_label: string | null; state: string; tracks: number[]; tab: string;
   experimental: boolean; description?: string | null; frame_t?: number | null; verification?: Verification | null;
+  trail?: Trail;
+}
+
+// docs/25 phase 4: everything an investigator needs to trace a listed result back to the original footage.
+export interface Trail {
+  video: { evidence_id: string; evidence_number: string; original_filename: string; sha256: string; recording_id: string };
+  camera: { id: string | null; label: string | null };
+  start: number; end: number | null;
+  people: number[]; people_basis: string | null;
+  model: { name: string; version: string | null; config_hash: string | null; threshold: number | null; weights_sha256?: string | null } | null;
+  confidence: { value: number | null; scale: string | null };
+  observations: { type: "measured" | "model_prediction" | "not_measured"; text: string | null; met?: boolean | null; value?: number }[];
+  review: { state: string; label: string };
+  classification: string;
 }
 
 export interface Moment { start: number; end: number; sources: string[]; source_labels: string[]; item_ids: string[]; tracks: number[]; shared_tracks: number[] }

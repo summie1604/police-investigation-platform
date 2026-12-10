@@ -52,16 +52,26 @@ def config_hash() -> str:
 
 
 def setting(db: Session) -> dict:
+    from app.services import fight_corroboration as fc
     row = db.get(SystemSetting, SETTING_KEY)
-    return {"enabled": bool((row.value if row else {}).get("enabled", True)), "config": CONFIG}
+    v = row.value if row else {}
+    cor = v.get("corroboration", "none")
+    return {"enabled": bool(v.get("enabled", True)), "config": CONFIG,
+            # docs/25 phase 1: "none" = the original incident rule (default); otherwise a pre-registered candidate
+            "corroboration": cor if cor == "none" or cor in fc.CANDIDATES else "none"}
 
 
 def validate_setting(value: dict) -> dict:
-    if set(value) - {"enabled", "acknowledged_experimental"}:
-        raise ValueError("allowed keys: enabled, acknowledged_experimental (the X3D-M configuration is fixed)")
+    from app.services import fight_corroboration as fc
+    if set(value) - {"enabled", "acknowledged_experimental", "corroboration"}:
+        raise ValueError("allowed keys: enabled, acknowledged_experimental, corroboration (the X3D-M configuration is fixed)")
     if not isinstance(value.get("enabled", False), bool):
         raise ValueError("enabled must be true or false")
-    return {"enabled": bool(value.get("enabled", True)), "acknowledged_experimental": bool(value.get("acknowledged_experimental", False))}
+    cor = value.get("corroboration", "none")
+    if cor != "none" and cor not in fc.CANDIDATES:
+        raise ValueError(f"corroboration must be 'none' or one of: {', '.join(fc.CANDIDATES)}")
+    return {"enabled": bool(value.get("enabled", True)), "acknowledged_experimental": bool(value.get("acknowledged_experimental", False)),
+            "corroboration": cor}
 
 
 _lock = threading.Lock()
@@ -131,7 +141,7 @@ def create_run(db: Session, rec: Recording, user) -> X3dRun:
 def _command(video: Path) -> list[str]:
     s = get_settings()
     return [str(_abs(s.x3d_python)), "-I", "-B", "-W", "ignore", str(SCRIPT), "--weights", str(_abs(s.x3d_weights)),
-            "--video", str(video)]
+            "--video", str(video), "--device", s.x3d_device]
 
 
 def run_job(db: Session, job: Job, heartbeat) -> dict:

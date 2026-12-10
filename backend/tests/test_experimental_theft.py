@@ -55,7 +55,7 @@ def test_off_by_default_rule_based_and_no_research_model():
     from app.services import detectors
     from app.services.detectors import theft
     with session_scope() as db:
-        assert detectors.setting(db, DET) == {"enabled": False, "vision_enabled": False}
+        assert detectors.setting(db, DET) == {"enabled": False, "vision_enabled": False, "config_version": 1}   # v1 default (docs/25)
     assert theft.availability() == {"available": True, "problems": [], "weights_sha256": None}
     assert "does not recognise theft" in theft.SUMMARY and "never evidence of theft" in theft.DISCLAIMER
     root = Path(__file__).resolve().parents[1] / "app"
@@ -136,3 +136,42 @@ def test_reasonable_lighting_is_not_listed_as_an_unmet_sign():
     assert len(lit.cues) == 4 and "3 of 4" in lit.explanation                      # stored values untouched
     dark = SimpleNamespace(cues=signs + [{"key": "dark", "met": True}], explanation="4 of 4 signs met.")
     assert len(_shown_cues(dark)[0]) == 4 and _shown_cues(dark)[1] == "4 of 4 signs met."
+
+
+def test_item_handling_config_version_is_opt_in_and_frozen_into_the_run(admin):
+    """docs/25 phase 3: v1 stays the default; v2 must be chosen on purpose and is recorded in each run."""
+    from app.db import session_scope
+    from app.services import detectors
+    from app.services.detectors import theft
+    r = admin.get("/api/settings/experimental_theft").json()
+    assert r.get("config_version", 1) == 1
+    with session_scope() as db:
+        v, cfg, mver = detectors.config_for(db, "theft")
+        assert v == 1 and cfg == theft.CONFIG and mver.endswith("v1")
+    bad = admin.put("/api/settings/experimental_theft", json={"value": {"enabled": True, "config_version": 3}})
+    assert bad.status_code == 422
+    ok = admin.put("/api/settings/experimental_theft", json={"value": {"enabled": True, "config_version": 2}})
+    assert ok.status_code == 200, ok.text
+    with session_scope() as db:
+        v, cfg, mver = detectors.config_for(db, "theft")
+        assert v == 2 and not cfg.get("localise") and cfg["dwell_min_s"] == 4.0 and "v2" in mver
+        assert detectors.config_hash("theft", cfg, mver) != detectors.config_hash("theft")
+    admin.put("/api/settings/experimental_theft", json={"value": {"enabled": False, "config_version": 1}})   # restore
+
+
+def test_v2_localises_the_handling_moment_inside_a_long_stay():
+    from app.services.detectors import theft
+    # a 30 s stay; hands move only between 12 and 18 s
+    series = [(t / 4, 0.08 if 12 <= t / 4 < 18 else 0.005, 0.005) for t in range(0, 120)]
+    s, e, share = theft.localise(series, 0.0, 30.0, {**theft.CONFIG, **theft.DEV_OPTIONS})
+    assert 11.9 <= s <= 12.1 and 17.9 <= e <= 18.1 and 0 < share < 0.5
+
+
+def test_rejoin_joins_a_briefly_lost_person_only():
+    from app.services.detectors import theft
+    a = {"number": 1, "obs": [(t, 10, 10, 30, 90) for t in (0.0, 0.2, 0.4, 1.0)]}
+    b = {"number": 2, "obs": [(t, 12, 10, 32, 90) for t in (2.0, 2.2)]}          # 1.0 s later, same place -> joined
+    c = {"number": 3, "obs": [(t, 200, 10, 220, 90) for t in (2.1, 2.3)]}        # far away -> separate
+    out = theft.relink({"a": a, "b": b, "c": c}, {**theft.CONFIG, **theft.DEV_OPTIONS})
+    assert len(out) == 2 and out["a"]["joined"] == [2] and len(out["a"]["obs"]) == 6
+    assert theft.relink({"a": a, "b": b}, theft.CONFIG) == {"a": a, "b": b}          # v1: untouched

@@ -1,0 +1,84 @@
+{
+ "video_id": "Fighting025_x264.mp4",
+ "evidence_id": "4c532840-b351-413b-9b03-a88810dea956",
+ "recording_id": "082014e6-6f8f-4b83-b3d9-6a1a09eb93d3",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "0356050f-e44c-4080-833a-58439b40b9ec"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796330641.567144,
+ "ingest_s": 0.349,
+ "wall_s": 143.119,
+ "jobs": [
+  {
+   "id": "0356050f-e44c-4080-833a-58439b40b9ec",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330641.923826,
+   "started_at": 1796330642.161741,
+   "finished_at": 1796330684.549662
+  },
+  {
+   "id": "a01af16f-4441-4343-b99f-394bee441f7c",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330641.93482,
+   "started_at": 1796330643.468377,
+   "finished_at": 1796330679.691632
+  },
+  {
+   "id": "6077e4d4-c0c3-4153-a46d-b14cdcec60a5",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330679.672309,
+   "started_at": 1796330680.367322,
+   "finished_at": 1796330681.514478
+  },
+  {
+   "id": "2ad5f59a-dfaa-4ba5-9e35-01f351865957",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330684.533887,
+   "started_at": 1796330686.059218,
+   "finished_at": 1796330743.127792
+  },
+  {
+   "id": "c0df4806-c2f1-4078-ad04-b64e6aa07bd5",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330684.543963,
+   "started_at": 1796330685.232941,
+   "finished_at": 1796330685.875153
+  },
+  {
+   "id": "b54219d4-591b-4426-a7b0-dd6bf97fb275",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330743.101367,
+   "started_at": 1796330743.162407,
+   "finished_at": 1796330782.935701
+  }
+ ],
+ "finished_at": "2026-12-03T20:46:24.744030+00:00"
+}

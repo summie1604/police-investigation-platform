@@ -56,12 +56,25 @@ def setting(db: Session, detector: str) -> dict:
     out = {"enabled": bool(v.get("enabled", False)), "vision_enabled": False}
     if hasattr(m, "DISPLAY_DEFAULT"):
         out["min_score"] = float(v.get("min_score", m.DISPLAY_DEFAULT))
+    if hasattr(m, "CONFIGS"):                          # docs/25: versioned configurations, v1 = the original (default)
+        cv = v.get("config_version", 1)
+        out["config_version"] = cv if cv in m.CONFIGS else 1
     return out
+
+
+def config_for(db: Session, detector: str) -> tuple[int, dict, str]:
+    """(version, configuration, model_version string) an administrator selected; v1 unless changed on purpose."""
+    m = get(detector)
+    if not hasattr(m, "CONFIGS"):
+        return 1, m.CONFIG, m.MODEL_VERSION
+    v = setting(db, detector)["config_version"]
+    return v, m.CONFIGS[v], m.MODEL_VERSIONS[v]
 
 
 def validate_setting(detector: str, value: dict) -> dict:
     m = get(detector)
-    allowed = {"enabled", "vision_enabled"} | ({"min_score"} if hasattr(m, "DISPLAY_DEFAULT") else set())
+    allowed = ({"enabled", "vision_enabled"} | ({"min_score"} if hasattr(m, "DISPLAY_DEFAULT") else set())
+               | ({"config_version"} if hasattr(m, "CONFIGS") else set()))
     if set(value) - allowed:
         raise ValueError(f"allowed keys: {', '.join(sorted(allowed))} (the detector configuration is fixed)")
     for k in ("enabled", "vision_enabled"):
@@ -76,6 +89,11 @@ def validate_setting(detector: str, value: dict) -> dict:
         if isinstance(ms, bool) or not isinstance(ms, (int, float)) or not lo <= ms <= hi:
             raise ValueError(f"min_score must be a number from {lo} to {hi} (detector scores are 0-1, not percentages)")
         out["min_score"] = round(float(ms), 3)
+    if hasattr(m, "CONFIGS"):
+        cv = value.get("config_version", 1)
+        if isinstance(cv, bool) or cv not in m.CONFIGS:
+            raise ValueError(f"config_version must be one of {sorted(m.CONFIGS)} (1 = the original configuration)")
+        out["config_version"] = cv
     return out
 
 
@@ -88,10 +106,10 @@ def shown(score: float | None, threshold: float | None) -> bool:
     return threshold is None or (score is not None and score >= threshold)
 
 
-def config_hash(detector: str) -> str:
+def config_hash(detector: str, config: dict | None = None, model_version: str | None = None) -> str:
     m = get(detector)
-    return hashlib.sha256(json.dumps({"detector": detector, "config": m.CONFIG, "version": m.MODEL_VERSION},
-                                     sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps({"detector": detector, "config": config if config is not None else m.CONFIG,
+                                      "version": model_version or m.MODEL_VERSION}, sort_keys=True).encode()).hexdigest()
 
 
 def info(db: Session, detector: str) -> dict:
@@ -100,7 +118,9 @@ def info(db: Session, detector: str) -> dict:
     av = m.availability()
     vis = analyst.availability(db)
     return {"detector": detector, "job_type": m.JOB_TYPE, "title": m.TITLE, "summary": m.SUMMARY, "disclaimer": m.DISCLAIMER,
-            "model_name": m.MODEL_NAME, "model_version": m.MODEL_VERSION, "config": m.CONFIG,
+            "model_name": m.MODEL_NAME, "model_version": config_for(db, detector)[2], "config": config_for(db, detector)[1],
+            "config_versions": {str(k): {"model_version": m.MODEL_VERSIONS[k], "config": c} for k, c in m.CONFIGS.items()}
+            if hasattr(m, "CONFIGS") else None,
             "weights_sha256": av.get("weights_sha256"),
             "setting": setting(db, detector), "available": av["available"], "problems": av["problems"],
             "vision_available": vis["vision_available"], "vision_problem": vis["vision_problem"],
@@ -130,10 +150,11 @@ def create_run(db: Session, detector: str, rec: Recording, user: User) -> Detect
     from app import audit
     from app.services import jobs
     m = get(detector)
+    _, cfg, mver = config_for(db, detector)          # the selected version is frozen into the run (reproducible)
     run = DetectorRun(detector=detector, case_id=rec.case_id, evidence_id=rec.evidence_id, recording_id=rec.id,
-                      status="queued", model_name=m.MODEL_NAME, model_version=m.MODEL_VERSION,
-                      weights_sha256=m.availability().get("weights_sha256"), config=m.CONFIG,
-                      config_hash=config_hash(detector), evidence_sha256=rec.evidence.sha256, detections_count=0,
+                      status="queued", model_name=m.MODEL_NAME, model_version=mver,
+                      weights_sha256=m.availability().get("weights_sha256"), config=cfg,
+                      config_hash=config_hash(detector, cfg, mver), evidence_sha256=rec.evidence.sha256, detections_count=0,
                       experimental=True, created_by=user.id)
     db.add(run)
     db.flush()
@@ -178,7 +199,9 @@ def run_job(db: Session, job: Job, heartbeat) -> dict:
     try:
         rec = db.get(Recording, run.recording_id)
         path = str(storage.path_for(rec.evidence.storage_key))
-        episodes, stats = m.detect(db, rec, path, heartbeat)
+        # run with the configuration frozen into this run when it was created (v1 unless an administrator chose v2)
+        episodes, stats = (m.detect(db, rec, path, heartbeat, cfg=run.config) if hasattr(m, "CONFIGS")
+                           else m.detect(db, rec, path, heartbeat))
         vision_model, vision_problem = None, None
         if st["vision_enabled"] and episodes:
             from app.services import analyst
@@ -295,8 +318,10 @@ def _shown_cues(d: DetectorDetection) -> tuple[list, str]:
     cues = d.cues or []
     shown = [c for c in cues if not (isinstance(c, dict) and c.get("key") == "dark" and not c.get("met"))]
     expl = d.explanation or ""
-    if len(shown) < len(cues):
-        expl = re.sub(rf"(\d+) of {len(cues)} signs met", rf"\1 of {len(shown)} signs met", expl)
+    if len(shown) < len(cues):                         # context cues (v2, measured but not signs) are never counted
+        n_all = sum(1 for c in cues if not (isinstance(c, dict) and c.get("context")))
+        n_shown = sum(1 for c in shown if not (isinstance(c, dict) and c.get("context")))
+        expl = re.sub(rf"(\d+) of {n_all} signs met", rf"\1 of {n_shown} signs met", expl)
     return shown, expl
 
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event annotation</title>
+<style>
+  :root { --bg:#121315; --panel:#1a1b1e; --line:#2c2d32; --text:#ece7dd; --muted:#aea898; --accent:#c9a86a; --bad:#d0806f; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:12px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  h1 { font-size:18px; margin:0 } h2 { font-size:15px; margin:0 0 6px }
+  video { width:100%; max-height:62vh; background:#000; border-radius:8px; }
+  button, input, select, textarea { font:inherit; color:var(--text); background:#212226; border:1px solid var(--line); border-radius:8px; padding:6px 10px; }
+  button { cursor:pointer } button.primary { background:var(--accent); color:#1b160d; border-color:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center } .muted { color:var(--muted) } .mono { font-family:ui-monospace, Menlo, monospace }
+  table { width:100%; border-collapse:collapse } td, th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left }
+  .warn { color:var(--bad) } kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+</style>
+<main>
+  <h1>Event annotation (benchmark development set)</h1>
+  <p class="muted">Everything stays on this computer. 1) Type your name. 2) Clip list: choose <span class="mono">clips.csv</span>.
+    3) Video folder: choose the <span class="mono">videos</span> folder (see README.md for what to mark). Mark every interval in which the
+    behaviour is actually happening: <kbd>S</kbd> start, <kbd>E</kbd> end, <kbd>Space</kbd> play/pause, <kbd>←</kbd>/<kbd>→</kbd> 1 s,
+    <kbd>N</kbd> next clip. Judge from the video only; do not look at any detector output first. Export when done.</p>
+  <section class="row">
+    <label>Annotator <input id="who" placeholder="your name" required></label>
+    <label>Clip list <input type="file" id="csv" accept=".csv"></label>
+    <label>Video folder <input type="file" id="dir" webkitdirectory multiple></label>
+    <button id="export" class="primary">Export annotations CSV</button>
+    <span id="prog" class="muted"></span>
+  </section>
+  <section id="clip" hidden>
+    <h2 id="title"></h2>
+    <div class="muted" id="meta"></div>
+    <video id="v" controls preload="auto"></video>
+    <div class="row" style="margin-top:8px">
+      <span class="mono" id="t">0.0 s</span>
+      <button id="bs">Start (S)</button><button id="be">End (E)</button>
+      <label>Behaviour visible? <select id="present"><option value="">choose</option><option>yes</option><option>no</option><option>unsure</option></select></label>
+      <label>Person (description, optional) <input id="person" placeholder="e.g. man in red cap, left"></label>
+      <button id="prev">◀ Previous</button><button id="next">Next (N) ▶</button>
+    </div>
+    <table style="margin-top:8px"><thead><tr><th>#</th><th>start (s)</th><th>end (s)</th><th></th></tr></thead><tbody id="ivs"></tbody></table>
+    <label style="display:block;margin-top:8px">Note <textarea id="note" rows="2" style="width:100%"></textarea></label>
+    <div id="msg" class="warn"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let clips = [], files = {}, i = 0, pendingStart = null;
+const KEY = "bench-annotations-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+try { $("who").value = localStorage.getItem(KEY + "-who") || ""; } catch (e) {}
+$("who").onchange = () => { try { localStorage.setItem(KEY + "-who", $("who").value); } catch (e) {} };
+
+function parseCSV(text) {
+  const [head, ...lines] = text.trim().split(/\r?\n/);
+  const cols = head.split(",");
+  return lines.map((l) => { const v = l.split(","); return Object.fromEntries(cols.map((c, k) => [c, v[k] ?? ""])); });
+}
+$("csv").onchange = async (e) => { clips = parseCSV(await e.target.files[0].text()); i = 0; show(); };
+$("dir").onchange = (e) => { for (const f of e.target.files) files[f.name] = f; show(); };
+
+function rec() { const c = clips[i]; return store[c.video_id] ||= { intervals: [], present: "", person: "", note: "" }; }
+function show() {
+  if (!clips.length) return;
+  $("clip").hidden = false;
+  const c = clips[i], r = rec();
+  $("title").textContent = `${i + 1} / ${clips.length} · ${c.video_id}`;
+  $("meta").textContent = `Clip label: ${c.category} · ${c.duration_s} s · ${c.resolution}`;
+  $("present").value = r.present; $("person").value = r.person; $("note").value = r.note;
+  const f = files[c.video_id];
+  $("msg").textContent = f ? "" : "Video file not loaded: choose the video folder.";
+  if (f) { if ($("v").dataset.name !== c.video_id) { $("v").src = URL.createObjectURL(f); $("v").dataset.name = c.video_id; } }
+  pendingStart = null; draw();
+  $("prog").textContent = `${Object.values(store).filter((x) => x.present).length} of ${clips.length} clips annotated`;
+}
+function draw() {
+  const r = rec();
+  $("ivs").innerHTML = r.intervals.map((iv, k) => `<tr><td>${k + 1}</td><td>${iv[0].toFixed(1)}</td><td>${iv[1].toFixed(1)}</td>` +
+    `<td><button data-k="${k}">remove</button></td></tr>`).join("") +
+    (pendingStart !== null ? `<tr><td>…</td><td>${pendingStart.toFixed(1)}</td><td class="muted">press E at the end</td><td></td></tr>` : "");
+  $("ivs").querySelectorAll("button").forEach((b) => b.onclick = () => { r.intervals.splice(+b.dataset.k, 1); save(); draw(); });
+}
+const mark = (kind) => {
+  const t = $("v").currentTime;
+  if (kind === "s") pendingStart = t;
+  else if (pendingStart !== null && t > pendingStart) { rec().intervals.push([pendingStart, t]); rec().intervals.sort((a, b) => a[0] - b[0]); pendingStart = null; if (!rec().present) { rec().present = "yes"; $("present").value = "yes"; } save(); }
+  else $("msg").textContent = "Press S at the start first, then E after it.";
+  draw();
+};
+$("bs").onclick = () => mark("s"); $("be").onclick = () => mark("e");
+["present", "person", "note"].forEach((k) => $(k).oninput = () => { rec()[k] = $(k).value; save(); show(); });
+$("next").onclick = () => { if (i < clips.length - 1) { i++; show(); } };
+$("prev").onclick = () => { if (i > 0) { i--; show(); } };
+$("v").ontimeupdate = () => $("t").textContent = `${$("v").currentTime.toFixed(1)} s`;
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const v = $("v");
+  if (e.key === "s" || e.key === "S") mark("s");
+  else if (e.key === "e" || e.key === "E") mark("e");
+  else if (e.key === "n" || e.key === "N") $("next").click();
+  else if (e.key === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (e.key === "ArrowRight") v.currentTime += 1;
+  else if (e.key === "ArrowLeft") v.currentTime -= 1;
+});
+$("export").onclick = () => {
+  const who = $("who").value.trim();
+  if (!who) { alert("Enter your name first: every annotation records its annotator."); return; }
+  const rows = [["video_id", "annotator", "present", "interval_start_s", "interval_end_s", "person", "note"]];
+  for (const c of clips) {
+    const r = store[c.video_id]; if (!r || !r.present) continue;
+    const ivs = r.intervals.length ? r.intervals : [["", ""]];
+    for (const iv of ivs) rows.push([c.video_id, who, r.present, iv[0] === "" ? "" : iv[0].toFixed(2), iv[1] === "" ? "" : iv[1].toFixed(2), r.person, r.note]);
+  }
+  const q = (x) => `"${String(x).replace(/"/g, '""')}"`;
+  const blob = new Blob([rows.map((r) => r.map(q).join(",")).join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `dev_annotations_${who.replace(/\W+/g, "_")}.csv`; a.click();
+};
+</script>
+</html>

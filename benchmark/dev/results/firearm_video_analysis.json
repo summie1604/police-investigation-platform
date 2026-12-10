@@ -1,0 +1,5776 @@
+{
+ "frame": 0.4,
+ "window_s": 4.0,
+ "results": {
+  "G0_2fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 11,
+    "fp": 40,
+    "fpr": 0.4762
+   },
+   "d0.5": {
+    "recall": 11,
+    "fp": 37,
+    "fpr": 0.4405
+   },
+   "d0.6": {
+    "recall": 9,
+    "fp": 32,
+    "fpr": 0.381
+   },
+   "d0.66": {
+    "recall": 6,
+    "fp": 27,
+    "fpr": 0.3214
+   },
+   "d0.7": {
+    "recall": 3,
+    "fp": 25,
+    "fpr": 0.2976
+   },
+   "d0.77": {
+    "recall": 3,
+    "fp": 17,
+    "fpr": 0.2024
+   }
+  },
+  "G0_2fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 9,
+    "fp": 31,
+    "fpr": 0.369
+   },
+   "d0.5": {
+    "recall": 9,
+    "fp": 31,
+    "fpr": 0.369
+   },
+   "d0.6": {
+    "recall": 6,
+    "fp": 26,
+    "fpr": 0.3095
+   },
+   "d0.66": {
+    "recall": 5,
+    "fp": 22,
+    "fpr": 0.2619
+   },
+   "d0.7": {
+    "recall": 3,
+    "fp": 20,
+    "fpr": 0.2381
+   },
+   "d0.77": {
+    "recall": 3,
+    "fp": 12,
+    "fpr": 0.1429
+   }
+  },
+  "G0_4fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 14,
+    "fp": 48,
+    "fpr": 0.5714
+   },
+   "d0.5": {
+    "recall": 13,
+    "fp": 48,
+    "fpr": 0.5714
+   },
+   "d0.6": {
+    "recall": 12,
+    "fp": 45,
+    "fpr": 0.5357
+   },
+   "d0.66": {
+    "recall": 10,
+    "fp": 41,
+    "fpr": 0.4881
+   },
+   "d0.7": {
+    "recall": 8,
+    "fp": 35,
+    "fpr": 0.4167
+   },
+   "d0.77": {
+    "recall": 5,
+    "fp": 18,
+    "fpr": 0.2143
+   }
+  },
+  "G0_4fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 12,
+    "fp": 42,
+    "fpr": 0.5
+   },
+   "d0.5": {
+    "recall": 12,
+    "fp": 41,
+    "fpr": 0.4881
+   },
+   "d0.6": {
+    "recall": 11,
+    "fp": 39,
+    "fpr": 0.4643
+   },
+   "d0.66": {
+    "recall": 9,
+    "fp": 36,
+    "fpr": 0.4286
+   },
+   "d0.7": {
+    "recall": 6,
+    "fp": 33,
+    "fpr": 0.3929
+   },
+   "d0.77": {
+    "recall": 5,
+    "fp": 18,
+    "fpr": 0.2143
+   }
+  },
+  "G4_2fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 13,
+    "fp": 49,
+    "fpr": 0.5833
+   },
+   "d0.5": {
+    "recall": 11,
+    "fp": 49,
+    "fpr": 0.5833
+   },
+   "d0.6": {
+    "recall": 10,
+    "fp": 40,
+    "fpr": 0.4762
+   },
+   "d0.66": {
+    "recall": 9,
+    "fp": 36,
+    "fpr": 0.4286
+   },
+   "d0.7": {
+    "recall": 7,
+    "fp": 29,
+    "fpr": 0.3452
+   },
+   "d0.77": {
+    "recall": 6,
+    "fp": 18,
+    "fpr": 0.2143
+   }
+  },
+  "G4_2fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 6,
+    "fp": 33,
+    "fpr": 0.3929
+   },
+   "d0.5": {
+    "recall": 6,
+    "fp": 32,
+    "fpr": 0.381
+   },
+   "d0.6": {
+    "recall": 6,
+    "fp": 28,
+    "fpr": 0.3333
+   },
+   "d0.66": {
+    "recall": 5,
+    "fp": 26,
+    "fpr": 0.3095
+   },
+   "d0.7": {
+    "recall": 4,
+    "fp": 22,
+    "fpr": 0.2619
+   },
+   "d0.77": {
+    "recall": 3,
+    "fp": 14,
+    "fpr": 0.1667
+   }
+  },
+  "G4_4fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 20,
+    "fp": 58,
+    "fpr": 0.6905
+   },
+   "d0.5": {
+    "recall": 19,
+    "fp": 56,
+    "fpr": 0.6667
+   },
+   "d0.6": {
+    "recall": 14,
+    "fp": 51,
+    "fpr": 0.6071
+   },
+   "d0.66": {
+    "recall": 10,
+    "fp": 43,
+    "fpr": 0.5119
+   },
+   "d0.7": {
+    "recall": 8,
+    "fp": 35,
+    "fpr": 0.4167
+   },
+   "d0.77": {
+    "recall": 7,
+    "fp": 25,
+    "fpr": 0.2976
+   }
+  },
+  "G4_4fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 13,
+    "fp": 49,
+    "fpr": 0.5833
+   },
+   "d0.5": {
+    "recall": 13,
+    "fp": 49,
+    "fpr": 0.5833
+   },
+   "d0.6": {
+    "recall": 11,
+    "fp": 46,
+    "fpr": 0.5476
+   },
+   "d0.66": {
+    "recall": 8,
+    "fp": 42,
+    "fpr": 0.5
+   },
+   "d0.7": {
+    "recall": 7,
+    "fp": 34,
+    "fpr": 0.4048
+   },
+   "d0.77": {
+    "recall": 6,
+    "fp": 23,
+    "fpr": 0.2738
+   }
+  },
+  "G5_2fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 12,
+    "fp": 40,
+    "fpr": 0.4762
+   },
+   "d0.5": {
+    "recall": 11,
+    "fp": 38,
+    "fpr": 0.4524
+   },
+   "d0.6": {
+    "recall": 9,
+    "fp": 33,
+    "fpr": 0.3929
+   },
+   "d0.66": {
+    "recall": 6,
+    "fp": 29,
+    "fpr": 0.3452
+   },
+   "d0.7": {
+    "recall": 4,
+    "fp": 28,
+    "fpr": 0.3333
+   },
+   "d0.77": {
+    "recall": 4,
+    "fp": 17,
+    "fpr": 0.2024
+   }
+  },
+  "G5_2fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 9,
+    "fp": 32,
+    "fpr": 0.381
+   },
+   "d0.5": {
+    "recall": 9,
+    "fp": 32,
+    "fpr": 0.381
+   },
+   "d0.6": {
+    "recall": 7,
+    "fp": 28,
+    "fpr": 0.3333
+   },
+   "d0.66": {
+    "recall": 6,
+    "fp": 24,
+    "fpr": 0.2857
+   },
+   "d0.7": {
+    "recall": 4,
+    "fp": 22,
+    "fpr": 0.2619
+   },
+   "d0.77": {
+    "recall": 4,
+    "fp": 13,
+    "fpr": 0.1548
+   }
+  },
+  "G5_4fps_2hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 17,
+    "fp": 48,
+    "fpr": 0.5714
+   },
+   "d0.5": {
+    "recall": 16,
+    "fp": 48,
+    "fpr": 0.5714
+   },
+   "d0.6": {
+    "recall": 14,
+    "fp": 46,
+    "fpr": 0.5476
+   },
+   "d0.66": {
+    "recall": 12,
+    "fp": 43,
+    "fpr": 0.5119
+   },
+   "d0.7": {
+    "recall": 9,
+    "fp": 37,
+    "fpr": 0.4405
+   },
+   "d0.77": {
+    "recall": 5,
+    "fp": 19,
+    "fpr": 0.2262
+   }
+  },
+  "G5_4fps_3hits": {
+   "n_pos": 27,
+   "n_neg": 84,
+   "d0.4": {
+    "recall": 15,
+    "fp": 42,
+    "fpr": 0.5
+   },
+   "d0.5": {
+    "recall": 13,
+    "fp": 41,
+    "fpr": 0.4881
+   },
+   "d0.6": {
+    "recall": 11,
+    "fp": 41,
+    "fpr": 0.4881
+   },
+   "d0.66": {
+    "recall": 9,
+    "fp": 39,
+    "fpr": 0.4643
+   },
+   "d0.7": {
+    "recall": 6,
+    "fp": 36,
+    "fpr": 0.4286
+   },
+   "d0.77": {
+    "recall": 5,
+    "fp": 19,
+    "fpr": 0.2262
+   }
+  }
+ },
+ "choice_by_display": {
+  "0.4": null,
+  "0.5": null,
+  "0.6": null,
+  "0.66": null,
+  "0.7": null,
+  "0.77": "G5_2fps_3hits"
+ },
+ "per_clip": {
+  "G0_2fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.5883
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.5714
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.4612
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.5668
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.508
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.5582
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.6463
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.6784
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7137
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7406
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7656
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.6321
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.8176
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.4805
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.7959
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6083
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8083
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7251
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.79
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8183
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8138
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.7844
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.5276
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.653
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6687
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.6811
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.553
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.6241
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6269
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.762
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.784
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8633
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.4834
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.7705
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6361
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G0_2fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.5883
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.508
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.5582
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7512
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.6463
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7137
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7278
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.5867
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.6686
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.7959
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6083
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8072
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7251
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.7519
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8183
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8138
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.5276
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.653
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6687
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.5772
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.553
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.528
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.784
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8633
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8354
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.7705
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6361
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G0_4fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.5883
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.7204
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.7429
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.6617
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.5668
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.7611
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.729
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7332
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.6784
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7137
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7648
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7866
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7366
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7345
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.8176
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7424
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.6431
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.6402
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8211
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.7043
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8083
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.6765
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7261
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8274
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8199
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8497
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.7844
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7382
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.5722
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.613
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6629
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.7754
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.7786
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.4469
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.7136
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.7068
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6269
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.762
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.784
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8659
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.6898
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.6845
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.701
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8843
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.7608
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.5718
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.6228
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G0_4fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.5883
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.7204
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.7429
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.508
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.729
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7332
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.6784
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7137
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7648
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7866
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7366
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.8176
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7424
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.4963
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.6402
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8211
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.7043
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8072
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7261
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8274
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8199
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8497
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.7844
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7382
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.5555
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6629
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.7754
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.7786
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.6753
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.6383
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6269
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.6536
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.784
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8659
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.6898
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.701
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8843
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.7608
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G4_2fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7872
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.6363
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.5696
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.6902
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6703
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.7126
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.6965
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.5757
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7756
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.6789
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.5439
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7906
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7405
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7149
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7658
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.7977
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.6857
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.5742
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.5697
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.7354
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8402
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6851
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.794
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.5356
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.7985
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8762
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.5697
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7274
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.7958
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8055
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8124
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.6895
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7741
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8239
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.4813
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8349
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.4636
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6199
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6631
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7877
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.8604
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.7046
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.8593
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.5927
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.6861
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.9011
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8699
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.7078
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8243
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.6545
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8422
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.817
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.592
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8096
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6478
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7362
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.5342
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.6334
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G4_2fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.7001
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.6965
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.5832
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.6789
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7906
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7405
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7229
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.4473
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8402
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6851
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.794
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.5356
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.7985
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8762
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.5697
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7274
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.7958
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8055
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7271
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8239
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8349
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.6959
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.6393
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.8593
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.6861
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.9011
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8699
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.5972
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8178
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.6545
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8422
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.817
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8096
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6478
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7362
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G4_4fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7872
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.6703
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.689
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.6902
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.5395
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6846
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.8036
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.6965
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.7684
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7945
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.7549
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.6247
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.5439
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7906
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.8052
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.4272
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7601
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.8061
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.7977
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.504
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.6857
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7691
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.6736
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.5697
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.8143
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8426
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6851
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8279
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.7618
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.7985
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.9079
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.6219
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.6592
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7274
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8062
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8159
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8124
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.6895
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.8094
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8239
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.4813
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.6241
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8349
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.5031
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.65
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6452
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.7808
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7877
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.8604
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.6795
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.7046
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.8593
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.5046
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.517
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.5836
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.6065
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.5927
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.779
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.9011
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8699
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.7292
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.871
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.8034
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8817
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8558
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.6342
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8851
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.6285
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.6543
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6478
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7715
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.5342
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.4988
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.6334
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G4_4fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7872
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.6663
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.689
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.6902
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6846
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.7387
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.6965
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.7684
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7945
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.7549
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.6247
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7906
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.8052
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7306
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7381
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.8061
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.7977
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.6857
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7691
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.6736
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.7738
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8426
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6851
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8175
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.5612
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.7985
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.9079
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.5697
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.6592
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7274
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8062
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8159
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8124
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.8094
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8239
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.6241
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8349
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.5031
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.65
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6452
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6993
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7877
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.8294
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.7046
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.8593
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.5927
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.7083
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.9011
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8699
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.7292
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.871
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.8034
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8817
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8558
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.592
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8851
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6478
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7715
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.6334
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G5_2fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.5714
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.5049
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.5668
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.508
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.5582
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7491
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.7005
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7304
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7406
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7656
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.6321
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.818
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.4805
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.7959
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6182
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8083
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7277
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.79
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8183
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8138
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8017
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.5276
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.4356
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6063
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6687
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.789
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.553
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.6241
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6308
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.762
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.8495
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8633
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.4834
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.7705
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6361
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G5_2fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.5049
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.6097
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.508
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.5582
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.7512
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.6463
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7304
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7278
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7604
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.5867
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.818
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.7959
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.6182
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8072
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7277
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.7519
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8183
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8138
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.5276
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.7912
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6063
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.6687
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.789
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.553
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.6665
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.8495
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8633
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8354
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.7705
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.6361
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G5_4fps_2hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.7204
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.7429
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.6617
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.7267
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.5668
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.7611
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.729
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7491
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.8499
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7304
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7648
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7866
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7499
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7345
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.818
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7424
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.6431
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.6402
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8211
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.7043
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8083
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.6765
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7277
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8274
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8199
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8497
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8017
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.7093
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7387
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8494
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.5722
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.613
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6629
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.7754
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.789
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.6968
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.4726
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.7136
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.5381
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.7068
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6308
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.7621
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.8495
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8659
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.6898
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.6845
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.6308
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8843
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.7608
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7802
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.5848
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.6939
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  },
+  "G5_4fps_3hits": {
+   "Burglary001_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Burglary007_x264.mp4": [
+    "negative",
+    0.7204
+   ],
+   "Burglary012_x264.mp4": [
+    "negative",
+    0.7429
+   ],
+   "Burglary019_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary026_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary031_x264.mp4": [
+    "negative",
+    0.7267
+   ],
+   "Burglary040_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary045_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary050_x264.mp4": [
+    "negative",
+    0.7611
+   ],
+   "Burglary055_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary060_x264.mp4": [
+    "negative",
+    0.729
+   ],
+   "Burglary066_x264.mp4": [
+    "negative",
+    0.8099
+   ],
+   "Burglary071_x264.mp4": [
+    "negative",
+    0.7491
+   ],
+   "Burglary077_x264.mp4": [
+    "negative",
+    0.8499
+   ],
+   "Burglary083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary088_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary094_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Burglary099_x264.mp4": [
+    "negative",
+    0.7304
+   ],
+   "Normal_Videos_006_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_025_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_041_x264.mp4": [
+    "negative",
+    0.7648
+   ],
+   "Normal_Videos_051_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_063_x264.mp4": [
+    "negative",
+    0.7866
+   ],
+   "Normal_Videos_129_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_182_x264.mp4": [
+    "negative",
+    0.7943
+   ],
+   "Normal_Videos_210_x264.mp4": [
+    "negative",
+    0.7499
+   ],
+   "Normal_Videos_246_x264.mp4": [
+    "negative",
+    0.7286
+   ],
+   "Normal_Videos_289_x264.mp4": [
+    "negative",
+    0.818
+   ],
+   "Normal_Videos_345_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_401_x264.mp4": [
+    "negative",
+    0.7205
+   ],
+   "Normal_Videos_452_x264.mp4": [
+    "negative",
+    0.7424
+   ],
+   "Normal_Videos_597_x264.mp4": [
+    "negative",
+    0.4963
+   ],
+   "Normal_Videos_634_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_696_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_710_x264.mp4": [
+    "negative",
+    0.6402
+   ],
+   "Normal_Videos_745_x264.mp4": [
+    "negative",
+    0.8211
+   ],
+   "Normal_Videos_781_x264.mp4": [
+    "negative",
+    0.7043
+   ],
+   "Normal_Videos_801_x264.mp4": [
+    "negative",
+    0.8072
+   ],
+   "Normal_Videos_866_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_870_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_874_x264.mp4": [
+    "negative",
+    0.7277
+   ],
+   "Normal_Videos_878_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_881_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_885_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_889_x264.mp4": [
+    "negative",
+    0.6884
+   ],
+   "Normal_Videos_893_x264.mp4": [
+    "negative",
+    0.8274
+   ],
+   "Normal_Videos_896_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_900_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_904_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_908_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_911_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_915_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_926_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Normal_Videos_930_x264.mp4": [
+    "negative",
+    0.7023
+   ],
+   "Normal_Videos_933_x264.mp4": [
+    "negative",
+    0.8199
+   ],
+   "Normal_Videos_937_x264.mp4": [
+    "negative",
+    0.8497
+   ],
+   "Normal_Videos_941_x264.mp4": [
+    "negative",
+    0.8017
+   ],
+   "Shooting001_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting003_x264.mp4": [
+    "positive",
+    0.7387
+   ],
+   "Shooting005_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting006_x264.mp4": [
+    "positive",
+    0.8009
+   ],
+   "Shooting009_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting012_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting014_x264.mp4": [
+    "positive",
+    0.8256
+   ],
+   "Shooting017_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting020_x264.mp4": [
+    "positive",
+    0.4801
+   ],
+   "Shooting023_x264.mp4": [
+    "positive",
+    0.5555
+   ],
+   "Shooting025_x264.mp4": [
+    "positive",
+    0.6629
+   ],
+   "Shooting027_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting029_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting030_x264.mp4": [
+    "positive",
+    0.7754
+   ],
+   "Shooting031_x264.mp4": [
+    "positive",
+    0.7888
+   ],
+   "Shooting036_x264.mp4": [
+    "positive",
+    0.789
+   ],
+   "Shooting038_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting039_x264.mp4": [
+    "positive",
+    0.4726
+   ],
+   "Shooting040_x264.mp4": [
+    "positive",
+    0.6617
+   ],
+   "Shooting041_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting042_x264.mp4": [
+    "positive",
+    0.6753
+   ],
+   "Shooting044_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting050_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting051_x264.mp4": [
+    "positive",
+    0.5381
+   ],
+   "Shooting052_x264.mp4": [
+    "positive",
+    0.0
+   ],
+   "Shooting053_x264.mp4": [
+    "positive",
+    0.6383
+   ],
+   "Shooting054_x264.mp4": [
+    "positive",
+    0.6308
+   ],
+   "Shoplifting003_x264.mp4": [
+    "negative",
+    0.6665
+   ],
+   "Shoplifting009_x264.mp4": [
+    "negative",
+    0.8495
+   ],
+   "Shoplifting014_x264.mp4": [
+    "negative",
+    0.8659
+   ],
+   "Shoplifting024_x264.mp4": [
+    "negative",
+    0.6898
+   ],
+   "Shoplifting030_x264.mp4": [
+    "negative",
+    0.8449
+   ],
+   "Shoplifting038_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Shoplifting042_x264.mp4": [
+    "negative",
+    0.8271
+   ],
+   "Shoplifting047_x264.mp4": [
+    "negative",
+    0.8195
+   ],
+   "Shoplifting051_x264.mp4": [
+    "negative",
+    0.6308
+   ],
+   "Shoplifting054_x264.mp4": [
+    "negative",
+    0.7923
+   ],
+   "Stealing002_x264.mp4": [
+    "negative",
+    0.8843
+   ],
+   "Stealing009_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing015_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing022_x264.mp4": [
+    "negative",
+    0.7608
+   ],
+   "Stealing028_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing037_x264.mp4": [
+    "negative",
+    0.7762
+   ],
+   "Stealing047_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing053_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing061_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing069_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing075_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing083_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing091_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing097_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing104_x264.mp4": [
+    "negative",
+    0.0
+   ],
+   "Stealing110_x264.mp4": [
+    "negative",
+    0.0
+   ]
+  }
+ }
+}

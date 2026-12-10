@@ -1,0 +1,84 @@
+{
+ "video_id": "Assault041_x264.mp4",
+ "evidence_id": "604b9037-4fdf-4ee3-aca2-5b9c30559021",
+ "recording_id": "79ba9a1d-4cd9-4f29-8f66-9ae903493da3",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "d23bda39-dfe0-4e47-9a14-d042247e98d6"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796330151.074729,
+ "ingest_s": 0.181,
+ "wall_s": 84.276,
+ "jobs": [
+  {
+   "id": "d23bda39-dfe0-4e47-9a14-d042247e98d6",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330151.258448,
+   "started_at": 1796330153.090143,
+   "finished_at": 1796330194.662422
+  },
+  {
+   "id": "a8cd95f5-05dd-4ae6-aca4-cb23803becee",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330151.263715,
+   "started_at": 1796330151.266876,
+   "finished_at": 1796330190.088473
+  },
+  {
+   "id": "1054fc22-5b69-459e-8d7c-4646ab67f2be",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330190.070776,
+   "started_at": 1796330191.594797,
+   "finished_at": 1796330192.335801
+  },
+  {
+   "id": "c4b1b913-b8a1-4a2f-8401-40de4f8dc1db",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330194.64722,
+   "started_at": 1796330196.51618,
+   "finished_at": 1796330206.688017
+  },
+  {
+   "id": "aaaa619d-e5c1-4c73-ba49-30accd367373",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330194.657437,
+   "started_at": 1796330196.122915,
+   "finished_at": 1796330196.641378
+  },
+  {
+   "id": "a58d41ac-e152-4f60-a364-15e5785af4be",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330206.66787,
+   "started_at": 1796330207.357537,
+   "finished_at": 1796330234.383891
+  }
+ ],
+ "finished_at": "2026-12-03T20:37:15.356573+00:00"
+}

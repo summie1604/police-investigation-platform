@@ -1,0 +1,84 @@
+{
+ "video_id": "Normal_Videos_247_x264.mp4",
+ "evidence_id": "a076b018-2a3f-4ca9-ae78-522cdc201b34",
+ "recording_id": "70461786-4024-466c-9e2a-5d35b2396f97",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "55030ce3-1053-4d11-8968-d7117853f327"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796844984.434399,
+ "ingest_s": 0.236,
+ "wall_s": 101.476,
+ "jobs": [
+  {
+   "id": "55030ce3-1053-4d11-8968-d7117853f327",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796844984.675047,
+   "started_at": 1796844985.10214,
+   "finished_at": 1796845045.588452
+  },
+  {
+   "id": "94b99370-8649-4ab4-b88d-428487b09313",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796844984.681894,
+   "started_at": 1796844985.101485,
+   "finished_at": 1796845039.039453
+  },
+  {
+   "id": "dc5f63bf-c883-44b4-9074-9a5ea5a60c1f",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796845039.028554,
+   "started_at": 1796845040.31513,
+   "finished_at": 1796845041.698689
+  },
+  {
+   "id": "96da96f7-438b-46d5-ba2f-b51a6e2667f0",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796845045.575797,
+   "started_at": 1796845046.766494,
+   "finished_at": 1796845066.156601
+  },
+  {
+   "id": "980ae513-8e82-4ed7-bb33-2c5844b668d7",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796845045.584226,
+   "started_at": 1796845047.5594,
+   "finished_at": 1796845048.811611
+  },
+  {
+   "id": "d415f9c7-a594-4ed4-98c7-d0323acd1401",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796845066.147448,
+   "started_at": 1796845067.05435,
+   "finished_at": 1796845084.446971
+  }
+ ],
+ "finished_at": "2026-12-09T19:38:05.916015+00:00"
+}

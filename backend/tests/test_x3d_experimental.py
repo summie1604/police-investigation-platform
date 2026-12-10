@@ -163,3 +163,15 @@ def test_runs_automatically_after_analysis(alice, admin):
     runs = alice.get(f"/api/recordings/{ev['recording']['id']}/experimental/x3d/runs").json()
     assert len(runs) == 1 and runs[0]["status"] == "queued"
     alice.post(f"/api/experimental/x3d/runs/{runs[0]['id']}/cancel")
+
+
+def test_x3d_device_setting_is_passed_to_the_subprocess(monkeypatch):
+    """docs/25 §3.5: the X3D-M subprocess device is configurable (default auto = unchanged behaviour)."""
+    from pathlib import Path
+
+    from app.config import get_settings
+    from app.services import experimental_x3d
+    cmd = experimental_x3d._command(Path("/tmp/x.mp4"))
+    assert cmd[-2:] == ["--device", "auto"]
+    monkeypatch.setattr(get_settings(), "x3d_device", "cpu")
+    assert experimental_x3d._command(Path("/tmp/x.mp4"))[-2:] == ["--device", "cpu"]

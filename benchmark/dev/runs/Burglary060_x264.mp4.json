@@ -1,0 +1,74 @@
+{
+ "video_id": "Burglary060_x264.mp4",
+ "evidence_id": "325b30e0-2cdd-4cc5-84cd-d1b2eeeeeff4",
+ "recording_id": "3b274702-94bb-4b85-8e90-595a8eb6526a",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "b232950b-26f1-4f36-8c88-1e02e4d46f3a"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796333753.0873659,
+ "ingest_s": 0.361,
+ "wall_s": 16.554,
+ "jobs": [
+  {
+   "id": "b232950b-26f1-4f36-8c88-1e02e4d46f3a",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333753.458517,
+   "started_at": 1796333754.387624,
+   "finished_at": 1796333757.507443
+  },
+  {
+   "id": "ddfbefe7-3c2b-416c-992f-89714b6fb36e",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333753.47215,
+   "started_at": 1796333755.395025,
+   "finished_at": 1796333765.95167
+  },
+  {
+   "id": "d61c229c-1ecf-4428-bd32-86aa192f5355",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333757.460829,
+   "started_at": 1796333759.455574,
+   "finished_at": 1796333760.072481
+  },
+  {
+   "id": "2c8d96ab-c152-4233-8c0d-cee934d0a2e2",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333757.491292,
+   "started_at": 1796333757.839421,
+   "finished_at": 1796333757.885547
+  },
+  {
+   "id": "cda559da-48ef-4eaa-8082-4a6ff235506d",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333765.937124,
+   "started_at": 1796333767.764996,
+   "finished_at": 1796333768.329186
+  }
+ ],
+ "finished_at": "2026-12-03T21:36:09.647342+00:00"
+}

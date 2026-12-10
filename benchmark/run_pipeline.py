@@ -42,13 +42,14 @@ USERNAME = "bench.runner"
 
 def _guard():
     url = os.environ.get("PIP_DATABASE_URL", "")
-    if not url.endswith("/pip_bench"):
-        sys.exit("refusing: PIP_DATABASE_URL must point at the isolated pip_bench database")
-    if ".benchdata" not in os.environ.get("PIP_EVIDENCE_ROOT", ""):
-        sys.exit("refusing: PIP_EVIDENCE_ROOT must be the .benchdata evidence root")
+    dbs = {"/pip_bench": ".benchdata", "/pip_devset": ".devsetdata", "/pip_cpubench": ".cpubenchdata"}
+    if not url.endswith(tuple(dbs)):
+        sys.exit("refusing: PIP_DATABASE_URL must point at an isolated benchmark database (" + ", ".join(dbs) + ")")
+    if next(v for k, v in dbs.items() if url.endswith(k)) not in os.environ.get("PIP_EVIDENCE_ROOT", ""):
+        sys.exit("refusing: PIP_EVIDENCE_ROOT does not match the benchmark database")
 
 
-def setup(db) -> tuple[User, Case]:
+def setup(db, case_number: str = CASE_NUMBER) -> tuple[User, Case]:
     user = db.execute(select(User).where(User.username == USERNAME)).scalar_one_or_none()
     if not user:
         pw = os.urandom(18).hex() + "Aa1!"
@@ -56,12 +57,12 @@ def setup(db) -> tuple[User, Case]:
                     must_change_password=False)
         db.add(user)
         db.flush()
-        cred = HERE.parent / ".benchdata" / "BENCH_CREDENTIALS.md"
+        cred = Path(os.environ["PIP_EVIDENCE_ROOT"]).parent / "BENCH_CREDENTIALS.md"
         cred.write_text(f"# Benchmark database only (pip_bench), local\n\n| {USERNAME} | {pw} | investigator |\n")
         cred.chmod(0o600)
-    case = db.execute(select(Case).where(Case.case_number == CASE_NUMBER)).scalar_one_or_none()
+    case = db.execute(select(Case).where(Case.case_number == case_number)).scalar_one_or_none()
     if not case:
-        case = Case(case_number=CASE_NUMBER, title="Benchmark: UCF-Crime test clips (research use only)",
+        case = Case(case_number=case_number, title="Benchmark: UCF-Crime test clips (research use only)",
                     description="Isolated benchmark database. Not real case evidence.", created_by=user.id)
         db.add(case)
         db.flush()
@@ -151,18 +152,22 @@ def main():
     ap.add_argument("--videos", default=os.path.expanduser("~/Downloads/police-model-research/data/ucf"))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--timeout", type=float, default=3 * 3600)
+    ap.add_argument("--out", default=str(HERE / "results" / "runs"), help="run-record folder (keep the locked baseline untouched)")
+    ap.add_argument("--case", default=CASE_NUMBER)
     a = ap.parse_args()
     _guard()
-    pids = dict(line.split() for line in open(HERE / "logs" / "worker_pids.txt") if line.strip())
+    pfx = next((p for k, p in (("/pip_devset", "devset_"), ("/pip_cpubench", "cpubench_"))
+                if os.environ["PIP_DATABASE_URL"].endswith(k)), "")
+    pids = dict(line.split() for line in open(HERE / "logs" / f"{pfx}worker_pids.txt") if line.strip())
     pids = {k: int(v) for k, v in pids.items()}
     for k, p in pids.items():
         if not psutil.pid_exists(p):
             sys.exit(f"benchmark worker {k} (pid {p}) is not running")
     rows = list(csv.DictReader(open(a.manifest)))
-    out_dir = HERE / "results" / "runs"
+    out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     with session_scope() as db:
-        user, case = setup(db)
+        user, case = setup(db, a.case)
         uid, cid = user.id, case.id
     for row in rows:
         vid = row["video_id"]

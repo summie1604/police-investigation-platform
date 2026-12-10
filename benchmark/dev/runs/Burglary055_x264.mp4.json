@@ -1,0 +1,84 @@
+{
+ "video_id": "Burglary055_x264.mp4",
+ "evidence_id": "a93d5712-8a76-42e5-af6b-584dbd2e974b",
+ "recording_id": "9160237e-0829-446a-bb99-711e36d003e3",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "c9d63d87-a772-4445-8999-0db556608e63"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796333720.503998,
+ "ingest_s": 0.201,
+ "wall_s": 32.555,
+ "jobs": [
+  {
+   "id": "911a812f-b24a-40a0-91df-e8a1f2dd7863",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333719.816826,
+   "started_at": 1796333720.130834,
+   "finished_at": 1796333720.481774
+  },
+  {
+   "id": "c9d63d87-a772-4445-8999-0db556608e63",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333720.712196,
+   "started_at": 1796333722.097157,
+   "finished_at": 1796333748.330057
+  },
+  {
+   "id": "c16877a9-229e-43b3-bfeb-b33d44ade149",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333720.72181,
+   "started_at": 1796333721.861848,
+   "finished_at": 1796333749.295364
+  },
+  {
+   "id": "d306bb56-223d-4ec3-99d2-db583dc3ba8a",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333748.300571,
+   "started_at": 1796333749.675804,
+   "finished_at": 1796333751.352072
+  },
+  {
+   "id": "f1ac6c7d-3268-4cee-b7dc-0d0335109be6",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333748.318017,
+   "started_at": 1796333749.668747,
+   "finished_at": 1796333749.715494
+  },
+  {
+   "id": "7a6fdf54-ccae-4e82-9fbb-54f7206de1ed",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796333749.282288,
+   "started_at": 1796333750.773804,
+   "finished_at": 1796333751.593289
+  }
+ ],
+ "finished_at": "2026-12-03T21:35:53.082179+00:00"
+}

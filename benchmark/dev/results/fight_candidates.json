@@ -1,0 +1,2258 @@
+{
+ "n_positive": 31,
+ "n_negative": 84,
+ "threshold": 0.7,
+ "decision_rule": "lowest FPR with recall >= baseline recall; ties -> fewest parts",
+ "chosen": "F6_persist2_or_contact10",
+ "results": {
+  "F0_baseline": {
+   "rule": {
+    "version": 1,
+    "rule": "none"
+   },
+   "tp": 28,
+   "fn": 3,
+   "fp": 29,
+   "tn": 55,
+   "recall": 0.9032,
+   "recall_ci": [
+    0.751,
+    0.9665
+   ],
+   "fpr": 0.3452,
+   "fpr_ci": [
+    0.2523,
+    0.4517
+   ],
+   "precision": 0.4912,
+   "incidents_kept": 89
+  },
+  "F1_persist2": {
+   "rule": {
+    "rule": "persist",
+    "min_windows": 2
+   },
+   "tp": 27,
+   "fn": 4,
+   "fp": 22,
+   "tn": 62,
+   "recall": 0.871,
+   "recall_ci": [
+    0.7115,
+    0.9487
+   ],
+   "fpr": 0.2619,
+   "fpr_ci": [
+    0.1798,
+    0.3649
+   ],
+   "precision": 0.551,
+   "incidents_kept": 66
+  },
+  "F1_persist3": {
+   "rule": {
+    "rule": "persist",
+    "min_windows": 3
+   },
+   "tp": 26,
+   "fn": 5,
+   "fp": 18,
+   "tn": 66,
+   "recall": 0.8387,
+   "recall_ci": [
+    0.6737,
+    0.9291
+   ],
+   "fpr": 0.2143,
+   "fpr_ci": [
+    0.1401,
+    0.3135
+   ],
+   "precision": 0.5909,
+   "incidents_kept": 55
+  },
+  "F2_people25": {
+   "rule": {
+    "rule": "people",
+    "min_two_people": 0.25
+   },
+   "tp": 21,
+   "fn": 10,
+   "fp": 6,
+   "tn": 78,
+   "recall": 0.6774,
+   "recall_ci": [
+    0.5014,
+    0.8143
+   ],
+   "fpr": 0.0714,
+   "fpr_ci": [
+    0.0331,
+    0.1472
+   ],
+   "precision": 0.7778,
+   "incidents_kept": 41
+  },
+  "F2_people50": {
+   "rule": {
+    "rule": "people",
+    "min_two_people": 0.5
+   },
+   "tp": 16,
+   "fn": 15,
+   "fp": 4,
+   "tn": 80,
+   "recall": 0.5161,
+   "recall_ci": [
+    0.3484,
+    0.6803
+   ],
+   "fpr": 0.0476,
+   "fpr_ci": [
+    0.0187,
+    0.1161
+   ],
+   "precision": 0.8,
+   "incidents_kept": 33
+  },
+  "F3_contact10": {
+   "rule": {
+    "rule": "contact",
+    "contact_d": 0.5,
+    "min_contact": 0.1
+   },
+   "tp": 23,
+   "fn": 8,
+   "fp": 6,
+   "tn": 78,
+   "recall": 0.7419,
+   "recall_ci": [
+    0.5675,
+    0.863
+   ],
+   "fpr": 0.0714,
+   "fpr_ci": [
+    0.0331,
+    0.1472
+   ],
+   "precision": 0.7931,
+   "incidents_kept": 44
+  },
+  "F3_contact25": {
+   "rule": {
+    "rule": "contact",
+    "contact_d": 0.5,
+    "min_contact": 0.25
+   },
+   "tp": 20,
+   "fn": 11,
+   "fp": 4,
+   "tn": 80,
+   "recall": 0.6452,
+   "recall_ci": [
+    0.4695,
+    0.7888
+   ],
+   "fpr": 0.0476,
+   "fpr_ci": [
+    0.0187,
+    0.1161
+   ],
+   "precision": 0.8333,
+   "incidents_kept": 37
+  },
+  "F4_smooth3": {
+   "rule": {
+    "rule": "smooth",
+    "smooth_k": 3,
+    "smooth_min": 0.7
+   },
+   "tp": 26,
+   "fn": 5,
+   "fp": 19,
+   "tn": 65,
+   "recall": 0.8387,
+   "recall_ci": [
+    0.6737,
+    0.9291
+   ],
+   "fpr": 0.2262,
+   "fpr_ci": [
+    0.1499,
+    0.3265
+   ],
+   "precision": 0.5778,
+   "incidents_kept": 58
+  },
+  "F6_persist2_or_people25": {
+   "rule": {
+    "rule": "any",
+    "parts": [
+     "F1_persist2",
+     "F2_people25"
+    ]
+   },
+   "tp": 28,
+   "fn": 3,
+   "fp": 23,
+   "tn": 61,
+   "recall": 0.9032,
+   "recall_ci": [
+    0.751,
+    0.9665
+   ],
+   "fpr": 0.2738,
+   "fpr_ci": [
+    0.1899,
+    0.3775
+   ],
+   "precision": 0.549,
+   "incidents_kept": 75
+  },
+  "F6_persist2_and_people25": {
+   "rule": {
+    "rule": "all",
+    "parts": [
+     "F1_persist2",
+     "F2_people25"
+    ]
+   },
+   "tp": 20,
+   "fn": 11,
+   "fp": 5,
+   "tn": 79,
+   "recall": 0.6452,
+   "recall_ci": [
+    0.4695,
+    0.7888
+   ],
+   "fpr": 0.0595,
+   "fpr_ci": [
+    0.0257,
+    0.1319
+   ],
+   "precision": 0.8,
+   "incidents_kept": 32
+  },
+  "F6_persist2_or_contact10": {
+   "rule": {
+    "rule": "any",
+    "parts": [
+     "F1_persist2",
+     "F3_contact10"
+    ]
+   },
+   "tp": 28,
+   "fn": 3,
+   "fp": 23,
+   "tn": 61,
+   "recall": 0.9032,
+   "recall_ci": [
+    0.751,
+    0.9665
+   ],
+   "fpr": 0.2738,
+   "fpr_ci": [
+    0.1899,
+    0.3775
+   ],
+   "precision": 0.549,
+   "incidents_kept": 75
+  }
+ },
+ "per_clip": [
+  {
+   "video_id": "Assault001_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 2.0,
+     "end": 72.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 36,
+      "windows_over": 21,
+      "smoothed_max": 1.0,
+      "sampled_frames": 248,
+      "max_people": 3,
+      "two_people_share": 0.411,
+      "contact_share": 0.222
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault004_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 20.0,
+     "end": 90.0,
+     "peak": 0.999995,
+     "f": {
+      "windows": 36,
+      "windows_over": 21,
+      "smoothed_max": 0.9996,
+      "sampled_frames": 94,
+      "max_people": 4,
+      "two_people_share": 0.191,
+      "contact_share": 0.191
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault008_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 14.0,
+     "end": 46.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 17,
+      "windows_over": 11,
+      "smoothed_max": 1.0,
+      "sampled_frames": 158,
+      "max_people": 8,
+      "two_people_share": 0.937,
+      "contact_share": 0.911
+     }
+    },
+    {
+     "start": 70.0,
+     "end": 96.0,
+     "peak": 0.999889,
+     "f": {
+      "windows": 14,
+      "windows_over": 4,
+      "smoothed_max": 0.8841,
+      "sampled_frames": 131,
+      "max_people": 8,
+      "two_people_share": 1.0,
+      "contact_share": 0.992
+     }
+    },
+    {
+     "start": 132.0,
+     "end": 250.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 59,
+      "windows_over": 54,
+      "smoothed_max": 1.0,
+      "sampled_frames": 587,
+      "max_people": 9,
+      "two_people_share": 0.934,
+      "contact_share": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault013_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 0.0,
+     "end": 78.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 38,
+      "windows_over": 22,
+      "smoothed_max": 1.0,
+      "sampled_frames": 322,
+      "max_people": 4,
+      "two_people_share": 0.553,
+      "contact_share": 0.326
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault016_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 16.0,
+     "end": 50.0,
+     "peak": 0.999999,
+     "f": {
+      "windows": 18,
+      "windows_over": 9,
+      "smoothed_max": 1.0,
+      "sampled_frames": 64,
+      "max_people": 2,
+      "two_people_share": 0.109,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 112.0,
+     "end": 124.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 7,
+      "windows_over": 4,
+      "smoothed_max": 0.6678,
+      "sampled_frames": 13,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault019_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 28.0,
+     "end": 74.0,
+     "peak": 0.999998,
+     "f": {
+      "windows": 24,
+      "windows_over": 11,
+      "smoothed_max": 0.9984,
+      "sampled_frames": 191,
+      "max_people": 3,
+      "two_people_share": 0.393,
+      "contact_share": 0.346
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault023_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": []
+  },
+  {
+   "video_id": "Assault026_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 8.0,
+     "end": 28.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 10,
+      "windows_over": 8,
+      "smoothed_max": 0.999,
+      "sampled_frames": 90,
+      "max_people": 4,
+      "two_people_share": 0.622,
+      "contact_share": 0.622
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault029_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 0.0,
+     "end": 20.0,
+     "peak": 0.999998,
+     "f": {
+      "windows": 9,
+      "windows_over": 9,
+      "smoothed_max": 1.0,
+      "sampled_frames": 75,
+      "max_people": 2,
+      "two_people_share": 0.427,
+      "contact_share": 0.36
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault032_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 4.0,
+     "end": 18.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 7,
+      "windows_over": 5,
+      "smoothed_max": 1.0,
+      "sampled_frames": 52,
+      "max_people": 2,
+      "two_people_share": 0.481,
+      "contact_share": 0.481
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault035_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 4.0,
+     "end": 16.0,
+     "peak": 0.999866,
+     "f": {
+      "windows": 7,
+      "windows_over": 3,
+      "smoothed_max": 0.8218,
+      "sampled_frames": 61,
+      "max_people": 4,
+      "two_people_share": 0.984,
+      "contact_share": 0.574
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault038_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": []
+  },
+  {
+   "video_id": "Assault041_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 102.0,
+     "end": 112.0,
+     "peak": 0.999413,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.8874,
+      "sampled_frames": 47,
+      "max_people": 2,
+      "two_people_share": 0.191,
+      "contact_share": 0.191
+     }
+    },
+    {
+     "start": 154.0,
+     "end": 164.0,
+     "peak": 0.999991,
+     "f": {
+      "windows": 6,
+      "windows_over": 3,
+      "smoothed_max": 0.8946,
+      "sampled_frames": 36,
+      "max_people": 2,
+      "two_people_share": 0.111,
+      "contact_share": 0.111
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault045_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": []
+  },
+  {
+   "video_id": "Assault048_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 6.0,
+     "end": 22.0,
+     "peak": 0.928013,
+     "f": {
+      "windows": 9,
+      "windows_over": 2,
+      "smoothed_max": 0.3641,
+      "sampled_frames": 81,
+      "max_people": 8,
+      "two_people_share": 0.988,
+      "contact_share": 0.901
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Assault051_x264.mp4",
+   "category": "Assault",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 0.0,
+     "end": 20.0,
+     "peak": 0.999999,
+     "f": {
+      "windows": 9,
+      "windows_over": 9,
+      "smoothed_max": 0.9689,
+      "sampled_frames": 53,
+      "max_people": 3,
+      "two_people_share": 0.623,
+      "contact_share": 0.509
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary001_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 26.0,
+     "end": 114.0,
+     "peak": 0.999997,
+     "f": {
+      "windows": 45,
+      "windows_over": 24,
+      "smoothed_max": 0.9997,
+      "sampled_frames": 141,
+      "max_people": 2,
+      "two_people_share": 0.007,
+      "contact_share": 0.007
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary007_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 14.0,
+     "end": 36.0,
+     "peak": 0.945977,
+     "f": {
+      "windows": 11,
+      "windows_over": 5,
+      "smoothed_max": 0.9101,
+      "sampled_frames": 63,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary012_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 22.0,
+     "end": 56.0,
+     "peak": 0.999999,
+     "f": {
+      "windows": 17,
+      "windows_over": 11,
+      "smoothed_max": 1.0,
+      "sampled_frames": 103,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary019_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 38.0,
+     "end": 42.0,
+     "peak": 0.837843,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3375,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary026_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 0.0,
+     "end": 12.0,
+     "peak": 0.997859,
+     "f": {
+      "windows": 6,
+      "windows_over": 5,
+      "smoothed_max": 0.9963,
+      "sampled_frames": 23,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 40.0,
+     "end": 48.0,
+     "peak": 0.999972,
+     "f": {
+      "windows": 5,
+      "windows_over": 3,
+      "smoothed_max": 0.945,
+      "sampled_frames": 17,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary031_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Burglary040_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Burglary045_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Burglary050_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 34.0,
+     "end": 38.0,
+     "peak": 0.815569,
+     "f": {
+      "windows": 2,
+      "windows_over": 1,
+      "smoothed_max": 0.8156,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary055_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 24.0,
+     "end": 44.0,
+     "peak": 0.964883,
+     "f": {
+      "windows": 11,
+      "windows_over": 3,
+      "smoothed_max": 0.753,
+      "sampled_frames": 50,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 64.0,
+     "end": 76.0,
+     "peak": 0.999943,
+     "f": {
+      "windows": 7,
+      "windows_over": 4,
+      "smoothed_max": 0.9797,
+      "sampled_frames": 16,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary060_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 8.0,
+     "end": 18.0,
+     "peak": 0.998141,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.9614,
+      "sampled_frames": 8,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary066_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 24.0,
+     "end": 58.0,
+     "peak": 0.982415,
+     "f": {
+      "windows": 18,
+      "windows_over": 7,
+      "smoothed_max": 0.9464,
+      "sampled_frames": 164,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary071_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Burglary077_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 10.0,
+     "end": 58.0,
+     "peak": 0.999979,
+     "f": {
+      "windows": 25,
+      "windows_over": 12,
+      "smoothed_max": 0.9903,
+      "sampled_frames": 195,
+      "max_people": 4,
+      "two_people_share": 0.349,
+      "contact_share": 0.246
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary083_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Burglary088_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 116.0,
+     "end": 120.0,
+     "peak": 0.928945,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3548,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 146.0,
+     "end": 150.0,
+     "peak": 0.987786,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.533,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary094_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 26.0,
+     "end": 32.0,
+     "peak": 0.780942,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.5195,
+      "sampled_frames": 14,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Burglary099_x264.mp4",
+   "category": "Burglary",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 12.0,
+     "end": 22.0,
+     "peak": 0.999673,
+     "f": {
+      "windows": 6,
+      "windows_over": 3,
+      "smoothed_max": 0.8451,
+      "sampled_frames": 3,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting002_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 8.0,
+     "end": 24.0,
+     "peak": 0.999864,
+     "f": {
+      "windows": 9,
+      "windows_over": 6,
+      "smoothed_max": 0.9997,
+      "sampled_frames": 3,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 72.0,
+     "end": 82.0,
+     "peak": 0.999991,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.9946,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting006_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 8.0,
+     "end": 26.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 10,
+      "windows_over": 8,
+      "smoothed_max": 1.0,
+      "sampled_frames": 91,
+      "max_people": 6,
+      "two_people_share": 0.956,
+      "contact_share": 0.912
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting009_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 62.0,
+     "end": 66.0,
+     "peak": 0.778048,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2733,
+      "sampled_frames": 21,
+      "max_people": 2,
+      "two_people_share": 0.381,
+      "contact_share": 0.381
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting012_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 2.0,
+     "end": 12.0,
+     "peak": 0.999956,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.9844,
+      "sampled_frames": 19,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting015_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 78.0,
+     "end": 84.0,
+     "peak": 0.991573,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.6894,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 248.0,
+     "end": 260.0,
+     "peak": 0.999902,
+     "f": {
+      "windows": 7,
+      "windows_over": 5,
+      "smoothed_max": 0.9274,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 302.0,
+     "end": 306.0,
+     "peak": 0.934694,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.534,
+      "sampled_frames": 2,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting019_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 20.0,
+     "end": 92.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 37,
+      "windows_over": 31,
+      "smoothed_max": 1.0,
+      "sampled_frames": 327,
+      "max_people": 7,
+      "two_people_share": 0.743,
+      "contact_share": 0.581
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting022_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 18.0,
+     "end": 24.0,
+     "peak": 0.978009,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.8719,
+      "sampled_frames": 31,
+      "max_people": 8,
+      "two_people_share": 1.0,
+      "contact_share": 1.0
+     }
+    },
+    {
+     "start": 46.0,
+     "end": 50.0,
+     "peak": 0.871842,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.4106,
+      "sampled_frames": 21,
+      "max_people": 6,
+      "two_people_share": 0.952,
+      "contact_share": 0.952
+     }
+    },
+    {
+     "start": 94.0,
+     "end": 114.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 11,
+      "windows_over": 9,
+      "smoothed_max": 1.0,
+      "sampled_frames": 101,
+      "max_people": 8,
+      "two_people_share": 1.0,
+      "contact_share": 0.97
+     }
+    },
+    {
+     "start": 136.0,
+     "end": 144.0,
+     "peak": 0.999503,
+     "f": {
+      "windows": 4,
+      "windows_over": 3,
+      "smoothed_max": 0.9876,
+      "sampled_frames": 41,
+      "max_people": 9,
+      "two_people_share": 0.927,
+      "contact_share": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting025_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 20.0,
+     "end": 26.0,
+     "peak": 0.998465,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.8265,
+      "sampled_frames": 31,
+      "max_people": 6,
+      "two_people_share": 1.0,
+      "contact_share": 0.677
+     }
+    },
+    {
+     "start": 76.0,
+     "end": 80.0,
+     "peak": 0.993535,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.334,
+      "sampled_frames": 21,
+      "max_people": 12,
+      "two_people_share": 1.0,
+      "contact_share": 1.0
+     }
+    },
+    {
+     "start": 140.0,
+     "end": 158.0,
+     "peak": 0.997985,
+     "f": {
+      "windows": 9,
+      "windows_over": 8,
+      "smoothed_max": 0.9892,
+      "sampled_frames": 91,
+      "max_people": 13,
+      "two_people_share": 0.967,
+      "contact_share": 0.868
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting028_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 12.0,
+     "end": 78.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 34,
+      "windows_over": 27,
+      "smoothed_max": 1.0,
+      "sampled_frames": 272,
+      "max_people": 4,
+      "two_people_share": 0.57,
+      "contact_share": 0.533
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting031_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 64.0,
+     "end": 68.0,
+     "peak": 0.999994,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3382,
+      "sampled_frames": 18,
+      "max_people": 2,
+      "two_people_share": 0.722,
+      "contact_share": 0.722
+     }
+    },
+    {
+     "start": 92.0,
+     "end": 104.0,
+     "peak": 0.998553,
+     "f": {
+      "windows": 7,
+      "windows_over": 3,
+      "smoothed_max": 0.8064,
+      "sampled_frames": 60,
+      "max_people": 5,
+      "two_people_share": 0.967,
+      "contact_share": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting035_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 2.0,
+     "end": 20.0,
+     "peak": 0.998825,
+     "f": {
+      "windows": 10,
+      "windows_over": 5,
+      "smoothed_max": 0.9819,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting038_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 6.0,
+     "end": 26.0,
+     "peak": 1.0,
+     "f": {
+      "windows": 10,
+      "windows_over": 9,
+      "smoothed_max": 1.0,
+      "sampled_frames": 97,
+      "max_people": 9,
+      "two_people_share": 0.876,
+      "contact_share": 0.835
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting041_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 568.0,
+     "end": 572.0,
+     "peak": 0.977062,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3944,
+      "sampled_frames": 21,
+      "max_people": 6,
+      "two_people_share": 1.0,
+      "contact_share": 1.0
+     }
+    },
+    {
+     "start": 630.0,
+     "end": 652.0,
+     "peak": 0.999999,
+     "f": {
+      "windows": 12,
+      "windows_over": 7,
+      "smoothed_max": 0.9974,
+      "sampled_frames": 50,
+      "max_people": 2,
+      "two_people_share": 0.3,
+      "contact_share": 0.24
+     }
+    },
+    {
+     "start": 916.0,
+     "end": 920.0,
+     "peak": 0.946526,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3162,
+      "sampled_frames": 21,
+      "max_people": 3,
+      "two_people_share": 0.762,
+      "contact_share": 0.762
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting045_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 16.0,
+     "end": 82.0,
+     "peak": 0.99989,
+     "f": {
+      "windows": 34,
+      "windows_over": 20,
+      "smoothed_max": 0.997,
+      "sampled_frames": 331,
+      "max_people": 12,
+      "two_people_share": 0.988,
+      "contact_share": 0.985
+     }
+    },
+    {
+     "start": 102.0,
+     "end": 144.0,
+     "peak": 0.999887,
+     "f": {
+      "windows": 22,
+      "windows_over": 12,
+      "smoothed_max": 0.9929,
+      "sampled_frames": 210,
+      "max_people": 8,
+      "two_people_share": 0.986,
+      "contact_share": 0.91
+     }
+    },
+    {
+     "start": 168.0,
+     "end": 184.0,
+     "peak": 0.999907,
+     "f": {
+      "windows": 9,
+      "windows_over": 7,
+      "smoothed_max": 0.9867,
+      "sampled_frames": 81,
+      "max_people": 9,
+      "two_people_share": 0.938,
+      "contact_share": 0.864
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Fighting049_x264.mp4",
+   "category": "Fighting",
+   "role": "positive",
+   "incidents": [
+    {
+     "start": 4.0,
+     "end": 34.0,
+     "peak": 0.999999,
+     "f": {
+      "windows": 16,
+      "windows_over": 10,
+      "smoothed_max": 1.0,
+      "sampled_frames": 150,
+      "max_people": 4,
+      "two_people_share": 0.873,
+      "contact_share": 0.82
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Normal_Videos_006_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_015_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_025_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_041_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_051_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_063_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_129_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_182_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_210_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_246_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_289_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_345_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_401_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_452_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_597_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_634_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_696_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_710_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_745_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_781_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_801_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_866_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_870_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_874_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_878_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_881_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_885_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_889_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_893_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_896_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_900_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_904_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_908_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_911_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_915_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_926_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_930_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_933_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_937_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Normal_Videos_941_x264.mp4",
+   "category": "Normal",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting003_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 120.0,
+     "end": 124.0,
+     "peak": 0.938666,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3181,
+      "sampled_frames": 5,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 142.0,
+     "end": 146.0,
+     "peak": 0.773437,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2777,
+      "sampled_frames": 17,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Shoplifting009_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting014_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 44.0,
+     "end": 48.0,
+     "peak": 0.817684,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.29,
+      "sampled_frames": 21,
+      "max_people": 3,
+      "two_people_share": 0.619,
+      "contact_share": 0.571
+     }
+    },
+    {
+     "start": 2176.0,
+     "end": 2180.0,
+     "peak": 0.827568,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2924,
+      "sampled_frames": 20,
+      "max_people": 2,
+      "two_people_share": 0.95,
+      "contact_share": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Shoplifting024_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting030_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting038_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 80.0,
+     "end": 92.0,
+     "peak": 0.999988,
+     "f": {
+      "windows": 7,
+      "windows_over": 3,
+      "smoothed_max": 0.7549,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Shoplifting042_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting047_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 2.0,
+     "end": 8.0,
+     "peak": 0.998535,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.8907,
+      "sampled_frames": 26,
+      "max_people": 2,
+      "two_people_share": 0.538,
+      "contact_share": 0.538
+     }
+    },
+    {
+     "start": 36.0,
+     "end": 40.0,
+     "peak": 0.792266,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3445,
+      "sampled_frames": 21,
+      "max_people": 4,
+      "two_people_share": 1.0,
+      "contact_share": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Shoplifting051_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Shoplifting054_x264.mp4",
+   "category": "Shoplifting",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Stealing002_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 36.0,
+     "end": 74.0,
+     "peak": 0.999967,
+     "f": {
+      "windows": 20,
+      "windows_over": 9,
+      "smoothed_max": 0.9963,
+      "sampled_frames": 54,
+      "max_people": 2,
+      "two_people_share": 0.333,
+      "contact_share": 0.333
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing009_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Stealing015_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 28.0,
+     "end": 32.0,
+     "peak": 0.861117,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2968,
+      "sampled_frames": 16,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 50.0,
+     "end": 58.0,
+     "peak": 0.999876,
+     "f": {
+      "windows": 4,
+      "windows_over": 3,
+      "smoothed_max": 0.9841,
+      "sampled_frames": 41,
+      "max_people": 2,
+      "two_people_share": 0.512,
+      "contact_share": 0.317
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing022_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Stealing028_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Stealing037_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 20.0,
+     "end": 24.0,
+     "peak": 0.992265,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.4979,
+      "sampled_frames": 2,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 56.0,
+     "end": 62.0,
+     "peak": 0.998785,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.7314,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 130.0,
+     "end": 144.0,
+     "peak": 0.999163,
+     "f": {
+      "windows": 8,
+      "windows_over": 3,
+      "smoothed_max": 0.7183,
+      "sampled_frames": 52,
+      "max_people": 2,
+      "two_people_share": 0.192,
+      "contact_share": 0.192
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing047_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 16.0,
+     "end": 26.0,
+     "peak": 0.99779,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.9795,
+      "sampled_frames": 38,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing053_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 14.0,
+     "end": 18.0,
+     "peak": 0.766406,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2915,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing061_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 26.0,
+     "end": 36.0,
+     "peak": 0.997622,
+     "f": {
+      "windows": 6,
+      "windows_over": 4,
+      "smoothed_max": 0.9098,
+      "sampled_frames": 21,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 66.0,
+     "end": 72.0,
+     "peak": 0.999539,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.6466,
+      "sampled_frames": 9,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing069_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 14.0,
+     "end": 20.0,
+     "peak": 0.966194,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.6553,
+      "sampled_frames": 10,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing075_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 36.0,
+     "end": 40.0,
+     "peak": 0.983323,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.5059,
+      "sampled_frames": 6,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 72.0,
+     "end": 164.0,
+     "peak": 0.999969,
+     "f": {
+      "windows": 47,
+      "windows_over": 15,
+      "smoothed_max": 0.9933,
+      "sampled_frames": 131,
+      "max_people": 2,
+      "two_people_share": 0.076,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing083_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 38.0,
+     "end": 46.0,
+     "peak": 0.999619,
+     "f": {
+      "windows": 5,
+      "windows_over": 3,
+      "smoothed_max": 0.9825,
+      "sampled_frames": 11,
+      "max_people": 2,
+      "two_people_share": 0.545,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 66.0,
+     "end": 70.0,
+     "peak": 0.978851,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.3265,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 120.0,
+     "end": 142.0,
+     "peak": 0.99997,
+     "f": {
+      "windows": 12,
+      "windows_over": 6,
+      "smoothed_max": 0.9989,
+      "sampled_frames": 12,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing091_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": []
+  },
+  {
+   "video_id": "Stealing097_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 4.0,
+     "end": 20.0,
+     "peak": 0.987726,
+     "f": {
+      "windows": 9,
+      "windows_over": 3,
+      "smoothed_max": 0.5839,
+      "sampled_frames": 4,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing104_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 6.0,
+     "end": 10.0,
+     "peak": 0.775837,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.2845,
+      "sampled_frames": 12,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 64.0,
+     "end": 70.0,
+     "peak": 0.989569,
+     "f": {
+      "windows": 4,
+      "windows_over": 2,
+      "smoothed_max": 0.5702,
+      "sampled_frames": 30,
+      "max_people": 1,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    },
+    {
+     "start": 98.0,
+     "end": 104.0,
+     "peak": 0.99398,
+     "f": {
+      "windows": 3,
+      "windows_over": 2,
+      "smoothed_max": 0.603,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "video_id": "Stealing110_x264.mp4",
+   "category": "Stealing",
+   "role": "negative",
+   "incidents": [
+    {
+     "start": 12.0,
+     "end": 16.0,
+     "peak": 0.882823,
+     "f": {
+      "windows": 3,
+      "windows_over": 1,
+      "smoothed_max": 0.4508,
+      "sampled_frames": 0,
+      "max_people": 0,
+      "two_people_share": 0.0,
+      "contact_share": 0.0
+     }
+    }
+   ]
+  }
+ ]
+}

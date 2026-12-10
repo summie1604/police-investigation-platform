@@ -15,6 +15,9 @@ export interface Incident {
   positive_windows: number; indication: { level: "strong" | "possible" | "low"; label: string; score: number };
   windows: { start: number; end: number; score: number; flagged: boolean }[];
   state: IncidentState; review: Label | null; history: Label[];
+  // docs/25 phase 1: measured corroboration; rule "none" = original behaviour (every incident listed)
+  corroboration?: { rule: string; passed: boolean; observations: string[];
+    measures: { windows: number; windows_over: number; max_people: number; two_people_share: number; contact_share: number } };
 }
 
 export interface FightOverview {

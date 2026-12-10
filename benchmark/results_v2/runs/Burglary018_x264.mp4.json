@@ -1,0 +1,84 @@
+{
+ "video_id": "Burglary018_x264.mp4",
+ "evidence_id": "264f9e16-fd74-41fc-9a91-535856f320c4",
+ "recording_id": "e6a3da0a-673e-4a11-abce-32bc96c7a214",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "7fb3a52a-c8c9-43f8-b7aa-d0f49507b9cd"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796843895.551739,
+ "ingest_s": 0.219,
+ "wall_s": 26.797,
+ "jobs": [
+  {
+   "id": "7fb3a52a-c8c9-43f8-b7aa-d0f49507b9cd",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843895.779713,
+   "started_at": 1796843896.562894,
+   "finished_at": 1796843901.466274
+  },
+  {
+   "id": "282e3b53-f88c-4b8a-981e-ef439c1196af",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843895.787311,
+   "started_at": 1796843895.958145,
+   "finished_at": 1796843906.97523
+  },
+  {
+   "id": "56dd8281-c96c-4aa9-a590-437998376f72",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843901.447404,
+   "started_at": 1796843902.464894,
+   "finished_at": 1796843906.849544
+  },
+  {
+   "id": "704cd92d-9355-4b6c-962c-a99829a4c20d",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843901.459563,
+   "started_at": 1796843903.417274,
+   "finished_at": 1796843903.662066
+  },
+  {
+   "id": "30a9816a-f0fc-44bc-90e1-d89c1159bfdb",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843906.825409,
+   "started_at": 1796843908.052186,
+   "finished_at": 1796843921.993475
+  },
+  {
+   "id": "fde55bab-7818-4814-8423-f7a440b50766",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796843906.964277,
+   "started_at": 1796843907.451434,
+   "finished_at": 1796843907.636911
+  }
+ ],
+ "finished_at": "2026-12-09T19:18:42.354041+00:00"
+}

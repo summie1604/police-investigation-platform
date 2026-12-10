@@ -1,0 +1,278 @@
+{
+ "fight": [
+  {
+   "cond": "lighting",
+   "value": "bright",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 1,
+   "fp": 0,
+   "fpr": 0.0
+  },
+  {
+   "cond": "lighting",
+   "value": "dark",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 7,
+   "fp": 2,
+   "fpr": 0.2857
+  },
+  {
+   "cond": "lighting",
+   "value": "normal",
+   "pos": 6,
+   "tp": 6,
+   "recall": 1.0,
+   "neg": 61,
+   "fp": 12,
+   "fpr": 0.1967
+  },
+  {
+   "cond": "greyscale",
+   "value": "no",
+   "pos": 6,
+   "tp": 6,
+   "recall": 1.0,
+   "neg": 60,
+   "fp": 10,
+   "fpr": 0.1667
+  },
+  {
+   "cond": "greyscale",
+   "value": "yes",
+   "pos": 2,
+   "tp": 2,
+   "recall": 1.0,
+   "neg": 9,
+   "fp": 4,
+   "fpr": 0.4444
+  },
+  {
+   "cond": "event_length",
+   "value": "long",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 5,
+   "fp": 4,
+   "fpr": 0.8
+  },
+  {
+   "cond": "event_length",
+   "value": "medium",
+   "pos": 6,
+   "tp": 6,
+   "recall": 1.0,
+   "neg": 12,
+   "fp": 6,
+   "fpr": 0.5
+  },
+  {
+   "cond": "event_length",
+   "value": "short",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 22,
+   "fp": 3,
+   "fpr": 0.1364
+  },
+  {
+   "cond": "resolution",
+   "value": "320x240",
+   "pos": 8,
+   "tp": 8,
+   "recall": 1.0,
+   "neg": 69,
+   "fp": 14,
+   "fpr": 0.2029
+  }
+ ],
+ "firearm": [
+  {
+   "cond": "lighting",
+   "value": "bright",
+   "pos": 1,
+   "tp": 0,
+   "recall": 0.0,
+   "neg": 1,
+   "fp": 0,
+   "fpr": 0.0
+  },
+  {
+   "cond": "lighting",
+   "value": "dark",
+   "pos": 5,
+   "tp": 0,
+   "recall": 0.0,
+   "neg": 7,
+   "fp": 1,
+   "fpr": 0.1429
+  },
+  {
+   "cond": "lighting",
+   "value": "normal",
+   "pos": 17,
+   "tp": 2,
+   "recall": 0.1176,
+   "neg": 61,
+   "fp": 11,
+   "fpr": 0.1803
+  },
+  {
+   "cond": "greyscale",
+   "value": "no",
+   "pos": 15,
+   "tp": 2,
+   "recall": 0.1333,
+   "neg": 60,
+   "fp": 12,
+   "fpr": 0.2
+  },
+  {
+   "cond": "greyscale",
+   "value": "yes",
+   "pos": 8,
+   "tp": 0,
+   "recall": 0.0,
+   "neg": 9,
+   "fp": 0,
+   "fpr": 0.0
+  },
+  {
+   "cond": "event_length",
+   "value": "long",
+   "pos": 0,
+   "tp": 0,
+   "recall": null,
+   "neg": 5,
+   "fp": 1,
+   "fpr": 0.2
+  },
+  {
+   "cond": "event_length",
+   "value": "medium",
+   "pos": 8,
+   "tp": 2,
+   "recall": 0.25,
+   "neg": 12,
+   "fp": 4,
+   "fpr": 0.3333
+  },
+  {
+   "cond": "event_length",
+   "value": "short",
+   "pos": 15,
+   "tp": 0,
+   "recall": 0.0,
+   "neg": 22,
+   "fp": 3,
+   "fpr": 0.1364
+  },
+  {
+   "cond": "resolution",
+   "value": "320x240",
+   "pos": 23,
+   "tp": 2,
+   "recall": 0.087,
+   "neg": 69,
+   "fp": 12,
+   "fpr": 0.1739
+  }
+ ],
+ "item": [
+  {
+   "cond": "lighting",
+   "value": "bright",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 0,
+   "fp": 0,
+   "fpr": null
+  },
+  {
+   "cond": "lighting",
+   "value": "dark",
+   "pos": 0,
+   "tp": 0,
+   "recall": null,
+   "neg": 3,
+   "fp": 0,
+   "fpr": 0.0
+  },
+  {
+   "cond": "lighting",
+   "value": "normal",
+   "pos": 25,
+   "tp": 19,
+   "recall": 0.76,
+   "neg": 27,
+   "fp": 9,
+   "fpr": 0.3333
+  },
+  {
+   "cond": "greyscale",
+   "value": "no",
+   "pos": 25,
+   "tp": 19,
+   "recall": 0.76,
+   "neg": 26,
+   "fp": 8,
+   "fpr": 0.3077
+  },
+  {
+   "cond": "greyscale",
+   "value": "yes",
+   "pos": 1,
+   "tp": 1,
+   "recall": 1.0,
+   "neg": 4,
+   "fp": 1,
+   "fpr": 0.25
+  },
+  {
+   "cond": "event_length",
+   "value": "long",
+   "pos": 2,
+   "tp": 2,
+   "recall": 1.0,
+   "neg": 0,
+   "fp": 0,
+   "fpr": null
+  },
+  {
+   "cond": "event_length",
+   "value": "medium",
+   "pos": 6,
+   "tp": 6,
+   "recall": 1.0,
+   "neg": 0,
+   "fp": 0,
+   "fpr": null
+  },
+  {
+   "cond": "event_length",
+   "value": "short",
+   "pos": 18,
+   "tp": 12,
+   "recall": 0.6667,
+   "neg": 0,
+   "fp": 0,
+   "fpr": null
+  },
+  {
+   "cond": "resolution",
+   "value": "320x240",
+   "pos": 26,
+   "tp": 20,
+   "recall": 0.7692,
+   "neg": 30,
+   "fp": 9,
+   "fpr": 0.3
+  }
+ ]
+}

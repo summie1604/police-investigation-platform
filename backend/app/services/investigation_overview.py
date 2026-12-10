@@ -91,7 +91,11 @@ def _x3d_row(db: Session, rec: Recording, ana: str) -> tuple[dict, list[dict]]:
     act = x3d.active_run(db, rec.id)
     last = db.execute(select(X3dRun).where(X3dRun.recording_id == rec.id).order_by(X3dRun.created_at.desc())
                       .limit(1)).scalars().first()
-    incs = fight.incidents(db, run) if run else []
+    all_incs = fight.incidents(db, run) if run else []
+    # docs/25 phase 1: with a corroboration rule chosen, incidents that fail it are not listed here (an investigator's
+    # decision always keeps an incident listed); they stay in the Fight tab with the measurements that decided it.
+    incs = [i for i in all_incs if i["corroboration"]["passed"] or i["review"]]
+    not_corroborated = len(all_incs) - len(incs)
     common = dict(method="X3D-M video model: centre crop of each frame, 4 s windows", tab="fight",
                   threshold=x3d.CONFIG["review_threshold"], model=x3d.MODEL_NAME)
     if act:
@@ -103,7 +107,11 @@ def _x3d_row(db: Session, rec: Recording, ana: str) -> tuple[dict, list[dict]]:
         st = "found" if incs else "none"
         fd = (f"{len(incs)} potential fight incident{'s' if len(incs) != 1 else ''} (score "
               f"{x3d.CONFIG['review_threshold']} or more)" if incs else
-              f"No stretch scored {x3d.CONFIG['review_threshold']} or more. This covers fights only.")
+              f"No stretch scored {x3d.CONFIG['review_threshold']} or more. This covers fights only." if not all_incs else
+              "No corroborated fight incident.")
+        if not_corroborated:
+            fd += (f" {not_corroborated} brief or single-person burst{'s' if not_corroborated != 1 else ''} not listed "
+                   "(see the Fight tab).")
     elif not s["enabled"]:
         st, fd = "not_enabled", "Fight detection is switched off."
     elif not av["available"]:
@@ -116,7 +124,13 @@ def _x3d_row(db: Session, rec: Recording, ana: str) -> tuple[dict, list[dict]]:
             items.append({"source": "fight", "source_label": "Fight detection (X3D-M)", "kind": "fight",
                           "id": i["key"], "number": i["number"], "start": i["start"], "end": i["end"],
                           "title": i["indication"]["label"], "score": i["peak"], "score_label": "peak X3D-M score",
-                          "state": i["state"], "tracks": [], "tab": "fight", "experimental": False})
+                          "state": i["state"], "tracks": [], "tab": "fight", "experimental": False,
+                          "_model": {"name": run.model_name, "version": run.model_version, "config_hash": run.config_hash,
+                                     "weights_sha256": run.weights_sha256, "threshold": x3d.CONFIG["review_threshold"]},
+                          "_observations": [
+                              {"type": "model_prediction", "text": f"{i['positive_windows']} of {len(i['windows'])} four-second "
+                               f"windows scored {x3d.CONFIG['review_threshold']} or more; highest {i['peak']:.2f}",
+                               "value": i["peak"]}] + [{"type": "measured", "text": t} for t in i["corroboration"]["observations"]]})
     return _row("fight", "Fight detection", status=st, finding=fd, count=len(incs) if run else None, **common), items
 
 
@@ -161,7 +175,14 @@ def _detector_rows(db: Session, rec: Recording, ana: str) -> tuple[list[dict], l
                               "state": d["state"],
                               "tracks": [t.get("track_number") for t in (d["track_ids"] or []) if isinstance(t, dict)],
                               "frame_t": (d["frame_times"] or [None])[len(d["frame_times"] or [None]) // 2],
-                              "tab": "experimental", "experimental": True})
+                              "tab": "experimental", "experimental": True,
+                              "_model": {"name": (ov["run"] or {}).get("model_name") or m.MODEL_NAME,
+                                         "version": (ov["run"] or {}).get("model_version"),
+                                         "config_hash": (ov["run"] or {}).get("config_hash"),
+                                         "threshold": ov["display_threshold"]},
+                              "_observations": [{"type": "measured" if c.get("evidence_status") == "measured" else "not_measured",
+                                                 "text": c.get("text"), "met": c.get("met")}
+                                                for c in (d["cues"] or []) if isinstance(c, dict)]})
     return rows, items
 
 
@@ -228,7 +249,11 @@ def overview(db: Session, rec: Recording) -> dict:
                               "start": e.media_start, "end": e.media_end, "title": EVENT_LABELS.get(et, et),
                               "score": e.confidence, "score_label": "rule confidence" if e.confidence is not None else None,
                               "state": e.review_status, "tracks": e.track_numbers or [], "tab": "other",
-                              "experimental": False, "description": e.description})
+                              "experimental": False, "description": e.description,
+                              "_model": {"name": f"rule: {et}", "version": e.detection_method, "config_hash": None,
+                                         "threshold": None},
+                              "_observations": [{"type": "measured", "text": f"{k.replace('_', ' ')}: {v}"}
+                                                for k, v in (e.measurements or {}).items() if not isinstance(v, (dict, list))]})
 
     # ---- fight detection and the experimental detectors
     frow, fitems = _x3d_row(db, rec, ana)
@@ -267,6 +292,7 @@ def overview(db: Session, rec: Recording) -> dict:
     else:
         status = "completed"
     confirmed = sum(1 for i in items if i["state"] in ("confirmed", "confirmed_fight"))
+    attach_trail(db, rec, items)
     return {
         "recording_id": str(rec.id), "evidence_id": str(rec.evidence_id), "duration_s": rec.duration_s,
         "status": status, "analysis": {"status": ana, "message": ana_msg, "job_id": str(job.id) if job else None,
@@ -288,6 +314,42 @@ def overview(db: Session, rec: Recording) -> dict:
         "verification": vinfo,
         "summary": summary(rows, items, moments, status, confirmed, vinfo),
     }
+
+
+REVIEW_WORDS = {"potential": "Not reviewed", "pending": "Not reviewed", "under_review": "Under review",
+                "confirmed": "Confirmed by an investigator", "confirmed_fight": "Confirmed by an investigator",
+                "rejected": "Rejected by an investigator", "uncertain": "Reviewed: uncertain",
+                "insufficient_footage": "Reviewed: insufficient footage"}
+
+
+def attach_trail(db: Session, rec: Recording, items: list[dict]) -> None:
+    """docs/25 phase 4: every listed result carries its evidence trail - the original video (with its SHA-256), the
+    camera, the time, the tracked people, the model and configuration, the confidence, the supporting observations
+    (each tagged measured / model prediction) and the review state. Display only: nothing is inferred or changed."""
+    ev = rec.evidence
+    video = {"evidence_id": str(ev.id), "evidence_number": ev.evidence_number, "original_filename": ev.original_filename,
+             "sha256": ev.sha256, "recording_id": str(rec.id)}
+    camera = {"id": str(rec.camera_id) if rec.camera_id else None, "label": rec.camera_label}
+    people = db.execute(select(Track.track_number, Track.first_media_t, Track.last_media_t)
+                        .where(Track.recording_id == rec.id, Track.class_name == "person")).all()
+    for i in items:
+        model = i.pop("_model", None)
+        obs = i.pop("_observations", [])
+        if i["tracks"]:
+            ppl, basis = list(i["tracks"]), "tracked person in this detection"
+        elif i["start"] is not None and i["end"] is not None:
+            ppl = sorted(n for n, a, b in people if a <= i["end"] and b >= i["start"])
+            basis = "people tracked in view during this time (not identified as participants)"
+        else:
+            ppl, basis = [], None
+        i["trail"] = {
+            "video": video, "camera": camera, "start": i["start"], "end": i["end"],
+            "people": ppl, "people_basis": basis if ppl else None,
+            "model": model, "confidence": {"value": i.get("score"), "scale": i.get("score_label")},
+            "observations": obs,
+            "review": {"state": i["state"], "label": REVIEW_WORDS.get(i["state"], i["state"])},
+            "classification": "indication for review, not a finding of fact",
+        }
 
 
 def correlate(items: list[dict], gap: float = 3.0) -> list[dict]:

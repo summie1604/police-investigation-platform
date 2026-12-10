@@ -197,7 +197,7 @@ def funnel(task: str, clips: list[dict]) -> dict:
     return {"counts": dict(stages), "rows": rows}
 
 
-def perf(clips: list[dict]) -> dict:
+def perf(clips: list[dict], runs_dir: Path | None = None) -> dict:
     per_clip = []
     for c in clips:
         r, d = c["run"], c["out"]["duration_s"] or 0
@@ -208,7 +208,7 @@ def perf(clips: list[dict]) -> dict:
                 jobs[j["job_type"]] += j["finished_at"] - j["started_at"]
                 lat[j["job_type"]] = max(lat.get(j["job_type"], 0), j["finished_at"] - r["t_upload"])
         res = defaultdict(lambda: {"cpu": [], "rss": []})
-        with open(HERE / "results" / "runs" / f"{c['vid']}.resources.csv") as fh:
+        with open((runs_dir or HERE / "results" / "runs") / f"{c['vid']}.resources.csv") as fh:
             for row in csv.DictReader(fh):
                 res[row["process"]]["cpu"].append(float(row["cpu_percent"]))
                 res[row["process"]]["rss"].append(float(row["rss_mb"]))
@@ -243,13 +243,18 @@ def perf(clips: list[dict]) -> dict:
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", default=str(HERE / "results"),
+                    help="results folder holding runs/ (default: the locked baseline; v2 uses benchmark/results_v2)")
+    RES = Path(ap.parse_args().results)
     from app.db import session_scope
     if not os.environ.get("PIP_DATABASE_URL", "").endswith("/pip_bench"):
         sys.exit("refusing: point PIP_DATABASE_URL at pip_bench")
     ann = {r["video_id"]: r for r in csv.DictReader(open(HERE / "annotations.csv"))}
     clips = []
     with session_scope() as db:
-        for f in sorted((HERE / "results" / "runs").glob("*.json")):
+        for f in sorted((RES / "runs").glob("*.json")):
             run = json.load(open(f))
             vid = run["video_id"]
             if vid not in ann or not run.get("recording_id"):
@@ -296,9 +301,9 @@ def main():
     res["item_measured_but_not_listed"] = mnl
     res["rule_events"] = {c["vid"]: dict(c["out"]["rule_events"]) for c in clips}
     res["rule_event_totals"] = dict(sum((Counter(c["out"]["rule_events"]) for c in clips), Counter()))
-    res["perf"] = perf(clips)
+    res["perf"] = perf(clips, RES / "runs")
     # condition breakdown, pipeline clip level (measured tags from conditions.py)
-    cp = HERE / "results" / "conditions.csv"
+    cp = RES / "conditions.csv"
     if cp.exists():
         cond = {r["video_id"]: r for r in csv.DictReader(open(cp))}
         br = {}
@@ -317,13 +322,13 @@ def main():
                     rows_.append({"cond": key, "value": v, "pos": len(pos), "tp": tp, "recall": rate(tp, len(pos)),
                                   "neg": len(neg), "fp": fp, "fpr": rate(fp, len(neg))})
             br[t] = rows_
-        json.dump(br, open(HERE / "results" / "conditions_breakdown.json", "w"), indent=1)
+        json.dump(br, open(RES / "conditions_breakdown.json", "w"), indent=1)
     res["per_clip_outputs"] = {c["vid"]: {"category": c["ann"]["category"], "duration_s": c["duration_s"],
                                          "gt": gt_intervals(c["ann"]), "persons": c["out"]["persons"],
                                          "model": c["out"]["model"], "pipeline": c["out"]["pipeline"],
                                          "x3d_peak": max((w[2] for w in c["out"]["x3d_windows"]), default=None),
                                          "capabilities": c["out"]["capabilities"]} for c in clips}
-    json.dump(res, open(HERE / "results" / "scores.json", "w"), indent=1, default=str)
+    json.dump(res, open(RES / "scores.json", "w"), indent=1, default=str)
     for t in TASKS:
         m, p = res["tasks"][t]["model"], res["tasks"][t]["pipeline"]
         print(t, "model clip", {k: m["clip_level"][k] for k in ("tp", "fp", "fn", "tn", "precision", "recall", "f1")},

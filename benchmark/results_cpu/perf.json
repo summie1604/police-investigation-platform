@@ -1,0 +1,1603 @@
+{
+ "clips": 23,
+ "footage_hours": 0.791,
+ "processing_hours": 0.57,
+ "overall_realtime_factor": 1.386,
+ "ingest_s": {
+  "median": 0.21,
+  "min": 0.181,
+  "max": 0.3,
+  "n": 23
+ },
+ "fps_analysis": {
+  "median": 83.5,
+  "min": 62.8,
+  "max": 110.5,
+  "n": 23
+ },
+ "fps_x3d": {
+  "median": 117.7,
+  "min": 87.8,
+  "max": 166.7,
+  "n": 23
+ },
+ "fps_firearm": {
+  "median": 167.6,
+  "min": 31.0,
+  "max": 150103.9,
+  "n": 23
+ },
+ "fps_end_to_end": {
+  "median": 51.5,
+  "min": 20.4,
+  "max": 81.6,
+  "n": 23
+ },
+ "cpu_mean_percent": {
+  "median": 352.4,
+  "min": 268.1,
+  "max": 425.7,
+  "n": 23
+ },
+ "cpu_peak_percent": {
+  "median": 632.1,
+  "min": 449.3,
+  "max": 703.3,
+  "n": 23
+ },
+ "rss_peak_mb": {
+  "median": 3569.0,
+  "min": 3040.3,
+  "max": 4494.0,
+  "n": 23
+ },
+ "realtime_factor_total": {
+  "median": 1.716,
+  "min": 0.681,
+  "max": 2.721,
+  "n": 23
+ },
+ "per_clip": [
+  {
+   "video_id": "Abuse028_x264.mp4",
+   "duration_s": 47.07,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.269,
+   "wall_s": 26.094,
+   "stage_s": {
+    "analyse_recording": 15.24,
+    "x3d_analyse": 8.47,
+    "detection_analysis": 0.26,
+    "weapon_analyse": 4.15,
+    "theft_analyse": 0.15
+   },
+   "latency_s": {
+    "analyse_recording": 19.19,
+    "x3d_analyse": 10.42,
+    "detection_analysis": 12.26,
+    "weapon_analyse": 24.2,
+    "theft_analyse": 20.2
+   },
+   "realtime_factor_total": 1.804,
+   "fps_analysis": 92.6,
+   "fps_x3d": 166.7,
+   "fps_firearm": 340.0,
+   "fps_end_to_end": 54.1,
+   "cpu_mean_percent": 279.2,
+   "cpu_peak_percent": 640.1,
+   "rss_peak_mb": 3067.3,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 131.4,
+     "cpu_peak": 294.3,
+     "rss_peak_mb": 839.2
+    },
+    "x3d_analyse": {
+     "cpu_mean": 107.9,
+     "cpu_peak": 480.3,
+     "rss_peak_mb": 1768.6
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.3,
+     "cpu_peak": 92.1,
+     "rss_peak_mb": 152.8
+    },
+    "weapon_analyse": {
+     "cpu_mean": 36.2,
+     "cpu_peak": 301.7,
+     "rss_peak_mb": 894.7
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 55.2,
+     "rss_peak_mb": 142.7
+    },
+    "verify_detection": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 118.1
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 109.2
+    }
+   }
+  },
+  {
+   "video_id": "Abuse030_x264.mp4",
+   "duration_s": 51.47,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.183,
+   "wall_s": 20.36,
+   "stage_s": {
+    "analyse_recording": 16.8,
+    "x3d_analyse": 11.19,
+    "detection_analysis": 0.27,
+    "weapon_analyse": 1.13,
+    "theft_analyse": 0.02
+   },
+   "latency_s": {
+    "analyse_recording": 17.95,
+    "x3d_analyse": 11.61,
+    "detection_analysis": 12.58,
+    "weapon_analyse": 19.36,
+    "theft_analyse": 18.28
+   },
+   "realtime_factor_total": 2.528,
+   "fps_analysis": 91.9,
+   "fps_x3d": 137.9,
+   "fps_firearm": 1364.4,
+   "fps_end_to_end": 75.8,
+   "cpu_mean_percent": 399.7,
+   "cpu_peak_percent": 645.7,
+   "rss_peak_mb": 3922.5,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 193.0,
+     "cpu_peak": 295.1,
+     "rss_peak_mb": 840.4
+    },
+    "x3d_analyse": {
+     "cpu_mean": 185.4,
+     "cpu_peak": 441.4,
+     "rss_peak_mb": 1774.6
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.9,
+     "cpu_peak": 120.3,
+     "rss_peak_mb": 154.2
+    },
+    "weapon_analyse": {
+     "cpu_mean": 17.0,
+     "cpu_peak": 293.8,
+     "rss_peak_mb": 896.2
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 2.0,
+     "rss_peak_mb": 142.7
+    },
+    "verify_detection": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 118.1
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 109.2
+    }
+   }
+  },
+  {
+   "video_id": "Arrest001_x264.mp4",
+   "duration_s": 79.13,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.186,
+   "wall_s": 60.605,
+   "stage_s": {
+    "analyse_recording": 27.79,
+    "x3d_analyse": 16.44,
+    "detection_analysis": 0.36,
+    "weapon_analyse": 28.18,
+    "theft_analyse": 0.22
+   },
+   "latency_s": {
+    "analyse_recording": 29.4,
+    "x3d_analyse": 17.75,
+    "detection_analysis": 18.74,
+    "weapon_analyse": 59.39,
+    "theft_analyse": 30.35
+   },
+   "realtime_factor_total": 1.306,
+   "fps_analysis": 85.4,
+   "fps_x3d": 144.4,
+   "fps_firearm": 84.2,
+   "fps_end_to_end": 39.2,
+   "cpu_mean_percent": 351.3,
+   "cpu_peak_percent": 650.6,
+   "rss_peak_mb": 3921.0,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 101.7,
+     "cpu_peak": 295.3,
+     "rss_peak_mb": 841.5
+    },
+    "x3d_analyse": {
+     "cpu_mean": 94.5,
+     "cpu_peak": 440.9,
+     "rss_peak_mb": 1770.1
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.7,
+     "cpu_peak": 127.4,
+     "rss_peak_mb": 156.2
+    },
+    "weapon_analyse": {
+     "cpu_mean": 152.0,
+     "cpu_peak": 545.9,
+     "rss_peak_mb": 1606.5
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 121.1,
+     "rss_peak_mb": 150.6
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 118.2
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.1,
+     "rss_peak_mb": 109.2
+    }
+   }
+  },
+  {
+   "video_id": "Arrest024_x264.mp4",
+   "duration_s": 120.97,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.219,
+   "wall_s": 56.777,
+   "stage_s": {
+    "analyse_recording": 51.57,
+    "x3d_analyse": 31.01,
+    "detection_analysis": 1.32,
+    "weapon_analyse": 2.44,
+    "theft_analyse": 0.04
+   },
+   "latency_s": {
+    "analyse_recording": 52.57,
+    "x3d_analyse": 32.43,
+    "detection_analysis": 33.99,
+    "weapon_analyse": 55.64,
+    "theft_analyse": 54.39
+   },
+   "realtime_factor_total": 2.131,
+   "fps_analysis": 70.4,
+   "fps_x3d": 117.0,
+   "fps_firearm": 1486.5,
+   "fps_end_to_end": 63.9,
+   "cpu_mean_percent": 352.4,
+   "cpu_peak_percent": 595.1,
+   "rss_peak_mb": 4470.3,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 177.5,
+     "cpu_peak": 291.2,
+     "rss_peak_mb": 850.9
+    },
+    "x3d_analyse": {
+     "cpu_mean": 159.7,
+     "cpu_peak": 397.8,
+     "rss_peak_mb": 1768.4
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.0,
+     "cpu_peak": 141.4,
+     "rss_peak_mb": 156.2
+    },
+    "weapon_analyse": {
+     "cpu_mean": 11.9,
+     "cpu_peak": 277.2,
+     "rss_peak_mb": 1427.5
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 2.9,
+     "rss_peak_mb": 150.4
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 1.0,
+     "rss_peak_mb": 118.2
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 109.2
+    }
+   }
+  },
+  {
+   "video_id": "Assault006_x264.mp4",
+   "duration_s": 269.87,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.261,
+   "wall_s": 350.838,
+   "stage_s": {
+    "analyse_recording": 123.09,
+    "x3d_analyse": 73.65,
+    "detection_analysis": 1.74,
+    "weapon_analyse": 224.35,
+    "theft_analyse": 1.64
+   },
+   "latency_s": {
+    "analyse_recording": 124.92,
+    "x3d_analyse": 75.49,
+    "detection_analysis": 77.92,
+    "weapon_analyse": 350.16,
+    "theft_analyse": 128.37
+   },
+   "realtime_factor_total": 0.769,
+   "fps_analysis": 65.8,
+   "fps_x3d": 109.9,
+   "fps_firearm": 36.1,
+   "fps_end_to_end": 23.1,
+   "cpu_mean_percent": 393.3,
+   "cpu_peak_percent": 600.0,
+   "rss_peak_mb": 3281.3,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 65.4,
+     "cpu_peak": 299.0,
+     "rss_peak_mb": 656.5
+    },
+    "x3d_analyse": {
+     "cpu_mean": 58.8,
+     "cpu_peak": 335.7,
+     "rss_peak_mb": 1747.8
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.7,
+     "cpu_peak": 328.5,
+     "rss_peak_mb": 114.8
+    },
+    "weapon_analyse": {
+     "cpu_mean": 265.4,
+     "cpu_peak": 555.8,
+     "rss_peak_mb": 2072.7
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.7,
+     "cpu_peak": 330.4,
+     "rss_peak_mb": 107.4
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 58.1
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.4,
+     "rss_peak_mb": 67.7
+    }
+   }
+  },
+  {
+   "video_id": "Assault010_x264.mp4",
+   "duration_s": 539.23,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.3,
+   "wall_s": 354.983,
+   "stage_s": {
+    "analyse_recording": 253.7,
+    "x3d_analyse": 150.96,
+    "detection_analysis": 3.89,
+    "weapon_analyse": 96.53,
+    "theft_analyse": 1.9
+   },
+   "latency_s": {
+    "analyse_recording": 255.87,
+    "x3d_analyse": 151.96,
+    "detection_analysis": 156.92,
+    "weapon_analyse": 353.93,
+    "theft_analyse": 257.81
+   },
+   "realtime_factor_total": 1.519,
+   "fps_analysis": 63.8,
+   "fps_x3d": 107.2,
+   "fps_firearm": 167.6,
+   "fps_end_to_end": 45.6,
+   "cpu_mean_percent": 331.5,
+   "cpu_peak_percent": 632.1,
+   "rss_peak_mb": 4218.1,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 127.0,
+     "cpu_peak": 302.1,
+     "rss_peak_mb": 655.6
+    },
+    "x3d_analyse": {
+     "cpu_mean": 115.4,
+     "cpu_peak": 411.4,
+     "rss_peak_mb": 1861.2
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.9,
+     "cpu_peak": 310.9,
+     "rss_peak_mb": 117.8
+    },
+    "weapon_analyse": {
+     "cpu_mean": 83.8,
+     "cpu_peak": 405.7,
+     "rss_peak_mb": 1571.4
+    },
+    "theft_analyse": {
+     "cpu_mean": 2.2,
+     "cpu_peak": 366.2,
+     "rss_peak_mb": 110.3
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.9,
+     "rss_peak_mb": 60.6
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.4,
+     "rss_peak_mb": 67.7
+    }
+   }
+  },
+  {
+   "video_id": "Burglary005_x264.mp4",
+   "duration_s": 257.63,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.224,
+   "wall_s": 166.103,
+   "stage_s": {
+    "analyse_recording": 108.47,
+    "x3d_analyse": 65.52,
+    "detection_analysis": 1.46,
+    "weapon_analyse": 54.08,
+    "theft_analyse": 0.54
+   },
+   "latency_s": {
+    "analyse_recording": 110.03,
+    "x3d_analyse": 65.9,
+    "detection_analysis": 67.41,
+    "weapon_analyse": 165.88,
+    "theft_analyse": 110.92
+   },
+   "realtime_factor_total": 1.551,
+   "fps_analysis": 71.3,
+   "fps_x3d": 118.0,
+   "fps_firearm": 142.9,
+   "fps_end_to_end": 46.5,
+   "cpu_mean_percent": 340.4,
+   "cpu_peak_percent": 663.3,
+   "rss_peak_mb": 3630.4,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 126.1,
+     "cpu_peak": 299.1,
+     "rss_peak_mb": 670.4
+    },
+    "x3d_analyse": {
+     "cpu_mean": 117.7,
+     "cpu_peak": 443.1,
+     "rss_peak_mb": 1776.3
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.6,
+     "cpu_peak": 304.5,
+     "rss_peak_mb": 120.9
+    },
+    "weapon_analyse": {
+     "cpu_mean": 92.4,
+     "cpu_peak": 333.0,
+     "rss_peak_mb": 895.8
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 194.2,
+     "rss_peak_mb": 114.0
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.8
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 67.7
+    }
+   }
+  },
+  {
+   "video_id": "Burglary033_x264.mp4",
+   "duration_s": 41.97,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.187,
+   "wall_s": 24.465,
+   "stage_s": {
+    "analyse_recording": 18.87,
+    "x3d_analyse": 13.39,
+    "detection_analysis": 0.34,
+    "weapon_analyse": 2.53,
+    "theft_analyse": 0.07
+   },
+   "latency_s": {
+    "analyse_recording": 19.17,
+    "x3d_analyse": 13.87,
+    "detection_analysis": 14.52,
+    "weapon_analyse": 22.45,
+    "theft_analyse": 19.46
+   },
+   "realtime_factor_total": 1.716,
+   "fps_analysis": 66.7,
+   "fps_x3d": 94.0,
+   "fps_firearm": 498.4,
+   "fps_end_to_end": 51.5,
+   "cpu_mean_percent": 306.4,
+   "cpu_peak_percent": 449.3,
+   "rss_peak_mb": 3568.9,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 144.0,
+     "cpu_peak": 291.7,
+     "rss_peak_mb": 671.2
+    },
+    "x3d_analyse": {
+     "cpu_mean": 126.4,
+     "cpu_peak": 323.6,
+     "rss_peak_mb": 1712.5
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.7,
+     "cpu_peak": 133.3,
+     "rss_peak_mb": 120.5
+    },
+    "weapon_analyse": {
+     "cpu_mean": 31.3,
+     "cpu_peak": 301.4,
+     "rss_peak_mb": 891.7
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.9,
+     "cpu_peak": 27.7,
+     "rss_peak_mb": 113.6
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.8
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 67.7
+    }
+   }
+  },
+  {
+   "video_id": "Fighting003_x264.mp4",
+   "duration_s": 103.4,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.202,
+   "wall_s": 151.946,
+   "stage_s": {
+    "analyse_recording": 49.43,
+    "x3d_analyse": 31.36,
+    "detection_analysis": 0.77,
+    "weapon_analyse": 99.97,
+    "theft_analyse": 0.86
+   },
+   "latency_s": {
+    "analyse_recording": 50.18,
+    "x3d_analyse": 32.85,
+    "detection_analysis": 35.23,
+    "weapon_analyse": 150.36,
+    "theft_analyse": 52.37
+   },
+   "realtime_factor_total": 0.681,
+   "fps_analysis": 62.8,
+   "fps_x3d": 98.9,
+   "fps_firearm": 31.0,
+   "fps_end_to_end": 20.4,
+   "cpu_mean_percent": 376.6,
+   "cpu_peak_percent": 560.9,
+   "rss_peak_mb": 3569.0,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 58.1,
+     "cpu_peak": 289.9,
+     "rss_peak_mb": 671.3
+    },
+    "x3d_analyse": {
+     "cpu_mean": 50.4,
+     "cpu_peak": 317.0,
+     "rss_peak_mb": 1718.8
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.5,
+     "cpu_peak": 227.8,
+     "rss_peak_mb": 121.1
+    },
+    "weapon_analyse": {
+     "cpu_mean": 264.8,
+     "cpu_peak": 560.9,
+     "rss_peak_mb": 2129.4
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 174.9,
+     "rss_peak_mb": 119.1
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.9,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 2.4,
+     "rss_peak_mb": 68.3
+    }
+   }
+  },
+  {
+   "video_id": "Fighting033_x264.mp4",
+   "duration_s": 36.83,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.21,
+   "wall_s": 50.618,
+   "stage_s": {
+    "analyse_recording": 16.59,
+    "x3d_analyse": 12.59,
+    "detection_analysis": 0.27,
+    "weapon_analyse": 31.41,
+    "theft_analyse": 0.18
+   },
+   "latency_s": {
+    "analyse_recording": 17.78,
+    "x3d_analyse": 14.55,
+    "detection_analysis": 16.65,
+    "weapon_analyse": 49.98,
+    "theft_analyse": 19.66
+   },
+   "realtime_factor_total": 0.728,
+   "fps_analysis": 66.6,
+   "fps_x3d": 87.8,
+   "fps_firearm": 35.2,
+   "fps_end_to_end": 21.8,
+   "cpu_mean_percent": 365.3,
+   "cpu_peak_percent": 583.3,
+   "rss_peak_mb": 4352.8,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 60.9,
+     "cpu_peak": 290.8,
+     "rss_peak_mb": 671.9
+    },
+    "x3d_analyse": {
+     "cpu_mean": 56.4,
+     "cpu_peak": 399.5,
+     "rss_peak_mb": 1715.7
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 83.9,
+     "rss_peak_mb": 120.5
+    },
+    "weapon_analyse": {
+     "cpu_mean": 245.1,
+     "cpu_peak": 483.5,
+     "rss_peak_mb": 1697.2
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.3,
+     "cpu_peak": 86.7,
+     "rss_peak_mb": 118.9
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 68.3
+    }
+   }
+  },
+  {
+   "video_id": "Normal_Videos_003_x264.mp4",
+   "duration_s": 94.07,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.184,
+   "wall_s": 44.704,
+   "stage_s": {
+    "analyse_recording": 41.45,
+    "x3d_analyse": 26.25,
+    "detection_analysis": 0.61,
+    "weapon_analyse": 0.02,
+    "theft_analyse": 0.02
+   },
+   "latency_s": {
+    "analyse_recording": 42.89,
+    "x3d_analyse": 26.48,
+    "detection_analysis": 27.15,
+    "weapon_analyse": 43.75,
+    "theft_analyse": 43.75
+   },
+   "realtime_factor_total": 2.104,
+   "fps_analysis": 68.1,
+   "fps_x3d": 107.5,
+   "fps_firearm": 150103.9,
+   "fps_end_to_end": 63.1,
+   "cpu_mean_percent": 336.5,
+   "cpu_peak_percent": 494.1,
+   "rss_peak_mb": 3545.0,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 173.6,
+     "cpu_peak": 294.8,
+     "rss_peak_mb": 666.8
+    },
+    "x3d_analyse": {
+     "cpu_mean": 159.1,
+     "cpu_peak": 357.7,
+     "rss_peak_mb": 1720.3
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.4,
+     "cpu_peak": 217.2,
+     "rss_peak_mb": 115.5
+    },
+    "weapon_analyse": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 2.0,
+     "rss_peak_mb": 869.7
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 2.1,
+     "rss_peak_mb": 114.8
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 68.2
+    }
+   }
+  },
+  {
+   "video_id": "Normal_Videos_453_x264.mp4",
+   "duration_s": 177.4,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.205,
+   "wall_s": 189.865,
+   "stage_s": {
+    "analyse_recording": 79.47,
+    "x3d_analyse": 47.3,
+    "detection_analysis": 1.04,
+    "weapon_analyse": 104.79,
+    "theft_analyse": 0.6
+   },
+   "latency_s": {
+    "analyse_recording": 81.68,
+    "x3d_analyse": 49.21,
+    "detection_analysis": 52.15,
+    "weapon_analyse": 188.45,
+    "theft_analyse": 82.34
+   },
+   "realtime_factor_total": 0.934,
+   "fps_analysis": 67.0,
+   "fps_x3d": 112.5,
+   "fps_firearm": 50.8,
+   "fps_end_to_end": 28.0,
+   "cpu_mean_percent": 347.0,
+   "cpu_peak_percent": 600.7,
+   "rss_peak_mb": 3527.9,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 78.4,
+     "cpu_peak": 293.4,
+     "rss_peak_mb": 651.6
+    },
+    "x3d_analyse": {
+     "cpu_mean": 69.7,
+     "cpu_peak": 358.2,
+     "rss_peak_mb": 1716.7
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.8,
+     "cpu_peak": 335.1,
+     "rss_peak_mb": 116.7
+    },
+    "weapon_analyse": {
+     "cpu_mean": 195.4,
+     "cpu_peak": 514.6,
+     "rss_peak_mb": 1098.6
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.6,
+     "cpu_peak": 340.1,
+     "rss_peak_mb": 118.9
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.4,
+     "rss_peak_mb": 68.2
+    }
+   }
+  },
+  {
+   "video_id": "Normal_Videos_887_x264.mp4",
+   "duration_s": 254.33,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.263,
+   "wall_s": 93.481,
+   "stage_s": {
+    "analyse_recording": 90.41,
+    "x3d_analyse": 54.7,
+    "detection_analysis": 1.26,
+    "weapon_analyse": 0.83,
+    "theft_analyse": 0.03
+   },
+   "latency_s": {
+    "analyse_recording": 90.89,
+    "x3d_analyse": 56.93,
+    "detection_analysis": 58.97,
+    "weapon_analyse": 91.93,
+    "theft_analyse": 91.93
+   },
+   "realtime_factor_total": 2.721,
+   "fps_analysis": 84.4,
+   "fps_x3d": 139.5,
+   "fps_firearm": 9139.4,
+   "fps_end_to_end": 81.6,
+   "cpu_mean_percent": 422.2,
+   "cpu_peak_percent": 615.3,
+   "rss_peak_mb": 3648.8,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 208.7,
+     "cpu_peak": 301.3,
+     "rss_peak_mb": 653.6
+    },
+    "x3d_analyse": {
+     "cpu_mean": 205.3,
+     "cpu_peak": 426.8,
+     "rss_peak_mb": 1779.3
+    },
+    "detection_analysis": {
+     "cpu_mean": 4.6,
+     "cpu_peak": 331.6,
+     "rss_peak_mb": 116.7
+    },
+    "weapon_analyse": {
+     "cpu_mean": 3.4,
+     "cpu_peak": 338.2,
+     "rss_peak_mb": 1050.4
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 2.1,
+     "rss_peak_mb": 118.7
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.4,
+     "rss_peak_mb": 68.2
+    }
+   }
+  },
+  {
+   "video_id": "Robbery048_x264.mp4",
+   "duration_s": 46.97,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.222,
+   "wall_s": 34.475,
+   "stage_s": {
+    "analyse_recording": 18.24,
+    "x3d_analyse": 11.21,
+    "detection_analysis": 0.45,
+    "weapon_analyse": 13.85,
+    "theft_analyse": 0.18
+   },
+   "latency_s": {
+    "analyse_recording": 19.67,
+    "x3d_analyse": 12.87,
+    "detection_analysis": 14.21,
+    "weapon_analyse": 34.44,
+    "theft_analyse": 20.78
+   },
+   "realtime_factor_total": 1.362,
+   "fps_analysis": 77.3,
+   "fps_x3d": 125.7,
+   "fps_firearm": 101.8,
+   "fps_end_to_end": 40.9,
+   "cpu_mean_percent": 342.1,
+   "cpu_peak_percent": 600.7,
+   "rss_peak_mb": 3040.3,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 112.4,
+     "cpu_peak": 295.2,
+     "rss_peak_mb": 654.4
+    },
+    "x3d_analyse": {
+     "cpu_mean": 106.6,
+     "cpu_peak": 416.7,
+     "rss_peak_mb": 1720.1
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.9,
+     "cpu_peak": 92.2,
+     "rss_peak_mb": 118.0
+    },
+    "weapon_analyse": {
+     "cpu_mean": 119.4,
+     "cpu_peak": 389.2,
+     "rss_peak_mb": 914.9
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.7,
+     "cpu_peak": 83.3,
+     "rss_peak_mb": 119.2
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 68.3
+    }
+   }
+  },
+  {
+   "video_id": "Robbery102_x264.mp4",
+   "duration_s": 60.9,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.218,
+   "wall_s": 32.573,
+   "stage_s": {
+    "analyse_recording": 23.11,
+    "x3d_analyse": 16.14,
+    "detection_analysis": 0.31,
+    "weapon_analyse": 4.87,
+    "theft_analyse": 0.13
+   },
+   "latency_s": {
+    "analyse_recording": 24.41,
+    "x3d_analyse": 16.69,
+    "detection_analysis": 18.28,
+    "weapon_analyse": 31.02,
+    "theft_analyse": 24.69
+   },
+   "realtime_factor_total": 1.87,
+   "fps_analysis": 79.0,
+   "fps_x3d": 113.2,
+   "fps_firearm": 375.4,
+   "fps_end_to_end": 56.1,
+   "cpu_mean_percent": 331.3,
+   "cpu_peak_percent": 560.6,
+   "rss_peak_mb": 3540.2,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 143.8,
+     "cpu_peak": 286.4,
+     "rss_peak_mb": 654.2
+    },
+    "x3d_analyse": {
+     "cpu_mean": 137.4,
+     "cpu_peak": 385.7,
+     "rss_peak_mb": 1714.7
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.4,
+     "cpu_peak": 105.5,
+     "rss_peak_mb": 118.0
+    },
+    "weapon_analyse": {
+     "cpu_mean": 46.1,
+     "cpu_peak": 310.2,
+     "rss_peak_mb": 914.3
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.3,
+     "cpu_peak": 37.4,
+     "rss_peak_mb": 119.0
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.8,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 2.2,
+     "rss_peak_mb": 68.4
+    }
+   }
+  },
+  {
+   "video_id": "Shooting002_x264.mp4",
+   "duration_s": 40.2,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.224,
+   "wall_s": 48.554,
+   "stage_s": {
+    "analyse_recording": 14.45,
+    "x3d_analyse": 10.36,
+    "detection_analysis": 0.2,
+    "weapon_analyse": 30.24,
+    "theft_analyse": 0.17
+   },
+   "latency_s": {
+    "analyse_recording": 16.34,
+    "x3d_analyse": 12.58,
+    "detection_analysis": 14.08,
+    "weapon_analyse": 46.79,
+    "theft_analyse": 18.43
+   },
+   "realtime_factor_total": 0.828,
+   "fps_analysis": 83.5,
+   "fps_x3d": 116.4,
+   "fps_firearm": 39.9,
+   "fps_end_to_end": 24.8,
+   "cpu_mean_percent": 425.7,
+   "cpu_peak_percent": 665.6,
+   "rss_peak_mb": 3559.5,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 64.5,
+     "cpu_peak": 289.0,
+     "rss_peak_mb": 653.7
+    },
+    "x3d_analyse": {
+     "cpu_mean": 66.6,
+     "cpu_peak": 423.4,
+     "rss_peak_mb": 1712.3
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.1,
+     "cpu_peak": 73.5,
+     "rss_peak_mb": 115.8
+    },
+    "weapon_analyse": {
+     "cpu_mean": 292.3,
+     "cpu_peak": 664.8,
+     "rss_peak_mb": 1834.8
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.0,
+     "cpu_peak": 69.6,
+     "rss_peak_mb": 118.1
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 68.4
+    }
+   }
+  },
+  {
+   "video_id": "Shooting015_x264.mp4",
+   "duration_s": 57.1,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.185,
+   "wall_s": 26.349,
+   "stage_s": {
+    "analyse_recording": 17.2,
+    "x3d_analyse": 11.16,
+    "detection_analysis": 0.29,
+    "weapon_analyse": 5.89,
+    "theft_analyse": 0.07
+   },
+   "latency_s": {
+    "analyse_recording": 19.2,
+    "x3d_analyse": 11.41,
+    "detection_analysis": 12.12,
+    "weapon_analyse": 26.26,
+    "theft_analyse": 20.26
+   },
+   "realtime_factor_total": 2.167,
+   "fps_analysis": 99.6,
+   "fps_x3d": 153.5,
+   "fps_firearm": 291.0,
+   "fps_end_to_end": 65.0,
+   "cpu_mean_percent": 365.0,
+   "cpu_peak_percent": 681.0,
+   "rss_peak_mb": 4494.0,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 154.7,
+     "cpu_peak": 298.9,
+     "rss_peak_mb": 653.7
+    },
+    "x3d_analyse": {
+     "cpu_mean": 142.0,
+     "cpu_peak": 452.6,
+     "rss_peak_mb": 1714.5
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.2,
+     "cpu_peak": 130.4,
+     "rss_peak_mb": 115.8
+    },
+    "weapon_analyse": {
+     "cpu_mean": 64.2,
+     "cpu_peak": 307.1,
+     "rss_peak_mb": 1834.2
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.7,
+     "cpu_peak": 27.2,
+     "rss_peak_mb": 122.2
+    },
+    "verify_detection": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 68.4
+    }
+   }
+  },
+  {
+   "video_id": "Shooting028_x264.mp4",
+   "duration_s": 63.27,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.192,
+   "wall_s": 28.411,
+   "stage_s": {
+    "analyse_recording": 19.45,
+    "x3d_analyse": 12.56,
+    "detection_analysis": 0.34,
+    "weapon_analyse": 4.5,
+    "theft_analyse": 0.05
+   },
+   "latency_s": {
+    "analyse_recording": 20.35,
+    "x3d_analyse": 13.73,
+    "detection_analysis": 14.27,
+    "weapon_analyse": 26.55,
+    "theft_analyse": 22.14
+   },
+   "realtime_factor_total": 2.227,
+   "fps_analysis": 97.6,
+   "fps_x3d": 151.1,
+   "fps_firearm": 421.6,
+   "fps_end_to_end": 66.8,
+   "cpu_mean_percent": 369.5,
+   "cpu_peak_percent": 703.3,
+   "rss_peak_mb": 4097.8,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 163.2,
+     "cpu_peak": 307.7,
+     "rss_peak_mb": 653.9
+    },
+    "x3d_analyse": {
+     "cpu_mean": 152.7,
+     "cpu_peak": 463.9,
+     "rss_peak_mb": 1710.8
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.8,
+     "cpu_peak": 122.6,
+     "rss_peak_mb": 114.5
+    },
+    "weapon_analyse": {
+     "cpu_mean": 50.1,
+     "cpu_peak": 370.9,
+     "rss_peak_mb": 1436.5
+    },
+    "theft_analyse": {
+     "cpu_mean": 0.5,
+     "cpu_peak": 17.0,
+     "rss_peak_mb": 122.9
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 63.3
+    }
+   }
+  },
+  {
+   "video_id": "Shoplifting001_x264.mp4",
+   "duration_s": 144.8,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.219,
+   "wall_s": 81.34,
+   "stage_s": {
+    "analyse_recording": 49.44,
+    "x3d_analyse": 30.08,
+    "detection_analysis": 0.75,
+    "weapon_analyse": 28.2,
+    "theft_analyse": 0.4
+   },
+   "latency_s": {
+    "analyse_recording": 51.38,
+    "x3d_analyse": 31.46,
+    "detection_analysis": 32.86,
+    "weapon_analyse": 80.63,
+    "theft_analyse": 52.44
+   },
+   "realtime_factor_total": 1.78,
+   "fps_analysis": 87.9,
+   "fps_x3d": 144.4,
+   "fps_firearm": 154.1,
+   "fps_end_to_end": 53.4,
+   "cpu_mean_percent": 383.3,
+   "cpu_peak_percent": 625.6,
+   "rss_peak_mb": 3550.9,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 135.3,
+     "cpu_peak": 296.1,
+     "rss_peak_mb": 654.0
+    },
+    "x3d_analyse": {
+     "cpu_mean": 129.3,
+     "cpu_peak": 435.6,
+     "rss_peak_mb": 1715.1
+    },
+    "detection_analysis": {
+     "cpu_mean": 3.1,
+     "cpu_peak": 321.7,
+     "rss_peak_mb": 115.2
+    },
+    "weapon_analyse": {
+     "cpu_mean": 113.4,
+     "cpu_peak": 487.2,
+     "rss_peak_mb": 1114.2
+    },
+    "theft_analyse": {
+     "cpu_mean": 2.0,
+     "cpu_peak": 160.9,
+     "rss_peak_mb": 123.7
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 63.3
+    }
+   }
+  },
+  {
+   "video_id": "Shoplifting017_x264.mp4",
+   "duration_s": 15.23,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.189,
+   "wall_s": 8.295,
+   "stage_s": {
+    "analyse_recording": 4.14,
+    "x3d_analyse": 3.88,
+    "detection_analysis": 0.1,
+    "weapon_analyse": 1.34,
+    "theft_analyse": 0.05
+   },
+   "latency_s": {
+    "analyse_recording": 4.36,
+    "x3d_analyse": 4.26,
+    "detection_analysis": 5.93,
+    "weapon_analyse": 6.66,
+    "theft_analyse": 5.33
+   },
+   "realtime_factor_total": 1.836,
+   "fps_analysis": 110.5,
+   "fps_x3d": 117.7,
+   "fps_firearm": 341.7,
+   "fps_end_to_end": 55.1,
+   "cpu_mean_percent": 275.8,
+   "cpu_peak_percent": 685.5,
+   "rss_peak_mb": 3661.7,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 120.9,
+     "cpu_peak": 294.8,
+     "rss_peak_mb": 654.1
+    },
+    "x3d_analyse": {
+     "cpu_mean": 107.2,
+     "cpu_peak": 454.4,
+     "rss_peak_mb": 1710.7
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.5,
+     "cpu_peak": 33.7,
+     "rss_peak_mb": 115.0
+    },
+    "weapon_analyse": {
+     "cpu_mean": 43.7,
+     "cpu_peak": 291.6,
+     "rss_peak_mb": 1001.9
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.4,
+     "cpu_peak": 17.9,
+     "rss_peak_mb": 123.4
+    },
+    "verify_detection": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 0.6,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.5,
+     "rss_peak_mb": 63.4
+    }
+   }
+  },
+  {
+   "video_id": "Shoplifting031_x264.mp4",
+   "duration_s": 14.9,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.181,
+   "wall_s": 12.255,
+   "stage_s": {
+    "analyse_recording": 4.92,
+    "x3d_analyse": 4.63,
+    "detection_analysis": 0.11,
+    "weapon_analyse": 3.76,
+    "theft_analyse": 0.05
+   },
+   "latency_s": {
+    "analyse_recording": 7.01,
+    "x3d_analyse": 6.61,
+    "detection_analysis": 7.79,
+    "weapon_analyse": 12.17,
+    "theft_analyse": 7.14
+   },
+   "realtime_factor_total": 1.216,
+   "fps_analysis": 90.8,
+   "fps_x3d": 96.5,
+   "fps_firearm": 119.0,
+   "fps_end_to_end": 36.5,
+   "cpu_mean_percent": 268.1,
+   "cpu_peak_percent": 638.1,
+   "rss_peak_mb": 3667.4,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 89.2,
+     "cpu_peak": 292.6,
+     "rss_peak_mb": 654.1
+    },
+    "x3d_analyse": {
+     "cpu_mean": 89.2,
+     "cpu_peak": 433.4,
+     "rss_peak_mb": 1712.4
+    },
+    "detection_analysis": {
+     "cpu_mean": 1.9,
+     "cpu_peak": 36.0,
+     "rss_peak_mb": 121.4
+    },
+    "weapon_analyse": {
+     "cpu_mean": 86.4,
+     "cpu_peak": 298.3,
+     "rss_peak_mb": 1001.9
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.2,
+     "cpu_peak": 21.8,
+     "rss_peak_mb": 123.6
+    },
+    "verify_detection": {
+     "cpu_mean": 0.1,
+     "cpu_peak": 0.5,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.0,
+     "rss_peak_mb": 63.4
+    }
+   }
+  },
+  {
+   "video_id": "Stealing019_x264.mp4",
+   "duration_s": 163.7,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.2,
+   "wall_s": 73.142,
+   "stage_s": {
+    "analyse_recording": 53.89,
+    "x3d_analyse": 31.64,
+    "detection_analysis": 0.67,
+    "weapon_analyse": 15.12,
+    "theft_analyse": 0.4
+   },
+   "latency_s": {
+    "analyse_recording": 54.67,
+    "x3d_analyse": 32.04,
+    "detection_analysis": 34.45,
+    "weapon_analyse": 71.38,
+    "theft_analyse": 55.69
+   },
+   "realtime_factor_total": 2.238,
+   "fps_analysis": 91.1,
+   "fps_x3d": 155.2,
+   "fps_firearm": 324.9,
+   "fps_end_to_end": 67.1,
+   "cpu_mean_percent": 390.9,
+   "cpu_peak_percent": 681.6,
+   "rss_peak_mb": 3423.6,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 167.1,
+     "cpu_peak": 298.6,
+     "rss_peak_mb": 664.0
+    },
+    "x3d_analyse": {
+     "cpu_mean": 162.1,
+     "cpu_peak": 447.7,
+     "rss_peak_mb": 1759.6
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.8,
+     "cpu_peak": 284.0,
+     "rss_peak_mb": 122.1
+    },
+    "weapon_analyse": {
+     "cpu_mean": 56.3,
+     "cpu_peak": 293.8,
+     "rss_peak_mb": 695.1
+    },
+    "theft_analyse": {
+     "cpu_mean": 2.4,
+     "cpu_peak": 262.5,
+     "rss_peak_mb": 123.7
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.7,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 63.5
+    }
+   }
+  },
+  {
+   "video_id": "Stealing058_x264.mp4",
+   "duration_s": 166.37,
+   "fps": 30.0,
+   "resolution": "320x240",
+   "ingest_s": 0.212,
+   "wall_s": 117.388,
+   "stage_s": {
+    "analyse_recording": 56.21,
+    "x3d_analyse": 33.29,
+    "detection_analysis": 0.82,
+    "weapon_analyse": 57.03,
+    "theft_analyse": 0.46
+   },
+   "latency_s": {
+    "analyse_recording": 57.85,
+    "x3d_analyse": 34.41,
+    "detection_analysis": 36.62,
+    "weapon_analyse": 115.66,
+    "theft_analyse": 59.5
+   },
+   "realtime_factor_total": 1.417,
+   "fps_analysis": 88.8,
+   "fps_x3d": 149.9,
+   "fps_firearm": 87.5,
+   "fps_end_to_end": 42.5,
+   "cpu_mean_percent": 394.7,
+   "cpu_peak_percent": 683.6,
+   "rss_peak_mb": 3369.3,
+   "per_process": {
+    "standard": {
+     "cpu_mean": 106.6,
+     "cpu_peak": 291.5,
+     "rss_peak_mb": 662.6
+    },
+    "x3d_analyse": {
+     "cpu_mean": 102.3,
+     "cpu_peak": 453.8,
+     "rss_peak_mb": 1716.1
+    },
+    "detection_analysis": {
+     "cpu_mean": 2.2,
+     "cpu_peak": 335.8,
+     "rss_peak_mb": 122.5
+    },
+    "weapon_analyse": {
+     "cpu_mean": 181.8,
+     "cpu_peak": 499.4,
+     "rss_peak_mb": 1142.2
+    },
+    "theft_analyse": {
+     "cpu_mean": 1.6,
+     "cpu_peak": 229.3,
+     "rss_peak_mb": 125.3
+    },
+    "verify_detection": {
+     "cpu_mean": 0.2,
+     "cpu_peak": 0.8,
+     "rss_peak_mb": 60.9
+    },
+    "ollama": {
+     "cpu_mean": 0.0,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 63.5
+    }
+   }
+  }
+ ]
+}

@@ -120,6 +120,9 @@ export function IncidentCard({ i, recId, active, onView, onSeek }: { i: Incident
       <div className={`inc-level ${i.indication.level}`}>{i.indication.label}</div>
       <div className="inc-desc">{DESCRIBE[i.indication.level]} Highest detector score {i.peak.toFixed(2)}
         <span className="scorebar" style={{ marginLeft: 10 }} aria-hidden="true"><i style={{ width: `${i.peak * 100}%` }} /></span></div>
+      {i.corroboration && i.corroboration.rule !== "none" && !i.corroboration.passed && <div className="inc-desc">
+        <span className="badge">Not corroborated</span> Not listed on Investigation results (rule {i.corroboration.rule}): {i.corroboration.observations.join("; ")}.
+        It stays here for review and can still be confirmed.</div>}
       <div className="inc-foot">
         <span className={`state ${i.state}`}>{STATE_LABEL[i.state]}{i.review?.by ? <span className="small" style={{ fontWeight: 400 }}>&nbsp;· {i.review.by}</span> : null}</span>
         <button className="primary" onClick={onView}>View incident <Icon name="arrow" sm /></button>

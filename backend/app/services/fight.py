@@ -85,8 +85,19 @@ def incidents(db: Session, run: X3dRun, preds: list[X3dPrediction] | None = None
               all_labels: list[FightLabel] | None = None) -> list[dict]:
     preds = preds if preds is not None else predictions(db, run)
     all_labels = all_labels if all_labels is not None else labels(db, run.recording_id)
+    from app.services import fight_corroboration as fc
+    rule_name = x3d.setting(db)["corroboration"]
+    rule = fc.V1 if rule_name == "none" else fc.CANDIDATES[rule_name]
+    people = None
     out = []
     for n, e in enumerate(x3d.episodes(preds), start=1):
+        if people is None:                     # measured from stored person tracks (only when an incident exists)
+            from sqlalchemy import text as _t
+            people = fc.people_by_time(db.execute(_t(
+                "SELECT o.media_t, o.x1, o.y1, o.x2, o.y2 FROM track_observations o JOIN tracks k ON k.id = o.track_id "
+                "WHERE o.recording_id = :r AND k.class_name = 'person'"), {"r": run.recording_id}).all())
+        feats = fc.features(e["start"], e["end"], [(p.window_start, p.window_end, p.violent_score) for p in preds],
+                            people, x3d.CONFIG["review_threshold"])
         windows = [p for p in preds if p.window_start < e["end"] and p.window_end > e["start"]]
         chain = [lb for lb in all_labels if lb.kind == "incident_review" and lb.run_id == run.id
                  and _same(lb.media_start, e["start"]) and _same(lb.media_end, e["end"])]
@@ -99,6 +110,9 @@ def incidents(db: Session, run: X3dRun, preds: list[X3dPrediction] | None = None
             "windows": [{"start": p.window_start, "end": p.window_end, "score": round(p.violent_score, 4),
                          "flagged": p.flagged} for p in windows],
             "state": STATE.get(cur.decision if cur else None, "potential"),
+            # measured corroboration; with rule "none" every incident passes (original behaviour)
+            "corroboration": {"rule": rule_name, "passed": fc.passes(feats, rule), "measures": feats,
+                              "observations": fc.explain(feats)},
             "review": label_out(cur, db) if cur else None,
             "history": [label_out(lb, db) for lb in chain],
         })

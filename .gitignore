@@ -30,3 +30,10 @@ backend/models/experimental/
 benchmark/review_sheet/stills/
 # Design-tool working state
 .impeccable/
+
+# Development-set database storage (docs/25): never committed.
+.devsetdata/
+
+# CPU benchmark storage (docs/25): never committed.
+.cpubenchdata/
+benchmark/logs/*pids.txt

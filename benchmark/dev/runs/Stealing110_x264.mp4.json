@@ -1,0 +1,74 @@
+{
+ "video_id": "Stealing110_x264.mp4",
+ "evidence_id": "062bf0c5-8afe-4f4b-ba12-0d0f6398615e",
+ "recording_id": "d2a085a7-1a90-4513-8b10-1b04e370afee",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "3e9a752d-28c4-4df7-ba9c-1d789101b41a"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796339137.523329,
+ "ingest_s": 0.19,
+ "wall_s": 24.501,
+ "jobs": [
+  {
+   "id": "3e9a752d-28c4-4df7-ba9c-1d789101b41a",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796339137.721827,
+   "started_at": 1796339138.963862,
+   "finished_at": 1796339155.292127
+  },
+  {
+   "id": "a5bb6747-bb68-4f2d-aafa-185051dcede0",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796339137.72847,
+   "started_at": 1796339138.171027,
+   "finished_at": 1796339158.481541
+  },
+  {
+   "id": "4c6ade56-1b81-4415-b24d-abdc09ce1842",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796339155.264627,
+   "started_at": 1796339156.082927,
+   "finished_at": 1796339156.144534
+  },
+  {
+   "id": "134ed41f-3bc7-41ef-975e-c82994d02b67",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796339155.284879,
+   "started_at": 1796339156.002986,
+   "finished_at": 1796339156.058052
+  },
+  {
+   "id": "6aae924c-5469-4fbd-9ef4-78d109a096b7",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796339158.469372,
+   "started_at": 1796339160.054651,
+   "finished_at": 1796339160.591009
+  }
+ ],
+ "finished_at": "2026-12-03T23:06:02.031217+00:00"
+}

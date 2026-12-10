@@ -1,0 +1,154 @@
+{
+ "video_id": "Fighting041_x264.mp4",
+ "evidence_id": "a2496afc-f33e-4efa-b44e-dea00d6f6b55",
+ "recording_id": "2b3278be-6064-444c-a78f-a6960f391d7c",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "9c25d7f8-1136-4f22-a760-fb1fa6fb7afc"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796331177.95221,
+ "ingest_s": 0.481,
+ "wall_s": 565.541,
+ "jobs": [
+  {
+   "id": "9c25d7f8-1136-4f22-a760-fb1fa6fb7afc",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331178.439277,
+   "started_at": 1796331180.320799,
+   "finished_at": 1796331465.1851
+  },
+  {
+   "id": "a8de6dd0-1601-4eec-8469-4ba3488bf22c",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331178.448203,
+   "started_at": 1796331178.917398,
+   "finished_at": 1796331431.168114
+  },
+  {
+   "id": "c35e59d0-2483-472a-a069-55748f8caca0",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331431.148075,
+   "started_at": 1796331431.402482,
+   "finished_at": 1796331445.085751
+  },
+  {
+   "id": "4ff9fe1f-b421-4bea-ada2-fe7a88195589",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331465.166653,
+   "started_at": 1796331465.636159,
+   "finished_at": 1796331590.661235
+  },
+  {
+   "id": "24f7e629-69e6-419d-859d-75a02cc85292",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331465.177445,
+   "started_at": 1796331465.777198,
+   "finished_at": 1796331471.118519
+  },
+  {
+   "id": "c02a6a03-5252-4f58-a4d1-340e5391272c",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.469415,
+   "started_at": 1796331591.26737,
+   "finished_at": 1796331620.696082
+  },
+  {
+   "id": "ad570430-1764-40b3-9ff3-e87ede7ba715",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.498739,
+   "started_at": 1796331620.726494,
+   "finished_at": 1796331637.823969
+  },
+  {
+   "id": "8d8dc6fa-21eb-4ce0-ab76-5d1eb37259a7",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.529771,
+   "started_at": 1796331637.840167,
+   "finished_at": 1796331654.191982
+  },
+  {
+   "id": "856a8c3e-d9cc-414c-bfb3-b296a609da16",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.558935,
+   "started_at": 1796331654.236868,
+   "finished_at": 1796331671.461481
+  },
+  {
+   "id": "b2da7084-33e9-4f0b-8cbd-13ec83a78ba8",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.581193,
+   "started_at": 1796331671.488695,
+   "finished_at": 1796331689.890676
+  },
+  {
+   "id": "5b6ddce8-84f1-4b7a-9bd6-2fcc3165936d",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.604339,
+   "started_at": 1796331689.98367,
+   "finished_at": 1796331708.094059
+  },
+  {
+   "id": "4fa63c64-0950-4ed7-ae21-96b46d6b5d35",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.627067,
+   "started_at": 1796331708.126339,
+   "finished_at": 1796331725.184631
+  },
+  {
+   "id": "58cb7ff9-03af-4102-84f0-4efe73676ef9",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331590.645386,
+   "started_at": 1796331725.212954,
+   "finished_at": 1796331742.065951
+  }
+ ],
+ "finished_at": "2026-12-03T21:02:23.508001+00:00"
+}

@@ -1,0 +1,84 @@
+{
+ "video_id": "Shooting022_x264.mp4",
+ "evidence_id": "05073639-f323-46c9-ae1b-f4b1560f5a38",
+ "recording_id": "48184cda-cf3b-463f-9596-bd089c88a502",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "3a887bf5-7040-41c8-8896-11e9a80a2ef3"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796847228.5691671,
+ "ingest_s": 0.157,
+ "wall_s": 74.825,
+ "jobs": [
+  {
+   "id": "3a887bf5-7040-41c8-8896-11e9a80a2ef3",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847228.73181,
+   "started_at": 1796847229.160621,
+   "finished_at": 1796847265.499286
+  },
+  {
+   "id": "ab36676d-bd49-458d-bfe5-70764fea4ac3",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847228.737062,
+   "started_at": 1796847229.193887,
+   "finished_at": 1796847263.25285
+  },
+  {
+   "id": "8bab3494-62bc-4a85-92e2-5277c0e88b96",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847263.238015,
+   "started_at": 1796847263.356054,
+   "finished_at": 1796847264.293051
+  },
+  {
+   "id": "a10f03e2-1fa7-4109-98a1-d1fd64cb2681",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847265.482758,
+   "started_at": 1796847267.380426,
+   "finished_at": 1796847282.822643
+  },
+  {
+   "id": "a93dfe27-c6a1-41a2-8023-6b4c2ed2d973",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847265.490523,
+   "started_at": 1796847267.02522,
+   "finished_at": 1796847267.443672
+  },
+  {
+   "id": "5e03b900-ac2f-4425-9cff-04cb55eeefbe",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796847282.811978,
+   "started_at": 1796847283.221143,
+   "finished_at": 1796847302.27307
+  }
+ ],
+ "finished_at": "2026-12-09T20:15:03.398356+00:00"
+}

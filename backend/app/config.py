@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     # by a worker started with PIP_WORKER_JOB_TYPES=x3d_analyse, only after an administrator enables `experimental_x3d`.
     x3d_python: str = ".venv-x3d/bin/python"
     x3d_weights: str = "models/x3d_m/x3d_m_best.pt"
+    x3d_device: str = "auto"  # auto | cpu | mps | cuda: passed to x3d_infer.py (cpu for CPU-only benchmarks, docs/25)
     # Local vision model (gemma4:26b), used ONLY for second-stage firearm verification (docs/23; the analyst's own
     # descriptions are switched off). Reached ONLY on a local Ollama (localhost / the compose service); images never
     # go to the external LLM provider. Empty url = use ollama_url. The verification admin setting may name another

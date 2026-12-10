@@ -1,0 +1,94 @@
+{
+ "video_id": "Fighting031_x264.mp4",
+ "evidence_id": "43e88234-42ff-4991-bc9b-29dea75e943c",
+ "recording_id": "c1fb92d8-e8ae-406a-abf1-f9d9fc3b0a47",
+ "processing_status": "queued",
+ "started": {
+  "queued": [
+   {
+    "capability": "detection_and_tracking",
+    "job_id": "06e8c065-b54a-4e99-80f7-be82748950ed"
+   },
+   {
+    "capability": "fight"
+   }
+  ]
+ },
+ "wait": "idle",
+ "t_upload": 1796330906.2169962,
+ "ingest_s": 1.007,
+ "wall_s": 224.639,
+ "jobs": [
+  {
+   "id": "06e8c065-b54a-4e99-80f7-be82748950ed",
+   "job_type": "analyse_recording",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330907.254534,
+   "started_at": 1796330909.236318,
+   "finished_at": 1796331018.27209
+  },
+  {
+   "id": "f4971998-623f-4b35-ad3d-c41c57a3c20d",
+   "job_type": "x3d_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796330907.287014,
+   "started_at": 1796330907.326062,
+   "finished_at": 1796331002.229772
+  },
+  {
+   "id": "a68dd913-391f-4dfc-a72f-555233dd0138",
+   "job_type": "detection_analysis",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331002.185397,
+   "started_at": 1796331003.189841,
+   "finished_at": 1796331008.476248
+  },
+  {
+   "id": "51aa86ab-f64c-4f07-a5c1-049a12da7ef2",
+   "job_type": "weapon_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331018.250522,
+   "started_at": 1796331018.670873,
+   "finished_at": 1796331079.761362
+  },
+  {
+   "id": "ed81ebd7-2b55-4276-9a52-0f1a71fc9ad7",
+   "job_type": "theft_analyse",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331018.263442,
+   "started_at": 1796331019.49836,
+   "finished_at": 1796331021.397718
+  },
+  {
+   "id": "cdf6d16c-2826-4518-bb65-369154d0ea7a",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331079.701368,
+   "started_at": 1796331081.382977,
+   "finished_at": 1796331104.844001
+  },
+  {
+   "id": "d0d03763-19a7-4626-b4f6-de9a221db946",
+   "job_type": "verify_detection",
+   "status": "succeeded",
+   "attempts": 1,
+   "message": "completed",
+   "created_at": 1796331079.740827,
+   "started_at": 1796331104.871786,
+   "finished_at": 1796331130.304547
+  }
+ ],
+ "finished_at": "2026-12-03T20:52:10.874403+00:00"
+}

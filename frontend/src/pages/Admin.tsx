@@ -130,10 +130,11 @@ function ExperimentalDetectorSettings({ settingKey, value, onChange }: { setting
   const st = value?.setting || {};
   const hasThr = typeof st.min_score === "number";
   const [thr, setThr] = useState<string>(hasThr ? String(st.min_score) : "");
-  const save = async (v: { enabled: boolean; vision_enabled: boolean; min_score?: number }) => {
+  const hasVer = typeof st.config_version === "number" && value.config_versions;
+  const save = async (v: { enabled: boolean; vision_enabled: boolean; min_score?: number; config_version?: number }) => {
     setErr(null);
-    // keep the current display threshold unless this save changes it
-    const body = hasThr ? { min_score: st.min_score, ...v } : v;
+    // keep the current display threshold and configuration version unless this save changes them
+    const body = { ...(hasThr ? { min_score: st.min_score } : {}), ...(hasVer ? { config_version: st.config_version } : {}), ...v };
     try { await api.put(`/api/settings/${settingKey}`, { value: body }); onChange(); } catch (x: any) { setErr(x.message); }
   };
   return <Panel title={value.title}>
@@ -147,6 +148,15 @@ function ExperimentalDetectorSettings({ settingKey, value, onChange }: { setting
           <button disabled={thr === String(st.min_score) || thr === ""} onClick={() => save({ enabled: !!st.enabled, vision_enabled: false, min_score: Number(thr) })}>Save threshold</button>
         </div>
         <div className="small" style={{ marginTop: 4 }}>Episodes whose highest detector score (0–1, not a percentage) is below {st.min_score} are kept for audit but not shown, counted or described. Default 0.77.</div>
+      </dd></>}
+      {hasVer && <><dt>Configuration</dt><dd>
+        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+          {Object.keys(value.config_versions).map((k) => <button key={k} className={Number(k) === st.config_version ? "manila" : "ghost"}
+            aria-pressed={Number(k) === st.config_version}
+            onClick={() => Number(k) !== st.config_version && save({ enabled: !!st.enabled, vision_enabled: false, config_version: Number(k) })}>
+            Version {k}{k === "1" ? " (original)" : ""}</button>)}
+        </div>
+        <div className="small" style={{ marginTop: 4 }}>{value.config_versions[String(st.config_version)]?.model_version}. Applies to new runs only; every run records the version it used. Version 2 is experimental: see docs/26 for its measured before/after results.</div>
       </dd></>}
       {value.weights_sha256 && <><dt>Weights</dt><dd className="mono small" style={{ overflowWrap: "anywhere" }}>sha256 {value.weights_sha256.slice(0, 16)}… (pinned)</dd></>}
     </dl>
