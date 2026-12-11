@@ -254,7 +254,7 @@ def build():
                      pct(v["clip_precision"]), pct(v["clip_recall"]), pct(v["clip_fpr"])])
     s += [table(rows, [3 * cm, 4 * cm, 3 * cm, 3 * cm, 4 * cm]),
           Paragraph("I0 v1; I1 localise the moment inside the stay; I2 minimum stay 4 s instead of 8 s; I3 rejoin broken "
-                    "tracks; I5 all three. v2 = I2. The labels are wide (median 38.5 s, 8 of 26 over a minute): they mark the "
+                    "tracks; I5 all three. v2 = I2. The labels are wide (median 34.1 s, 8 of 26 over a minute): they mark the "
                     "person's whole involvement rather than the moment of taking, which works against I1 and I5. Their "
                     "result is inconclusive rather than negative. A single annotator gives no agreement figure.", SM)]
     gt = Counter((r["role"], r["gemma"]) for r in gm["rows"] if r["displayed"])

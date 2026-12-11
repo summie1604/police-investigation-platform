@@ -86,24 +86,32 @@ def incidents(db: Session, run: X3dRun, preds: list[X3dPrediction] | None = None
     preds = preds if preds is not None else predictions(db, run)
     all_labels = all_labels if all_labels is not None else labels(db, run.recording_id)
     from app.services import fight_corroboration as fc
-    rule_name = x3d.setting(db)["corroboration"]
-    rule = fc.V1 if rule_name == "none" else fc.CANDIDATES[rule_name]
+    # Roadmap Phase 2: the rule is the one frozen into this run when it was created, and once both the run and
+    # detection/tracking have finished the measurements are frozen too. Changing the setting later affects new runs
+    # only. A run without frozen measurements (tracking still running) is measured live and marked "frozen": false.
+    cor = run.corroboration or {}
+    rule_name = cor.get("rule") or "none"
+    rule = fc.V1 if rule_name == "none" else fc.CANDIDATES.get(rule_name, fc.V1)
+    frozen = cor.get("incidents") or {}
     people = None
     out = []
     for n, e in enumerate(x3d.episodes(preds), start=1):
-        if people is None:                     # measured from stored person tracks (only when an incident exists)
-            from sqlalchemy import text as _t
-            people = fc.people_by_time(db.execute(_t(
-                "SELECT o.media_t, o.x1, o.y1, o.x2, o.y2 FROM track_observations o JOIN tracks k ON k.id = o.track_id "
-                "WHERE o.recording_id = :r AND k.class_name = 'person'"), {"r": run.recording_id}).all())
-        feats = fc.features(e["start"], e["end"], [(p.window_start, p.window_end, p.violent_score) for p in preds],
-                            people, x3d.CONFIG["review_threshold"])
+        key = f"{run.id}:{e['start']:.3f}:{e['end']:.3f}"
+        if key in frozen:
+            fz = frozen[key]
+            feats, passed, obs = fz["measures"], fz["passed"], fz["observations"]
+        else:
+            if people is None:                 # measured from stored person tracks (only when an incident exists)
+                people = _people(db, run.recording_id)
+            feats = fc.features(e["start"], e["end"], [(p.window_start, p.window_end, p.violent_score) for p in preds],
+                                people, x3d.CONFIG["review_threshold"])
+            passed, obs = fc.passes(feats, rule), fc.explain(feats)
         windows = [p for p in preds if p.window_start < e["end"] and p.window_end > e["start"]]
         chain = [lb for lb in all_labels if lb.kind == "incident_review" and lb.run_id == run.id
                  and _same(lb.media_start, e["start"]) and _same(lb.media_end, e["end"])]
         cur = current(chain)
         out.append({
-            "key": f"{run.id}:{e['start']:.3f}:{e['end']:.3f}", "number": n, "run_id": str(run.id),
+            "key": key, "number": n, "run_id": str(run.id),
             "start": e["start"], "end": e["end"], "duration": round(e["end"] - e["start"], 2),
             "peak": round(e["peak"], 4), "peak_start": e["peak_start"], "positive_windows": e["windows"],
             "indication": indication(e["peak"]),
@@ -111,12 +119,40 @@ def incidents(db: Session, run: X3dRun, preds: list[X3dPrediction] | None = None
                          "flagged": p.flagged} for p in windows],
             "state": STATE.get(cur.decision if cur else None, "potential"),
             # measured corroboration; with rule "none" every incident passes (original behaviour)
-            "corroboration": {"rule": rule_name, "passed": fc.passes(feats, rule), "measures": feats,
-                              "observations": fc.explain(feats)},
+            "corroboration": {"rule": rule_name, "passed": passed, "measures": feats, "observations": obs,
+                              "frozen": key in frozen, "rule_backfilled": bool(cor.get("backfilled"))},
             "review": label_out(cur, db) if cur else None,
             "history": [label_out(lb, db) for lb in chain],
         })
     return out
+
+
+def _people(db: Session, recording_id: uuid.UUID):
+    from sqlalchemy import text as _t
+    from app.services import fight_corroboration as fc
+    return fc.people_by_time(db.execute(_t(
+        "SELECT o.media_t, o.x1, o.y1, o.x2, o.y2 FROM track_observations o JOIN tracks k ON k.id = o.track_id "
+        "WHERE o.recording_id = :r AND k.class_name = 'person'"), {"r": recording_id}).all())
+
+
+def freeze_corroboration(db: Session, run: X3dRun) -> bool:
+    """Freeze this run's corroboration measurements, once the run is complete and detection/tracking has finished.
+    Idempotent; returns True when it froze them now. The caller commits."""
+    from datetime import datetime, timezone
+    from sqlalchemy.orm.attributes import flag_modified
+    cor = dict(run.corroboration or {"rule": "none", "backfilled": True})
+    if cor.get("incidents") is not None or run.status != "completed":
+        return False
+    rec = db.get(Recording, run.recording_id)
+    if rec is None or rec.evidence.processing_status != "analysed":
+        return False                            # no tracks yet: measuring now would freeze "no people in view"
+    run.corroboration = {**cor, "incidents": {}}   # measure live against the frozen rule, then store
+    live = incidents(db, run)
+    cor["incidents"] = {i["key"]: {k: i["corroboration"][k] for k in ("passed", "measures", "observations")} for i in live}
+    cor["frozen_at"] = datetime.now(timezone.utc).isoformat()
+    run.corroboration = cor
+    flag_modified(run, "corroboration")
+    return True
 
 
 def snapshot(preds: list[X3dPrediction], start: float, end: float, run: X3dRun | None) -> dict:

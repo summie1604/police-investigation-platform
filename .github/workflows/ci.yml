@@ -1,0 +1,63 @@
+# Continuous integration (roadmap Phase 2). Gates merges on the backend test suite and the frontend type-check/build.
+# What it cannot cover, and why: test videos and model weights are not in the repository (identifiable footage,
+# licensed weights), so tests that need them are SKIPPED with that reason (tests/conftest.py) and the AI benchmark
+# runs outside CI (benchmark/, deploy/smoke_test.sh). The job summary shows how many tests were skipped.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_DB: pip_test, POSTGRES_USER: pip, POSTGRES_PASSWORD: pip_test_only }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pip -d pip_test" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PIP_TEST_DATABASE_URL: postgresql+psycopg://pip:pip_test_only@127.0.0.1:5432/pip_test
+    defaults:
+      run: { working-directory: backend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.lock.txt }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock.txt
+      - name: Tests (media-dependent tests are skipped, with the reason)
+        run: python -m pytest -q -rs -m "not rtsp and not slow" | tee pytest.txt
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Backend tests" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 pytest.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "Skipped tests need the uncommitted test videos / weights; run the full suite locally before release." >> "$GITHUB_STEP_SUMMARY"
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: frontend }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid
+        run: POSTGRES_PASSWORD=ci PIP_SECRET_KEY=ci docker compose -f deploy/docker-compose.yml --env-file deploy/.env.example config -q

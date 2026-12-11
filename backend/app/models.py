@@ -437,6 +437,8 @@ class Job(Base):
     case_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("cases.id"), index=True)
     job_type: Mapped[str] = mapped_column(String(40))
     payload: Mapped[dict] = mapped_column(JSONType, default=dict)
+    # roadmap Phase 3: at most one queued-or-running job per key (partial unique index, migration 0012)
+    dedupe_key: Mapped[str | None] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(16), default=JobStatus.queued.value)
     progress: Mapped[float] = mapped_column(Float, default=0.0)
     message: Mapped[str | None] = mapped_column(Text)
@@ -541,6 +543,8 @@ class X3dRun(Base):
     config: Mapped[dict] = mapped_column(JSONType)               # fixed original configuration (not tunable yet)
     config_hash: Mapped[str] = mapped_column(String(64))
     evidence_sha256: Mapped[str] = mapped_column(String(64))
+    # roadmap Phase 2: {"rule", "incidents": {key: {passed, measures, observations}} | None, "frozen_at", "backfilled"}
+    corroboration: Mapped[dict | None] = mapped_column(JSONType)
     status: Mapped[str] = mapped_column(String(16), default="queued")
     message: Mapped[str | None] = mapped_column(Text)
     windows_scored: Mapped[int] = mapped_column(Integer, default=0)

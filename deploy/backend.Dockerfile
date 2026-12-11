@@ -21,6 +21,10 @@ COPY --chown=pip:pip migrations ./migrations
 COPY --chown=pip:pip scripts ./scripts
 COPY --chown=pip:pip alembic.ini .
 RUN mkdir -p /data/evidence && chown pip:pip /data/evidence
+# The git commit this image was built from; recorded on every job (roadmap Phase 2). deploy/smoke_test.sh and the
+# documented build pass it: GIT_SHA=$(git rev-parse --short=12 HEAD) docker compose build
+ARG GIT_SHA=unknown
+ENV PIP_CODE_VERSION=${GIT_SHA}
 USER pip
 EXPOSE 8000
 

@@ -450,15 +450,25 @@ def start(db: Session, rec: Recording, user) -> dict:
     if ana in ("not_run", "failed") and rec.evidence.processing_status != "invalid":
         from app.schemas import AnalyseIn
         params = AnalyseIn().model_dump()
-        job = jobs.enqueue(db, "analyse_recording", {"recording_id": str(rec.id), "params": params},
-                           case_id=rec.case_id, created_by=user.id)
-        rec.evidence.processing_status = "queued"
-        queued.append({"capability": "detection_and_tracking", "job_id": str(job.id)})
-    if rec.evidence.processing_status != "invalid" and x3d.maybe_queue(db, rec, user.id):
-        queued.append({"capability": "fight"})
+        try:
+            job = jobs.enqueue(db, "analyse_recording", {"recording_id": str(rec.id), "params": params},
+                               case_id=rec.case_id, created_by=user.id,
+                               dedupe=jobs.dedupe_key("analyse_recording", rec.id))
+            rec.evidence.processing_status = "queued"
+            queued.append({"capability": "detection_and_tracking", "job_id": str(job.id)})
+        except jobs.DuplicateJob:
+            pass                                              # already queued or running: nothing to start
+    try:          # a concurrent request may have queued it a moment ago: then there is nothing to start
+        if rec.evidence.processing_status != "invalid" and x3d.maybe_queue(db, rec, user.id):
+            queued.append({"capability": "fight"})
+    except jobs.DuplicateJob:
+        pass
     if ana == "done":
-        for r in detectors.maybe_queue(db, rec, user.id):
-            queued.append({"capability": r.detector})
+        try:
+            for r in detectors.maybe_queue(db, rec, user.id):
+                queued.append({"capability": r.detector})
+        except jobs.DuplicateJob:
+            pass
     return {"queued": queued}
 
 

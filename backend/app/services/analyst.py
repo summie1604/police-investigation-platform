@@ -149,9 +149,16 @@ def create_run(db: Session, rec: Recording, user_id: uuid.UUID | None) -> Analys
                      status="queued", config={"version": VERSION, "thresholds": THRESHOLDS, "sample_s": SAMPLE_S,
                                               "vision_requested": st["vision_enabled"], "vision_model": st["vision_model"]},
                      labels_seen=0, evidence_sha256=rec.evidence.sha256, created_by=user_id)
-    db.add(run)
-    db.flush()
-    job = jobs.enqueue(db, JOB_TYPE, {"run_id": str(run.id)}, case_id=rec.case_id, created_by=user_id, max_attempts=1)
+    sp = db.begin_nested()      # roadmap Phase 3: a duplicate leaves no orphan run behind
+    try:
+        db.add(run)
+        db.flush()
+        job = jobs.enqueue(db, JOB_TYPE, {"run_id": str(run.id)}, case_id=rec.case_id, created_by=user_id, max_attempts=1,
+                           dedupe=jobs.dedupe_key(JOB_TYPE, rec.id))
+        sp.commit()
+    except jobs.DuplicateJob:
+        sp.rollback()
+        raise
     run.job_id = job.id
     return run
 

@@ -4,6 +4,7 @@ name: pip
 
 x-build-args: &build-args
   PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}   # base image; override for a local mirror
+  GIT_SHA: ${GIT_SHA:-unknown}                                # recorded on every job: GIT_SHA=$(git rev-parse --short=12 HEAD)
 
 x-backend-env: &backend-env
   PIP_ENVIRONMENT: production
@@ -31,6 +32,8 @@ x-backend-env: &backend-env
   PIP_APPROVED_MODELS: ${PIP_APPROVED_MODELS:-}
   PIP_X3D_WEIGHTS: /models/x3d_m/x3d_m_best.pt
   PIP_X3D_DEVICE: ${PIP_X3D_DEVICE:-auto}
+  # Audit chain anchors (docs/03 §6): a directory OUTSIDE the database volume, ideally backup / NAS / WORM storage.
+  PIP_AUDIT_ANCHOR_PATH: /anchors/audit-anchors.jsonl
 
 services:
   db:
@@ -55,6 +58,7 @@ services:
     volumes:
       - evidence:/data/evidence
       - ${MODELS_DIR:-../models}:/models:ro
+      - ${AUDIT_ANCHOR_DIR:-./audit-anchors}:/anchors:ro
     depends_on: { db: { condition: service_healthy } }
     networks: [internal]
 
@@ -66,6 +70,7 @@ services:
     volumes:
       - evidence:/data/evidence
       - ${MODELS_DIR:-../models}:/models:ro
+      - ${AUDIT_ANCHOR_DIR:-./audit-anchors}:/anchors      # the standard worker appends the audit chain head here
     depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
     networks: [internal]
     # NVIDIA GPU: uncomment (requires nvidia-container-toolkit on the host)
@@ -73,6 +78,35 @@ services:
     #   resources:
     #     reservations:
     #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  # Camera recorder (roadmap Phase 3): only camera recordings, several at once (PIP_RECORDER_SLOTS), so a
+  # recording never waits behind evidence analysis. On stop it finalises and saves what each recording captured.
+  worker-recorder:
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_RECORDER_SLOTS: ${RECORDER_SLOTS:-4}
+    command: python -m worker.recorder
+    stop_grace_period: 75s           # > PIP_RECORDER_SHUTDOWN_GRACE_S (60 s): recordings are finalised, not cut
+    volumes:
+      - evidence:/data/evidence
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
+
+  # Live camera analysis (roadmap Phase 3): its own worker, so it neither blocks nor waits for evidence analysis.
+  worker-live:
+    build: { context: ../backend, dockerfile: ../deploy/backend.Dockerfile, args: *build-args }
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PIP_WORKER_JOB_TYPES: analyse_camera
+    command: python -m worker.runner
+    volumes:
+      - evidence:/data/evidence
+      - ${MODELS_DIR:-../models}:/models:ro
+    depends_on: { db: { condition: service_healthy }, backend: { condition: service_started } }
+    networks: [internal]
 
   # AI Detection Analyst worker (docs/19). Takes only detection_analysis jobs so long analyses never block ingest.
   # It uses measurements only: the local vision model is used solely by worker-verify for firearm verification

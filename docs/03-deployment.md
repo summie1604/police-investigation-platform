@@ -11,7 +11,7 @@ evidence storage. Recommended: NVIDIA GPU with ≥ 8 GB VRAM (or Apple Silicon f
 ## 2. One-time preparation (on a machine with internet, then copy across)
 
 1. Install Docker Engine + Compose plugin (and `nvidia-container-toolkit` for NVIDIA GPUs).
-2. Build images: `cd deploy && docker compose build` (for NVIDIA add `--build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121`).
+2. Build images: `cd deploy && GIT_SHA=$(git rev-parse --short=12 HEAD) docker compose build` (for NVIDIA add `--build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121`).
    Pull `postgres:16-alpine`, `bluenviron/mediamtx:1.9.3`, `caddy:2.8.4-alpine`, optionally `ollama/ollama:0.23.2` (0.20 or later is needed for the Gemma 4 vision model).
    `docker compose build` builds two targets from `deploy/backend.Dockerfile`: the API and `worker-x3d` use `x3d`
    (adds the isolated X3D-M environment), every other worker uses the default target.
@@ -66,6 +66,13 @@ docker compose down                        # stop and remove containers (volumes
 ```
 Scale analysis: `docker compose up -d --scale worker=2` (one per GPU; on CPU-only hosts ≤ cores/8).
 
+Camera work has its own workers (roadmap Phase 3):
+- `worker-recorder` runs camera recordings only, up to `RECORDER_SLOTS` at once (default 4). A recording never waits
+  behind evidence analysis. On `docker compose stop` it finalises and saves what each recording captured (custody stop
+  reason `worker_shutdown`); `stop_grace_period` is 75 s for that.
+- `worker-live` runs live camera analysis only.
+- The standard `worker` no longer takes either.
+
 Smoke test (run before first use and after every upgrade): `deploy/smoke_test.sh <short clip.mp4> [models_dir]`.
 It builds the images, starts an isolated throwaway project (`pip-smoke`), uploads the clip through the normal upload
 path and passes only if every job succeeds and fight detection completes. It then removes that project and its volumes.
@@ -96,6 +103,13 @@ separately** — without it stored camera passwords cannot be decrypted (evidenc
 
 Also schedule a weekly integrity sweep: `docker compose exec backend python -m scripts.verify_evidence`
 (each check is written to the custody log; exit code 1 on any mismatch).
+
+**Audit chain anchors.** The audit log is hash-chained inside the database, so editing or deleting a row is
+detected; but someone with database write access could rewrite the whole chain consistently. The standard worker
+therefore appends the chain head (entry id + hash) every 15 minutes to `AUDIT_ANCHOR_DIR/audit-anchors.jsonl`, which
+must live **outside** the database volume (backup media, a NAS share, or append-only/WORM storage) and be writable
+by uid 10001. *System Settings → Verify audit log* (`POST /api/audit/verify`) checks the chain and that every
+anchored entry still exists with the anchored hash. Each report PDF also prints the chain head at generation.
 
 ## 7. Restore (tested)
 

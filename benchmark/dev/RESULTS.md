@@ -90,7 +90,7 @@ development-only options (theft.DEV_OPTIONS), in no version.
 
 Caveats, stated in the report:
 - The gain is one clip (11 -> 12 of 26) and event precision falls (0.28 -> 0.21): more episodes, more false ones.
-- The labels are wide (median 38.5 s; 8 of 26 longer than 60 s, some covering most of the clip). They mark the person's
+- The labels are wide (median 34.1 s; 8 of 26 longer than 60 s, some covering most of the clip). They mark the person's
   whole involvement rather than the moment of taking, which favours long episodes and works against localising (I1, I5).
   The localisation result is therefore inconclusive, not negative.
 - Median best tIoU is near 0 for every variant: the rules rarely line up with the labelled interval.

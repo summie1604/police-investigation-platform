@@ -19,7 +19,8 @@ def _caps(o):
     return {c["key"]: c for c in o["capabilities"]}
 
 
-def _x3d_run(rid, uid):
+def _x3d_run(rid, uid, rule=None):
+    """A completed X3D-M run. rule=None: a run from before rules were frozen (no corroboration recorded)."""
     from app.db import session_scope
     from app.models import Recording, X3dPrediction, X3dRun
     from app.services import experimental_x3d as x3d
@@ -28,7 +29,9 @@ def _x3d_run(rid, uid):
         run = X3dRun(case_id=rec.case_id, evidence_id=rec.evidence_id, recording_id=rec.id, model_name=x3d.MODEL_NAME,
                      model_version=x3d.MODEL_VERSION, weights_sha256=x3d.EXPECTED_SHA256, config=x3d.CONFIG,
                      config_hash=x3d.config_hash(), evidence_sha256=rec.evidence.sha256, status="completed",
-                     windows_scored=len(SCORES), created_by=uid)
+                     windows_scored=len(SCORES), created_by=uid,
+                     corroboration=None if rule is None else {"rule": rule, "incidents": None, "frozen_at": None,
+                                                              "backfilled": False})
         db.add(run)
         db.flush()
         for k, p in enumerate(SCORES):
@@ -256,16 +259,16 @@ def test_every_listed_result_carries_its_evidence_trail(alice, investigated):
         assert "not identified as participants" in fight["trail"]["people_basis"]
 
 
-def test_fight_corroboration_rule_is_opt_in_and_hides_nothing(alice, admin, investigated):
-    """docs/25 phase 1: default 'none' lists every X3D-M incident (original behaviour). With a rule chosen, incidents
-    that fail it are not listed on Investigation results but stay in the Fight tab with their measurements."""
+def test_fight_corroboration_is_frozen_per_run_and_hides_nothing(alice, admin, investigated):
+    """Roadmap Phase 2: a run keeps the rule in force when it was created, and its measurements are frozen once
+    tracking has finished. Changing the setting affects new runs only. Incidents a rule does not list stay in the
+    Fight tab with their measurements (docs/25 phase 1)."""
     from app.db import session_scope
-    from app.models import Recording
+    from app.models import Recording, SystemSetting, X3dRun
     from app.services import fight
     rid = investigated["rid"]
     base = alice.get(f"/api/recordings/{rid}/investigation").json()
     n_base = sum(r["source"] == "fight" for r in base["timeline"])
-    from app.models import SystemSetting
     with session_scope() as db:
         row = db.get(SystemSetting, "experimental_x3d")
         before = dict(row.value) if row else None
@@ -274,16 +277,30 @@ def test_fight_corroboration_rule_is_opt_in_and_hides_nothing(alice, admin, inve
         assert admin.put("/api/settings/experimental_x3d", json={"value": {"enabled": True, "acknowledged_experimental": True,
                                                                           "corroboration": "F2_people50"}}).status_code == 200
         o = alice.get(f"/api/recordings/{rid}/investigation").json()
+        assert sum(r["source"] == "fight" for r in o["timeline"]) == n_base      # the existing run is unchanged
+        _x3d_run(rid, investigated["uid"], rule="F2_people50")                    # a run created under the new rule
+        o = alice.get(f"/api/recordings/{rid}/investigation").json()
         with session_scope() as db:
-            run = fight.latest_run(db, Recording.__table__.c.id.type.python_type(rid))
+            run = fight.latest_run(db, uuid.UUID(rid))
             incs = fight.incidents(db, run)
-        assert all(i["corroboration"]["rule"] == "F2_people50" for i in incs)
+            assert all(i["corroboration"]["rule"] == "F2_people50" and not i["corroboration"]["frozen"] for i in incs)
+            live = [(i["key"], i["corroboration"]["passed"], i["corroboration"]["measures"]) for i in incs]
+            assert fight.freeze_corroboration(db, run) is True                    # tracking is done: freeze now
+            assert fight.freeze_corroboration(db, run) is False                   # idempotent
         listed = sum(r["source"] == "fight" for r in o["timeline"])
         assert listed == sum(i["corroboration"]["passed"] or bool(i["review"]) for i in incs) <= n_base
         assert len(incs) == n_base                                    # nothing deleted: all still in the Fight tab
         fight_row = next(c for c in o["capabilities"] if c["key"] == "fight")
         if listed < n_base:
             assert "not listed" in fight_row["finding"]
+        # later setting changes no longer reach this run: same rule, same frozen measurements
+        assert admin.put("/api/settings/experimental_x3d", json={"value": {"enabled": True, "acknowledged_experimental": True,
+                                                                          "corroboration": "none"}}).status_code == 200
+        with session_scope() as db:
+            run = fight.latest_run(db, uuid.UUID(rid))
+            again = fight.incidents(db, run)
+        assert [(i["key"], i["corroboration"]["passed"], i["corroboration"]["measures"]) for i in again] == live
+        assert all(i["corroboration"]["frozen"] and i["corroboration"]["rule"] == "F2_people50" for i in again)
     finally:                                                          # restore exactly what was there (conftest: disabled)
         with session_scope() as db:
             row = db.get(SystemSetting, "experimental_x3d")
@@ -291,3 +308,32 @@ def test_fight_corroboration_rule_is_opt_in_and_hides_nothing(alice, admin, inve
                 db.delete(row)
             else:
                 row.value = before
+            for r in db.query(X3dRun).filter(X3dRun.recording_id == uuid.UUID(rid),
+                                              X3dRun.corroboration.isnot(None)).all():
+                r.status = "superseded_test"                          # keep the module's original run the latest one
+
+
+def test_firearm_view_uses_the_threshold_its_run_applied(admin, investigated):
+    """Roadmap Phase 2: changing the display threshold never changes what an earlier firearm run shows."""
+    from app.db import session_scope
+    from app.models import DetectorRun, Recording
+    from app.services import detectors
+    with session_scope() as db:
+        rec = db.get(Recording, uuid.UUID(investigated["rid"]))
+        m = detectors.get("weapon")
+        run = DetectorRun(detector="weapon", case_id=rec.case_id, evidence_id=rec.evidence_id, recording_id=rec.id,
+                          status="completed", model_name=m.MODEL_NAME, model_version=m.MODEL_VERSION, config=m.CONFIG,
+                          config_hash=detectors.config_hash("weapon"), evidence_sha256=rec.evidence.sha256,
+                          detections_count=0, stats={"display_threshold_at_run": 0.9}, created_by=investigated["uid"])
+        db.add(run)
+        db.flush()
+        assert detectors.run_threshold(db, "weapon", run) == (0.9, "run")
+        assert detectors.run_threshold(db, "weapon", None)[1] == "current_setting"
+        legacy = DetectorRun(**{c: getattr(run, c) for c in ("detector", "case_id", "evidence_id", "recording_id",
+                             "status", "model_name", "model_version", "config", "config_hash", "evidence_sha256",
+                             "detections_count", "created_by")}, stats={})
+        db.add(legacy)
+        db.flush()
+        assert detectors.run_threshold(db, "weapon", legacy) == (detectors.min_score(db, "weapon"), "current_setting")
+        db.delete(legacy)
+        db.delete(run)

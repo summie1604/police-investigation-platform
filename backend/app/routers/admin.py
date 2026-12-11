@@ -74,7 +74,8 @@ def audit_log(limit: int = 200, action: str | None = None, auth: AuthContext = D
 @router.post("/audit/verify")
 def audit_verify(auth: AuthContext = Depends(require_role(GlobalRole.admin, GlobalRole.supervisor)),
                  db: Session = Depends(get_db)):
-    return audit.verify_chain(db)
+    from app.config import get_settings
+    return {**audit.verify_chain(db), "anchors": audit.verify_anchors(db, get_settings().audit_anchor_path)}
 
 
 @router.get("/settings")

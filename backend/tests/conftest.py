@@ -10,6 +10,13 @@ from pathlib import Path
 import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
+# The test videos and model weights are not committed (identifiable people; licensed weights): see
+# scripts/make_test_fixtures.sh. Where they are missing (CI), tests that need them are SKIPPED with the reason,
+# never silently passed. PIP_TEST_SIMULATE_NO_MEDIA=1 reproduces the CI situation locally.
+MEDIA = ("cam1_20s.mp4", "cam2_20s.mp4")
+MODELS_DIR = Path(__file__).parent.parent / "models"
+MEDIA_PRESENT = (os.environ.get("PIP_TEST_SIMULATE_NO_MEDIA") != "1"
+                 and all((FIXTURES / m).exists() for m in MEDIA) and (MODELS_DIR / "yolov8n.pt").exists())
 TEST_DB = os.environ.get("PIP_TEST_DATABASE_URL", "postgresql+psycopg://pip:pip_test_only@127.0.0.1:55432/pip_test")
 _EVIDENCE = tempfile.mkdtemp(prefix="pip-evidence-")
 
@@ -158,8 +165,35 @@ def new_case(client: Client, **extra) -> dict:
 
 
 def run_worker_until_idle(max_jobs: int = 20) -> int:
+    """Run queued standard jobs, and camera jobs (which have their own workers since roadmap Phase 3), one at a time."""
+    from app.services.jobs import LIVE_JOB_TYPES
     from worker.runner import run_one
     n = 0
-    while n < max_jobs and run_one("test-worker"):
+    while n < max_jobs and (run_one("test-worker") or run_one("test-live-worker", list(LIVE_JOB_TYPES))):
         n += 1
     return n
+
+
+def _needs_media(item) -> bool:
+    """A test needs the uncommitted media if its own code or any fixture it uses refers to the fixture videos."""
+    import inspect
+    srcs = [item.function]
+    for defs in getattr(item, "_fixtureinfo", None).name2fixturedefs.values() if getattr(item, "_fixtureinfo", None) else []:
+        srcs += [d.func for d in defs]
+    for f in srcs:
+        try:
+            code = inspect.getsource(f)
+        except (OSError, TypeError):
+            continue
+        if "FIXTURES" in code or "VIDEO" in code or "_rec(" in code or "upload(" in code:
+            return True
+    return False
+
+
+def pytest_collection_modifyitems(config, items):
+    if MEDIA_PRESENT:
+        return
+    skip = pytest.mark.skip(reason="test media / model weights not present (not committed; scripts/make_test_fixtures.sh)")
+    for item in items:
+        if _needs_media(item):
+            item.add_marker(skip)

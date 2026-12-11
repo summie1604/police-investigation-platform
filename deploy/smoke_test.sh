@@ -22,6 +22,7 @@ MODELS_DIR=$MODELS
 PIP_YOLO_WEIGHTS=yolov8s.pt
 PIP_APPROVED_MODELS=yolo:SMOKE-TEST,reid_resnet50:SMOKE-TEST,x3d:SMOKE-TEST
 PYTHON_IMAGE=${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+GIT_SHA=$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)
 EOF
 dc() { docker compose -p "$P" --env-file "$ENVF" "$@"; }
 cleanup() { dc down -v >/dev/null 2>&1 || true; rm -f "$ENVF"; }

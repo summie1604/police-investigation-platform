@@ -141,11 +141,21 @@ def create_run(db: Session, rec: Recording, user) -> X3dRun:
     run = X3dRun(case_id=rec.case_id, evidence_id=rec.evidence_id, recording_id=rec.id, model_name=MODEL_NAME,
                  model_version=MODEL_VERSION, weights_sha256=av.get("weights_sha256") or EXPECTED_SHA256,
                  runtime=av.get("runtime"), config=CONFIG, config_hash=config_hash(), evidence_sha256=rec.evidence.sha256,
-                 status="queued", windows_scored=0, experimental=True, created_by=user.id)
-    db.add(run)
-    db.flush()
-    job = jobs.enqueue(db, JOB_TYPE, {"run_id": str(run.id), "recording_id": str(rec.id)}, case_id=rec.case_id,
-                       created_by=user.id, max_attempts=1)
+                 status="queued", windows_scored=0, experimental=True, created_by=user.id,
+                 # roadmap Phase 2: the corroboration rule in force now applies to this run for good
+                 corroboration={"rule": setting(db)["corroboration"], "incidents": None, "frozen_at": None,
+                                "backfilled": False})
+    sp = db.begin_nested()      # roadmap Phase 3: a duplicate leaves no orphan run behind
+    try:
+        db.add(run)
+        db.flush()
+        job = jobs.enqueue(db, JOB_TYPE, {"run_id": str(run.id), "recording_id": str(rec.id)}, case_id=rec.case_id,
+                           dedupe=jobs.dedupe_key(JOB_TYPE, rec.id),
+                           created_by=user.id, max_attempts=1)
+        sp.commit()
+    except jobs.DuplicateJob:
+        sp.rollback()
+        raise
     run.job_id = job.id
     return run
 
@@ -232,6 +242,12 @@ def run_job(db: Session, job: Job, heartbeat) -> dict:
             err = error or (proc.stderr.read()[-500:] if proc.stderr else "") or f"exit code {proc.returncode}"
             raise RuntimeError(f"isolated X3D-M process failed: {err}")
         finish("completed", f"{scored} window(s) scored on {meta.get('device') if meta else '?'}")
+        try:  # freeze the corroboration measurements now if tracking has already finished
+            from app.services import fight
+            if fight.freeze_corroboration(db, db.get(X3dRun, run.id)):
+                db.commit()
+        except Exception:  # noqa: BLE001 - a missing freeze is retried after tracking; never fail the run over it
+            db.rollback()
         from app.services import analyst
         try:  # the AI Detection Analyst follows automatically (its own job, its own worker)
             analyst.maybe_queue(db, rec, run.created_by)

@@ -150,7 +150,8 @@ def _start_job(db: Session, auth: AuthContext, cam: Camera, case_id: uuid.UUID, 
     if jobs.active_job_for(db, job_type, "camera_id", str(cam.id)):
         raise HTTPException(409, f"{job_type.replace('_', ' ')} already active for this camera")
     return jobs.enqueue(db, job_type, {"camera_id": str(cam.id), "case_id": str(case_id), "user_id": str(auth.user.id),
-                                       **payload}, case_id=case_id, created_by=auth.user.id, max_attempts=1)
+                                       **payload}, case_id=case_id, created_by=auth.user.id, max_attempts=1,
+                        dedupe=jobs.dedupe_key(job_type, cam.id))
 
 
 @router.post("/cameras/{camera_id}/recording/start", response_model=JobOut, status_code=202)

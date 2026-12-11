@@ -160,7 +160,15 @@ def build_content(db: Session, case: Case, author: User, *, investigator_summary
         "person_matches": matches, "track_counts": {k: v for k, v in tracks}, "notes": notes,
         "ai_observations": ai, "limitations": LIMITATIONS,
         "appearance_model_limitation": AppearanceEmbedder.LIMITATION,
+        # roadmap Phase 2: the audit chain head when this version was generated; a later rewrite of the chain cannot
+        # match the hash printed here
+        "audit_chain_head": _chain_head(db),
     }
+
+
+def _chain_head(db: Session) -> dict | None:
+    from app import audit
+    return audit.head(db)
 
 
 def render_pdf(content: dict, version: int, report_title: str) -> bytes:
@@ -280,6 +288,10 @@ def render_pdf(content: dict, version: int, report_title: str) -> bytes:
               P(content["investigator_conclusions"]["text"] or "No conclusions entered.", inv_style),
               PageBreak(), Paragraph("10. Limitations and uncertainties", h2)]
     story += [P(f"• {lim}") for lim in content["limitations"]]
+    if ch := content.get("audit_chain_head"):
+        story += [Spacer(1, 6), P(f"Audit log at generation: entry {ch['entry_id']}, SHA-256 {ch['entry_hash']} "
+                                  "(the platform's hash-chained audit log; a later alteration of the log cannot match "
+                                  "this value).", small)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     return buf.getvalue()
 

@@ -33,17 +33,39 @@ def create_app() -> FastAPI:
         logging.getLogger("app").exception("unhandled error on %s", request.url.path)
         return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
+    from app.services.jobs import DuplicateJob
+
+    @app.exception_handler(DuplicateJob)
+    async def duplicate_job(request: Request, exc: DuplicateJob):
+        # roadmap Phase 3: the unique index stopped a second identical job; nothing from this request was saved
+        return JSONResponse({"detail": "Already queued or running", "job_id": str(exc.existing_id) if exc.existing_id else None},
+                            status_code=409)
+
     for r in (auth, cases, evidence, investigation, cameras, assistant_reports, admin, experimental_x3d, fight, detectors, verification):
         app.include_router(r.router)
 
     @app.get("/api/health")
     def health():
-        from sqlalchemy import text
-
+        """Unauthenticated: up, database reachable, schema matches the code (503 otherwise). No version details."""
+        from app import version
         from app.db import get_engine
-        with get_engine().connect() as c:
-            c.execute(text("SELECT 1"))
-        return {"status": "ok"}
+        from sqlalchemy.orm import Session
+        with Session(get_engine()) as db:
+            ok = version.schema_status(db)["schema_current"]
+        return JSONResponse({"status": "ok" if ok else "schema_out_of_date"}, status_code=200 if ok else 503)
+
+    from fastapi import Depends
+
+    from app.security.deps import AuthContext, require_password_current
+
+    @app.get("/api/version")
+    def version_info(auth: AuthContext = Depends(require_password_current)):
+        """Signed-in users: the code this API process runs, when it started, and the database schema revision."""
+        from app import version
+        from app.db import get_engine
+        from sqlalchemy.orm import Session
+        with Session(get_engine()) as db:
+            return version.info(db)
 
     return app
 

@@ -7,6 +7,7 @@ the original file is never touched, and previous analysis results stay intact.
 from __future__ import annotations
 
 import subprocess
+import threading
 import uuid
 from datetime import timedelta
 
@@ -45,6 +46,10 @@ class JobCancelled(Exception):
     pass
 
 
+# Set by the recorder on shutdown: running recordings stop, finalise and are saved (roadmap Phase 3).
+SHUTDOWN = threading.Event()
+
+
 def _progress_fns(db: Session, job: Job):
     state = {"cancel": False}
 
@@ -80,7 +85,13 @@ def analyse_recording(db: Session, job: Job) -> dict:
                      details={"job_id": str(job.id), **{k: summary[k] for k in ("tracks", "events")}})
         db.commit()
         analysis_svc.cleanup_derived(cleanup)
-        from app.services import experimental_x3d
+        from app.services import experimental_x3d, fight
+        try:  # tracks now exist: freeze the corroboration of a fight run that finished before tracking did
+            run = fight.latest_run(db, rec.id)
+            if run and fight.freeze_corroboration(db, run):
+                db.commit()
+        except Exception:  # noqa: BLE001
+            db.rollback()
         try:  # fight detection (X3D-M) follows automatically on its own worker
             experimental_x3d.maybe_queue(db, rec, job.created_by)
             db.commit()
@@ -204,6 +215,8 @@ def record_camera(db: Session, job: Job) -> dict:
                 stop_reason = "no_keyframe"
             elif captured >= duration:
                 stop_reason = "duration_reached"
+            elif SHUTDOWN.is_set():
+                stop_reason = "worker_shutdown"
             elif cancelled():
                 stop_reason = "stopped_by_user"
             progress(min(0.99, captured / duration), "recording" if first_data_at else "waiting for first keyframe")

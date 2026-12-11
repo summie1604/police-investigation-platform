@@ -135,7 +135,7 @@ def validate_and_describe(db: Session, ev: EvidenceItem, user: User | None, *, c
         custody(db, ev, "probed", user, None, {"probe": p.to_dict()})
         if rec.playback_status == "pending":
             jobs.enqueue(db, "make_playback", {"recording_id": str(rec.id)}, case_id=ev.case_id,
-                         created_by=user.id if user else None)
+                         created_by=user.id if user else None, dedupe=jobs.dedupe_key("make_playback", rec.id))
     elif ev.kind == EvidenceKind.image.value:
         import cv2
 

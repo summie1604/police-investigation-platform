@@ -41,7 +41,7 @@ def analyse(recording_id: uuid.UUID, body: AnalyseIn, auth: AuthContext = Depend
         if not {"name", "a", "b"} <= line.keys():
             raise HTTPException(422, "each line needs name, a=[x,y], b=[x,y] (normalised 0..1)")
     job = jobs.enqueue(db, "analyse_recording", {"recording_id": str(rec.id), "params": body.model_dump()},
-                       case_id=rec.case_id, created_by=auth.user.id)
+                       case_id=rec.case_id, created_by=auth.user.id, dedupe=jobs.dedupe_key("analyse_recording", rec.id))
     rec.evidence.processing_status = ProcessingStatus.queued.value
     audit.record(db, "analysis.request", actor=auth.user, case_id=rec.case_id, object_type="recording",
                  object_id=rec.id, ip=auth.ip, details=body.model_dump())

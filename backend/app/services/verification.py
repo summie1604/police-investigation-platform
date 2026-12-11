@@ -142,7 +142,7 @@ def targets(db: Session, rec: Recording, category: str | None = None) -> list[di
         run = detectors.latest_run(db, det, rec.id)
         if not run:
             continue
-        thr = detectors.min_score(db, det)
+        thr, _ = detectors.run_threshold(db, det, run)
         m = detectors.get(det)
         dets = db.execute(select(DetectorDetection).where(DetectorDetection.run_id == run.id,
                                                           DetectorDetection.detector == det)

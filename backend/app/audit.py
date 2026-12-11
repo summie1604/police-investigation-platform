@@ -94,3 +94,57 @@ def verify_chain(db: Session) -> dict:
             return {"ok": False, "entries_checked": count, "broken_at_id": entry.id, "reason": "entry content altered"}
         prev = entry.entry_hash
     return {"ok": True, "entries_checked": count}
+
+
+# ---------------------------------------------------------------- external anchors (roadmap Phase 2)
+# The chain alone detects editing or deleting single rows, but someone with write access to the database could
+# rewrite the whole chain consistently. Anchors defeat that: the chain head (entry id + hash) is copied regularly to
+# a file OUTSIDE the database (PIP_AUDIT_ANCHOR_PATH, on backup media / a NAS / WORM storage), and printed in every
+# report. verify_anchors() checks that every anchored entry still exists with the same hash.
+
+def head(db: Session) -> dict | None:
+    e = db.execute(select(AuditEntry).order_by(AuditEntry.id.desc()).limit(1)).scalars().first()
+    return {"entry_id": e.id, "entry_hash": e.entry_hash, "at": e.at.isoformat()} if e else None
+
+
+def _anchors(path: str) -> list[dict]:
+    import os
+    if not path or not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def anchor(db: Session, path: str) -> dict | None:
+    """Append the current chain head to the anchor file if it moved since the last anchor. Returns what was written."""
+    import os
+    from app.version import CODE_VERSION
+    h = head(db)
+    if not path or h is None:
+        return None
+    previous = _anchors(path)
+    if previous and previous[-1].get("entry_id") == h["entry_id"]:
+        return None
+    rec = {"anchored_at": utcnow().isoformat(), **h, "code_version": CODE_VERSION}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:            # append-only use; put the file on append-only/WORM media
+        f.write(json.dumps(rec, sort_keys=True) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    return rec
+
+
+def verify_anchors(db: Session, path: str) -> dict:
+    """Every anchored entry must still exist with the anchored hash (detects a rewritten or truncated chain)."""
+    if not path:
+        return {"configured": False}
+    rows = _anchors(path)
+    bad = []
+    for a in rows:
+        e = db.get(AuditEntry, a["entry_id"])
+        if e is None:
+            bad.append({"entry_id": a["entry_id"], "reason": "anchored entry missing from the database"})
+        elif e.entry_hash != a["entry_hash"]:
+            bad.append({"entry_id": a["entry_id"], "reason": "anchored hash differs: the chain was rewritten"})
+    return {"configured": True, "ok": not bad, "anchors_checked": len(rows), "mismatches": bad[:20],
+            "last_anchor": rows[-1] if rows else None}

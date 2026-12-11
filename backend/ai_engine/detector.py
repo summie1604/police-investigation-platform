@@ -61,13 +61,20 @@ class YOLODetector:
                 "classes": [self.names[i] for i in self._class_ids] if self._class_ids else "all-coco"}
 
     def detect(self, frame: np.ndarray) -> list[Detection]:
-        results = self._model.predict(frame, conf=self.confidence, classes=self._class_ids,
+        return self.detect_batch([frame])[0]
+
+    def detect_batch(self, frames: list[np.ndarray]) -> list[list[Detection]]:
+        """Several frames in one model call (roadmap Phase 3): 1.3-2.5x faster than one at a time on CPU and Apple
+        GPU, with identical detections (benchmark/profile_analysis.py checks the equality)."""
+        results = self._model.predict(list(frames), conf=self.confidence, classes=self._class_ids,
                                       device=self.device, imgsz=self.imgsz, verbose=False)
-        out: list[Detection] = []
-        if not results or results[0].boxes is None:
-            return out
-        for x1, y1, x2, y2, conf, cls in results[0].boxes.data.cpu().numpy():
-            cid = int(cls)
-            out.append(Detection([float(x1), float(y1), float(x2), float(y2)], float(conf), cid,
-                                 self.names.get(cid, str(cid))))
+        out: list[list[Detection]] = []
+        for r in results:
+            dets: list[Detection] = []
+            if r.boxes is not None:
+                for x1, y1, x2, y2, conf, cls in r.boxes.data.cpu().numpy():
+                    cid = int(cls)
+                    dets.append(Detection([float(x1), float(y1), float(x2), float(y2)], float(conf), cid,
+                                          self.names.get(cid, str(cid))))
+            out.append(dets)
         return out

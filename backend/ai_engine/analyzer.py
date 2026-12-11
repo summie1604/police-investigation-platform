@@ -49,6 +49,7 @@ class AnalysisParams:
     embed_crops_per_track: int = 3
     live: bool = False  # source is a live stream: wall-clock sampling
     max_duration_s: float | None = None
+    detect_batch: int = 8  # frames per detector call for files (live streams always use 1: no added delay)
 
     @classmethod
     def from_dict(cls, d: dict | None) -> AnalysisParams:
@@ -137,12 +138,13 @@ class VideoAnalyzer:
         t0 = time.monotonic()
         last_report = 0.0
         try:
-            for frame_number, t, frame in sampler:
+            batch = 1 if p.live else max(1, int(p.detect_batch))
+            for (frame_number, t, frame), dets in self._detected(sampler, batch):
                 frames += 1
                 if should_cancel and frames % 25 == 0 and should_cancel():
                     raise Cancelled()
                 shape = frame.shape[:2]
-                boxes = tracker.update(self.detector.detect(frame))
+                boxes = tracker.update(dets)
                 samples = []
                 for b in boxes:
                     tr = tracks.setdefault(b.track_id, TrackResult(b.track_id, b.class_name))
@@ -182,10 +184,22 @@ class VideoAnalyzer:
         stats = {"frames_analysed": frames, "source_fps": src_fps, "sample_fps": p.sample_fps,
                  "elapsed_s": round(elapsed, 2), "analysis_fps": round(frames / elapsed, 2) if elapsed else None,
                  "tracks_total": len(tracks), "tracks_kept": len(kept), "events": len(events)}
-        model_info = {"detector": self.detector.info, "tracker": tracker.params,
+        model_info = {"detector": {**self.detector.info, "frames_per_call": batch}, "tracker": tracker.params,
                       "appearance": self.embedder.info if self.embedder else None,
                       "event_analysers": list(p.events), "engine": "ai_engine 1.0.0"}
         return AnalysisResult(kept, events, stats, model_info)
+
+    def _detected(self, sampler, batch: int):
+        """Frames in their original order, each with its detections; the detector sees `batch` frames per call.
+        Tracking still processes one frame at a time, in order, so results do not depend on the batch size."""
+        buf = []
+        for item in sampler:
+            buf.append(item)
+            if len(buf) >= batch:
+                yield from zip(buf, self.detector.detect_batch([f for _, _, f in buf]))
+                buf = []
+        if buf:
+            yield from zip(buf, self.detector.detect_batch([f for _, _, f in buf]))
 
     @staticmethod
     def _keep_crops(tr: TrackResult, frame: np.ndarray, bbox: list[float], conf: float, t: float, k: int) -> None:

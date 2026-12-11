@@ -105,6 +105,14 @@ def min_score(db: Session, detector: str) -> float | None:
     return setting(db, detector).get("min_score")
 
 
+def run_threshold(db: Session, detector: str, run: DetectorRun | None) -> tuple[float | None, str]:
+    """Roadmap Phase 2: the display threshold a run applied (frozen into its stats when it ran), so changing the
+    setting later never changes what an earlier run shows. Only a run from before that was recorded falls back to
+    the current setting, and the source says so."""
+    frozen = (run.stats or {}).get("display_threshold_at_run") if run else None
+    return (frozen, "run") if frozen is not None else (min_score(db, detector), "current_setting")
+
+
 def shown(score: float | None, threshold: float | None) -> bool:
     return threshold is None or (score is not None and score >= threshold)
 
@@ -159,10 +167,17 @@ def create_run(db: Session, detector: str, rec: Recording, user: User) -> Detect
                       weights_sha256=m.availability().get("weights_sha256"), config=cfg,
                       config_hash=config_hash(detector, cfg, mver), evidence_sha256=rec.evidence.sha256, detections_count=0,
                       experimental=True, created_by=user.id)
-    db.add(run)
-    db.flush()
-    job = jobs.enqueue(db, m.JOB_TYPE, {"run_id": str(run.id), "recording_id": str(rec.id), "detector": detector},
-                       case_id=rec.case_id, created_by=user.id, max_attempts=1)
+    sp = db.begin_nested()      # roadmap Phase 3: a duplicate leaves no orphan run behind
+    try:
+        db.add(run)
+        db.flush()
+        job = jobs.enqueue(db, m.JOB_TYPE, {"run_id": str(run.id), "recording_id": str(rec.id), "detector": detector},
+                           dedupe=jobs.dedupe_key(m.JOB_TYPE, rec.id),
+                           case_id=rec.case_id, created_by=user.id, max_attempts=1)
+        sp.commit()
+    except jobs.DuplicateJob:
+        sp.rollback()
+        raise
     run.job_id = job.id
     audit.record(db, "experimental_detector.queued", actor=user, case_id=rec.case_id, object_type="recording",
                  object_id=rec.id, details={"detector": detector, "run_id": str(run.id)})
@@ -352,7 +367,7 @@ def overview(db: Session, detector: str, rec: Recording) -> dict:
     run, last, act = latest_run(db, detector, rec.id), last_run(db, detector, rec.id), active_run(db, detector, rec.id)
     dets = _detections(db, detector, run.id) if run else []
     revs = _reviews(db, detector, [d.id for d in dets])
-    thr = min_score(db, detector)
+    thr, thr_source = run_threshold(db, detector, run)
     # Below the display threshold and never reviewed: kept in the database for audit, not presented anywhere.
     hidden = [d for d in dets if not shown(d.score, thr) and not revs.get(d.id)]
     items = [detection_out(d, revs.get(d.id, []), db) for d in dets if d not in hidden]
@@ -361,7 +376,7 @@ def overview(db: Session, detector: str, rec: Recording) -> dict:
               "rejected": sum(i["state"] == "rejected" for i in items)}
     return {**info(db, detector), "recording_id": str(rec.id), "duration_s": rec.duration_s, "run": run_out(run),
             "pending": run_out(act), "last_attempt": run_out(last), "counts": counts, "detections": items,
-            "display_threshold": thr, "hidden_below_threshold": len(hidden)}
+            "display_threshold": thr, "display_threshold_source": thr_source, "hidden_below_threshold": len(hidden)}
 
 
 def add_review(db: Session, detector: str, detection_id, user: User, decision: str, comment: str | None,

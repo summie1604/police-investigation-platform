@@ -46,6 +46,14 @@ class Settings(BaseSettings):
     x3d_weights: str = "models/x3d_m/x3d_m_best.pt"
     # Model licence approvals for production (app/model_licences.py, docs/models.md): "key:reference,key:reference"
     approved_models: str = ""
+    # Audit chain anchors (roadmap Phase 2): a file OUTSIDE the database, ideally on backup / NAS / WORM storage.
+    # Empty = no anchors. The standard worker appends the chain head every audit_anchor_minutes.
+    audit_anchor_path: str = ""
+    audit_anchor_minutes: int = 15
+    # Camera recorder (worker/recorder.py): recordings run at the same time, and how long to wait on shutdown for
+    # running recordings to finalise and be saved.
+    recorder_slots: int = 4
+    recorder_shutdown_grace_s: float = 60.0
     x3d_device: str = "auto"  # auto | cpu | mps | cuda: passed to x3d_infer.py (cpu for CPU-only benchmarks, docs/25)
     # Local vision model (gemma4:26b), used ONLY for second-stage firearm verification (docs/23; the analyst's own
     # descriptions are switched off). Reached ONLY on a local Ollama (localhost / the compose service); images never

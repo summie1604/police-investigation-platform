@@ -1,0 +1,163 @@
+{
+ "device": "cpu",
+ "model": "yolov8s.pt",
+ "clips": 23,
+ "stage": "detection and tracking only",
+ "summary": {
+  "batch1": {
+   "frames": 14244,
+   "seconds": 870.3,
+   "frames_per_second": 16.4,
+   "realtime_factor_at_5fps": 3.27,
+   "cameras_per_process_at_5fps": 3.3
+  },
+  "batch8": {
+   "frames": 14244,
+   "seconds": 575.1,
+   "frames_per_second": 24.8,
+   "realtime_factor_at_5fps": 4.95,
+   "cameras_per_process_at_5fps": 5.0
+  }
+ },
+ "same_tracks_all_clips": true,
+ "per_clip": [
+  {
+   "clip": "Abuse028_x264.mp4",
+   "fps_b1": 21.3,
+   "fps_b8": 29.7,
+   "same_tracks": true
+  },
+  {
+   "clip": "Abuse030_x264.mp4",
+   "fps_b1": 16.6,
+   "fps_b8": 27.4,
+   "same_tracks": true
+  },
+  {
+   "clip": "Arrest001_x264.mp4",
+   "fps_b1": 16.3,
+   "fps_b8": 27.3,
+   "same_tracks": true
+  },
+  {
+   "clip": "Arrest024_x264.mp4",
+   "fps_b1": 16.1,
+   "fps_b8": 26.8,
+   "same_tracks": true
+  },
+  {
+   "clip": "Assault006_x264.mp4",
+   "fps_b1": 16.0,
+   "fps_b8": 28.8,
+   "same_tracks": true
+  },
+  {
+   "clip": "Assault010_x264.mp4",
+   "fps_b1": 16.9,
+   "fps_b8": 29.4,
+   "same_tracks": true
+  },
+  {
+   "clip": "Burglary005_x264.mp4",
+   "fps_b1": 17.3,
+   "fps_b8": 29.5,
+   "same_tracks": true
+  },
+  {
+   "clip": "Burglary033_x264.mp4",
+   "fps_b1": 17.2,
+   "fps_b8": 30.6,
+   "same_tracks": true
+  },
+  {
+   "clip": "Fighting003_x264.mp4",
+   "fps_b1": 16.8,
+   "fps_b8": 30.1,
+   "same_tracks": true
+  },
+  {
+   "clip": "Fighting033_x264.mp4",
+   "fps_b1": 16.8,
+   "fps_b8": 30.3,
+   "same_tracks": true
+  },
+  {
+   "clip": "Normal_Videos_003_x264.mp4",
+   "fps_b1": 17.0,
+   "fps_b8": 30.2,
+   "same_tracks": true
+  },
+  {
+   "clip": "Normal_Videos_453_x264.mp4",
+   "fps_b1": 16.6,
+   "fps_b8": 21.5,
+   "same_tracks": true
+  },
+  {
+   "clip": "Normal_Videos_887_x264.mp4",
+   "fps_b1": 15.5,
+   "fps_b8": 19.8,
+   "same_tracks": true
+  },
+  {
+   "clip": "Robbery048_x264.mp4",
+   "fps_b1": 15.4,
+   "fps_b8": 20.1,
+   "same_tracks": true
+  },
+  {
+   "clip": "Robbery102_x264.mp4",
+   "fps_b1": 15.5,
+   "fps_b8": 20.4,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shooting002_x264.mp4",
+   "fps_b1": 15.5,
+   "fps_b8": 20.5,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shooting015_x264.mp4",
+   "fps_b1": 15.7,
+   "fps_b8": 21.1,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shooting028_x264.mp4",
+   "fps_b1": 15.8,
+   "fps_b8": 21.5,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shoplifting001_x264.mp4",
+   "fps_b1": 16.4,
+   "fps_b8": 21.1,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shoplifting017_x264.mp4",
+   "fps_b1": 15.2,
+   "fps_b8": 19.9,
+   "same_tracks": true
+  },
+  {
+   "clip": "Shoplifting031_x264.mp4",
+   "fps_b1": 15.3,
+   "fps_b8": 21.6,
+   "same_tracks": true
+  },
+  {
+   "clip": "Stealing019_x264.mp4",
+   "fps_b1": 15.6,
+   "fps_b8": 20.5,
+   "same_tracks": true
+  },
+  {
+   "clip": "Stealing058_x264.mp4",
+   "fps_b1": 15.6,
+   "fps_b8": 20.3,
+   "same_tracks": true
+  }
+ ]
+}

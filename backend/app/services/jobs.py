@@ -6,30 +6,79 @@ holds a lease; if the worker dies, the lease expires and the job is re-queued (u
 
 from __future__ import annotations
 
+import time
 import uuid
 from datetime import timedelta
 
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import func, or_, select, text, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Job, JobStatus, utcnow
 
 
+ACTIVE = (JobStatus.queued.value, JobStatus.running.value)
+
+
+class DuplicateJob(Exception):
+    """The same work is already queued or running (enforced by a unique index, so concurrent requests cannot both
+    create it). `existing_id` is that job's id when it could be read."""
+
+    def __init__(self, existing: Job | None):
+        super().__init__("already queued or running")
+        self.existing_id = existing.id if existing is not None else None
+
+
+def dedupe_key(job_type: str, *parts) -> str:
+    return ":".join([job_type, *(str(p) for p in parts)])
+
+
 def enqueue(db: Session, job_type: str, payload: dict, *, case_id: uuid.UUID | None, created_by: uuid.UUID | None,
-            max_attempts: int = 2) -> Job:
-    job = Job(job_type=job_type, payload=payload, case_id=case_id, created_by=created_by, max_attempts=max_attempts)
-    db.add(job)
-    db.flush()
+            max_attempts: int = 2, dedupe: str | None = None) -> Job:
+    """Queue a job. With `dedupe`, at most one queued-or-running job may hold that key (roadmap Phase 3): a second
+    request raises DuplicateJob instead of creating a duplicate, even when both arrive at the same moment."""
+    job = Job(job_type=job_type, payload=payload, case_id=case_id, created_by=created_by, max_attempts=max_attempts,
+              dedupe_key=dedupe)
+    if dedupe is None:
+        db.add(job)
+        db.flush()
+        return job
+    sp = db.begin_nested()
+    try:
+        db.add(job)
+        db.flush()
+        sp.commit()
+    except IntegrityError:
+        sp.rollback()
+        raise DuplicateJob(active_by_key(db, dedupe)) from None
     return job
 
 
+def active_by_key(db: Session, key: str) -> Job | None:
+    return db.execute(select(Job).where(Job.dedupe_key == key, Job.status.in_(ACTIVE))).scalars().first()
+
+
 def active_job_for(db: Session, job_type: str, key: str, value: str) -> Job | None:
-    for job in db.execute(select(Job).where(Job.job_type == job_type,
-                                            Job.status.in_([JobStatus.queued.value, JobStatus.running.value]))).scalars():
-        if str(job.payload.get(key)) == value:
-            return job
-    return None
+    """The queued-or-running job of this type for this object (indexed lookup by dedupe key)."""
+    return active_by_key(db, dedupe_key(job_type, value))
+
+
+_last_requeue = 0.0
+
+
+def maybe_requeue_expired(db: Session, every_s: float = 30.0) -> int:
+    """At most every `every_s` per process, and only one process at a time (PostgreSQL try-lock), return jobs whose
+    worker died to the queue. Before Phase 3 every worker scanned on every poll."""
+    global _last_requeue
+    if time.monotonic() - _last_requeue < every_s:
+        return 0
+    _last_requeue = time.monotonic()
+    if db.bind is not None and db.bind.dialect.name == "postgresql":
+        if not db.execute(text("SELECT pg_try_advisory_xact_lock(7340003)")).scalar():
+            db.rollback()
+            return 0
+    return requeue_expired(db)
 
 
 def requeue_expired(db: Session) -> int:
@@ -54,8 +103,12 @@ def requeue_expired(db: Session) -> int:
 # The experimental detectors (docs/20) each have their own job type and worker, too.
 # "vehicle_interaction_analyse" stays listed so a leftover job of the removed vehicle break-in detector is never
 # claimed by the standard worker (migration 0008 cancels any that were queued).
+# Roadmap Phase 3: live camera work also has its own workers. Recording ("record_camera") runs on the recorder
+# (worker/recorder.py, several cameras at once) and live analysis ("analyse_camera") on its own worker, so a camera
+# recording is never queued behind an hour of evidence analysis, and never blocks it.
 EXPERIMENTAL_JOB_TYPES = ("movinet_analyse", "x3d_analyse", "detection_analysis", "vehicle_interaction_analyse",
-                          "weapon_analyse", "theft_analyse", "verify_detection")
+                          "weapon_analyse", "theft_analyse", "verify_detection", "record_camera", "analyse_camera")
+LIVE_JOB_TYPES = ("record_camera", "analyse_camera")
 
 
 def claim_next(db: Session, worker_id: str, job_types: list[str] | None = None) -> Job | None:
@@ -63,7 +116,10 @@ def claim_next(db: Session, worker_id: str, job_types: list[str] | None = None) 
     if job_types:
         if "verify_detection" in job_types:
             # Visual verification is CPU/GPU-heavy: never more running at once than the configured limit, however
-            # many verification workers are started (docs/23).
+            # many verification workers are started (docs/23). The lock makes count-then-claim one step, so two
+            # workers can no longer both see room under the limit (roadmap Phase 3).
+            if db.bind is not None and db.bind.dialect.name == "postgresql":
+                db.execute(text("SELECT pg_advisory_xact_lock(7340004)"))
             from app.services import verification
             running = db.execute(select(func.count()).select_from(Job).where(
                 Job.job_type == "verify_detection", Job.status == JobStatus.running.value)).scalar()
@@ -98,9 +154,10 @@ def heartbeat(db: Session, job_id: uuid.UUID, progress: float, message: str | No
 
 
 def finish(db: Session, job: Job, status: JobStatus, message: str | None = None, result: dict | None = None) -> None:
+    from app.version import CODE_VERSION
     job.status, job.finished_at, job.message = status.value, utcnow(), message
     job.progress = 1.0 if status == JobStatus.succeeded else job.progress
-    job.result = result
+    job.result = {**(result or {}), "code_version": CODE_VERSION}     # roadmap Phase 2: which code produced it
     job.lease_expires_at = None
 
 

@@ -31,11 +31,11 @@
 <main>
   <!-- 1. start -->
   <section class="card" id="start">
-    <h1>Mark when someone takes or hides an item</h1>
+    <h1 id="h1"></h1>
     <p>You will watch <span id="n"></span> short CCTV clips (no sound). For each one:</p>
     <ul>
-      <li><b>Watch the clip.</b> The moment someone starts taking or hiding an item that is not theirs, press the big red-brown button (or the <b>Space</b> bar). Press it again when the item is out of sight or they walk off with it.</li>
-      <li>If it happens more than once, mark each time. Ordinary browsing, or picking something up and putting it back, does not count.</li>
+      <li><b>Watch the clip.</b> <span id="howstart"></span> press the big red-brown button (or the <b>Space</b> bar). <span id="howend"></span></li>
+      <li>If it happens more than once, mark each time. <span id="notcount"></span></li>
       <li>Then pick one answer under the video. That takes you to the next clip.</li>
     </ul>
     <p class="muted">Judge only from what you see. Being about a second off is fine. Your progress is saved on this computer, so you can stop and come back.</p>
@@ -62,7 +62,7 @@
     <div class="row" id="marks"></div>
     <p><b>What did you see in this clip?</b></p>
     <div class="row">
-      <button class="big choice" data-v="yes">Someone takes or hides an item</button>
+      <button class="big choice" data-v="yes" id="yeslabel"></button>
       <button class="big choice" data-v="no">Nothing like that happens</button>
       <button class="big choice" data-v="unsure">Can't tell</button>
     </div>
@@ -83,8 +83,17 @@
 </main>
 <script>
 const CLIPS = /*CLIPS*/[];
+// What is being marked: filled in by make_handoff.py (fight, firearm or item handling). Defaults = item handling.
+const TASK = Object.assign({ key: "item", storage: "item-marking-v2", title: "Mark when someone takes or hides an item",
+  start: "The moment someone starts taking or hiding an item that is not theirs,",
+  end: "Press it again when the item is out of sight or they walk off with it.",
+  notcount: "Ordinary browsing, or picking something up and putting it back, does not count.",
+  yes: "Someone takes or hides an item" }, /*TASK*/{});
 const $ = (id) => document.getElementById(id);
-const KEY = "item-marking-v2";
+const KEY = TASK.storage;
+document.title = TASK.title;
+$("h1").textContent = TASK.title; $("howstart").textContent = TASK.start; $("howend").textContent = TASK.end;
+$("notcount").textContent = TASK.notcount; $("yeslabel").textContent = TASK.yes;
 let store = {}, i = 0, pending = null;
 try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} $("saved").textContent = "Saved"; };
@@ -173,7 +182,7 @@ $("export").onclick = () => {
   const q = (x) => `"${String(x).replace(/"/g, '""')}"`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(",")).join("\n")], { type: "text/csv" }));
-  a.download = `dev_annotations_${who.replace(/\W+/g, "_")}.csv`; a.click();
+  a.download = `annotations_${TASK.key}_${who.replace(/\W+/g, "_")}.csv`; a.click();
   $("donemsg").textContent = `Saved as ${a.download} (look in your Downloads folder). Please send that file back.`;
 };
 </script>

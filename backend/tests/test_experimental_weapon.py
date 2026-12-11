@@ -221,9 +221,14 @@ def test_display_threshold_hides_low_scores_but_keeps_them(alice, admin, scene, 
         w = next(c for c in inv["capabilities"] if c["key"] == DET)
         assert w["status"] == "none" and "below the 0.9 display threshold" in w["finding"] and w["count"] == 0
         assert not any(r["source"] == DET for r in inv["timeline"])
-        assert _set(admin, {"enabled": True, "min_score": 0.8}).status_code == 200   # lowering it shows it again
+        # roadmap Phase 2: lowering the setting does not change what the earlier run shows (it keeps the 0.9 it applied)
+        assert _set(admin, {"enabled": True, "min_score": 0.8}).status_code == 200
         o = alice.get(f"/api/recordings/{scene['rid']}/experimental-detectors/{DET}").json()
-        assert len(o["detections"]) == 1 and o["detections"][0]["score"] == 0.81
+        assert o["detections"] == [] and o["display_threshold"] == 0.9 and o["display_threshold_source"] == "run"
+        assert alice.post(f"/api/recordings/{scene['rid']}/experimental-detectors/{DET}/run").status_code == 202
+        assert run_one("weapon-worker", ["weapon_analyse"]) is True                # a new run applies 0.8 and shows it
+        o = alice.get(f"/api/recordings/{scene['rid']}/experimental-detectors/{DET}").json()
+        assert len(o["detections"]) == 1 and o["detections"][0]["score"] == 0.81 and o["display_threshold"] == 0.8
     finally:
         _set(admin, {"enabled": False})
 
